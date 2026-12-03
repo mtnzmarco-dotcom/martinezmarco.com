@@ -26,7 +26,7 @@ document.addEventListener('error', function (e) {
   if (t && t.tagName === 'IMG' && /\.jpg$/.test(t.src)) t.src = t.src.replace(/\.jpg$/, '.svg');
 }, true);
 </script>
-<link rel="stylesheet" href="/main.css?v=20261128d" />
+<link rel="stylesheet" href="/main.css?v=20261203d" />
 <style>
 .wv2-top{padding-bottom:16px}
 .wv2-mark{width:30px;height:18px}
@@ -223,6 +223,68 @@ function start(){mark();keep();hero();new MutationObserver(function(){mark();kee
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
-<style>@media(min-width:900px){.wv2-root .wv2-hero{align-items:start}.wv2-root .wv2-hero .wv2-portrait{align-self:start}.wv2-letter-m{display:none}}@media(max-width:899px){.wv2-letter-in{display:none}.wv2-root .wv2-letter-m{margin-top:40px}}</style><style>@media(min-width:900px){.wv2-letter-in p,.wv2-letter-m p,.wv2-homeclose p{max-width:520px!important}}</style><style>.wv2-root .wv2-homeclose em,.wv2-root .wv2-homeclose em.wv2-keep{color:inherit!important}</style><style>@keyframes wv2rev{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.wv2-reveal{animation:wv2rev .6s ease-out both}@media(prefers-reduced-motion:reduce){.wv2-reveal{animation:none}}</style><style>.wv2-root .wv2-storyclose em,.wv2-root .wv2-storyclose em.wv2-keep{color:inherit!important}.wv2-root .wv2-dest+.wv2-contact{border-top:0!important}.wv2-root .wv2-contact .wv2-links a{border-bottom-width:1px!important;border-bottom-color:#8fb0f3!important}</style></head>
-<body><div id="root"></div><script type="module" src="/main.js?v=20261203c"></script></body>
+<style>@media(min-width:900px){.wv2-root .wv2-hero{align-items:start}.wv2-root .wv2-hero .wv2-portrait{align-self:start}.wv2-letter-m{display:none}}@media(max-width:899px){.wv2-letter-in{display:none}.wv2-root .wv2-letter-m{margin-top:40px}}</style><style>@media(min-width:900px){.wv2-letter-in p,.wv2-letter-m p,.wv2-homeclose p{max-width:520px!important}}</style><style>.wv2-root .wv2-homeclose em,.wv2-root .wv2-homeclose em.wv2-keep{color:inherit!important}</style><style>@keyframes wv2rev{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.wv2-reveal{animation:wv2rev .6s ease-out both}@media(prefers-reduced-motion:reduce){.wv2-reveal{animation:none}}</style><style>.wv2-root .wv2-storyclose em,.wv2-root .wv2-storyclose em.wv2-keep{color:inherit!important}.wv2-root .wv2-dest+.wv2-contact{border-top:0!important}.wv2-root .wv2-contact .wv2-links a{border-bottom-width:1px!important;border-bottom-color:#8fb0f3!important}</style><style id="desk-calm">
+/* Desktop calm: full-width Apple-like scale. 3 sizes (display / text / small), no rules, no caps. */
+@media(min-width:1100px){
+body .wv2-root{max-width:1600px!important;padding:44px clamp(72px,8vw,160px) 160px!important;font-size:22px}
+body .wv2-root .wv2-top{padding-bottom:0}
+body .wv2-root .wv2-mark{width:36px;height:22px}
+body .wv2-root .wv2-nav{gap:36px}
+body .wv2-root .wv2-navlink,body .wv2-root .wv2-navcta,body .wv2-root .wv2-lang,body .wv2-root .wv2-langb{font-size:15px!important;letter-spacing:0!important}
+body .wv2-root .wv2-navlink.wv2-here,body .wv2-root .wv2-navcta.wv2-here{border-bottom-color:transparent!important;color:#111}
+body .wv2-root .wv2-lang-on{border-bottom:0!important;color:#111}
+body .wv2-root .wv2-hero{grid-template-columns:1fr minmax(340px,28vw)!important;gap:clamp(64px,7vw,140px)!important;padding:clamp(120px,17vh,190px) 0 0!important;align-items:center!important}
+body .wv2-root .wv2-hero .wv2-h1{font-size:clamp(64px,5.5vw,100px)!important;font-weight:500;letter-spacing:-.04em;line-height:1.02;max-width:none!important}
+body .wv2-root .wv2-hero .wv2-portrait{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;margin:0!important;align-self:center!important}
+body .wv2-root .wv2-hero .wv2-standfirst{font-size:28px!important;line-height:1.35!important;font-weight:400;color:#555!important;margin:48px 0 0!important;max-width:22em!important}
+body .wv2-root .wv2-fold{margin-top:36px}
+body .wv2-root .wv2-fold-t{font-size:22px!important;font-weight:400!important;color:#2563eb}
+body .wv2-root .wv2-hook{display:none!important}
+body .wv2-root .wv2-letter-in{max-width:760px!important;margin-top:40px!important}
+body .wv2-root .wv2-letter-in p,body .wv2-root .wv2-letter-in .wv2-letter-p,body .wv2-root .wv2-homeclose p,body .wv2-root .wv2-homeclose .wv2-letter-p{font-size:22px!important;line-height:1.6!important;color:#333!important;max-width:760px!important;margin:0 0 32px!important}
+body .wv2-root .wv2-letter-in u,body .wv2-root .wv2-letter-in p>u{text-decoration:none!important}
+body .wv2-root .wv2-letter-in em{color:inherit!important}
+body .wv2-root .wv2-homeclose{max-width:760px!important;margin:clamp(120px,16vh,180px) 0 0!important}
+body .wv2-root .wv2-sign,body .wv2-root .wv2-letter-in .wv2-sign{font-size:15px!important;letter-spacing:0!important;text-transform:none!important;margin:40px 0 0!important}
+body .wv2-root .wv2-dest{margin-top:120px!important;max-width:760px}
+body .wv2-root .wv2-ps{border:0!important}
+body .wv2-root .wv2-ps-cta,body .wv2-root .wv2-ps-t,body .wv2-root .wv2-ps-title{font-size:22px!important;border:0!important;letter-spacing:0!important;color:#111}
+body .wv2-root .wv2-contact{border:0!important;margin-top:96px!important;padding:0!important}
+body .wv2-root .wv2-contact .wv2-label{font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:#888!important}
+body .wv2-root .wv2-contact .wv2-links{font-size:22px!important}
+body .wv2-root .wv2-contact .wv2-links a{border-bottom:0!important;color:#2563eb}
+/* Full Story: same scale, lines out */
+body .wv2-root .wv2-label{font-size:28px!important}
+body .wv2-root .wv2-rows,body .wv2-root .wv2-works,body .wv2-root .wv2-row{border-color:transparent!important}
+body .wv2-root .wv2-rowtitle{font-size:22px!important;font-weight:500}
+body .wv2-root .wv2-rowdetail,body .wv2-root .wv2-sub{font-size:18px!important;line-height:1.6!important}
+body .wv2-root .wv2-detail-x,body .wv2-root .wv2-detail-t,body .wv2-root .wv2-detail-sub{max-width:760px!important}
+body .wv2-root .wv2-dest{border:0!important}body .wv2-root .wv2-dest-a{border:0!important;padding:0!important}body .wv2-root .wv2-dest-t{font-size:22px!important}body .wv2-root .wv2-dest-d{font-size:15px!important;margin-top:8px!important}body .wv2-root .wv2-dest-ar{font-size:22px!important}
+body .wv2-root .wv2-hero .wv2-portrait{align-self:start!important;grid-column:2;grid-row:1 / span 8}
+body .wv2-root .wv2-hero{align-items:start!important}
+body .wv2-root .wv2-path{grid-template-columns:minmax(0,600px) 1fr!important}
+body .wv2-root .wv2-map-svg{max-width:600px!important;margin:0!important}
+body .wv2-root .wv2-storyclose{max-width:760px;margin:140px 0 0!important}
+body .wv2-root .wv2-storyclose *{text-align:left!important;margin-left:0!important}
+body .wv2-root .wv2-storyclose p{font-size:22px!important;line-height:1.6!important;max-width:760px!important}
+body .wv2-root .wv2-contact .wv2-links a{color:#111!important}
+body .wv2-root .wv2-b-t{font-size:28px!important;font-weight:500!important;letter-spacing:-.01em!important}
+body .wv2-root .wv2-b>summary{padding:22px 0!important}
+body .wv2-root .wv2-b,body .wv2-root .wv2-acc{border-color:#f0f0f0!important}
+body .wv2-root .wv2-b-x{max-width:760px}
+body .wv2-root .wv2-e{margin:0 0 88px!important}
+body .wv2-root .wv2-e-tag,body .wv2-root .wv2-e-s,body .wv2-root .wv2-rowlinks,body .wv2-root .wv2-rowlinks a,body .wv2-root .wv2-edu-b,body .wv2-root .wv2-edu-a{font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
+body .wv2-root .wv2-e-t{font-size:26px!important;font-weight:500!important;line-height:1.25!important;margin:6px 0 10px!important}
+body .wv2-root .wv2-e-x,body .wv2-root .wv2-lead,body .wv2-root .wv2-rest{font-size:20px!important;line-height:1.6!important}
+body .wv2-root .wv2-edu{border-top:0!important}
+}
+</style>
+<style id="pause-align">
+.wv2-root .wv2-pause{width:100%!important;max-width:100%!important;margin:72px 0 0!important;padding:0!important;text-align:left!important;display:block!important}
+.wv2-root .wv2-pause img{display:block!important;margin:0!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+@media(min-width:1100px){.wv2-root .wv2-pause{max-width:760px}.wv2-root .wv2-pause img{max-width:760px!important}}
+@media(min-width:700px) and (max-width:1099px){.wv2-root .wv2-pause{max-width:560px}}
+</style>
+</head>
+<body><div id="root"></div><script type="module" src="/main.js?v=20261203d"></script></body>
 </html>
