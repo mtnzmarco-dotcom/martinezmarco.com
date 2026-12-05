@@ -340,6 +340,67 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 body .wv2-root .wv2-hero .wv2-h1{font-family:"TitleInter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:340!important;letter-spacing:-.04em!important;line-height:1.08!important;font-stretch:100%!important}
 @media(min-width:1100px){body .wv2-root .wv2-hero .wv2-h1{font-size:clamp(59px,4.85vw,89px)!important}}
 @media(max-width:1099px){body .wv2-root .wv2-hero .wv2-h1{font-size:clamp(33px,9.1vw,55px)!important}}
-body .wv2-root .wv2-navlink,body .wv2-root .wv2-lang,body .wv2-root .wv2-langb,body .wv2-root .wv2-fold-t{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.14em!important;font-size:11px!important;font-weight:400!important}</style></head>
-<body><div id="root"></div><script type="module" src="/main.js?v=20261203e"></script></body>
+body .wv2-root .wv2-navlink,body .wv2-root .wv2-lang,body .wv2-root .wv2-langb,body .wv2-root .wv2-fold-t{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.14em!important;font-size:11px!important;font-weight:400!important}</style><style id="type-blend2">
+body .wv2-root .wv2-dest-t,body .wv2-root .wv2-b-t{font-family:"TitleInter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:340!important;letter-spacing:-.03em!important;line-height:1.1!important;font-stretch:100%!important}
+body .wv2-root .wv2-dest-t{font-size:26px!important}
+body .wv2-root .wv2-b-t{font-size:32px!important}
+body .wv2-root .wv2-e-t{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif!important;font-weight:380!important;letter-spacing:-.022em!important}
+@media(max-width:700px){body .wv2-root .wv2-dest-t{font-size:23px!important}body .wv2-root .wv2-b-t{font-size:26px!important}}
+</style>
+<style id="layout2">
+body .wv2-root .wv2-sign,body .wv2-root .wv2-letter-in .wv2-sign,body .wv2-root .wv2-storyclose .wv2-sign,body .wv2-root .wv2-homeclose .wv2-sign{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-size:22px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#111!important;line-height:1.4!important}
+body .wv2-root .wv2-pause img{aspect-ratio:auto!important;object-fit:contain!important;height:auto!important}
+@media(min-width:1000px){
+body .wv2-root main{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);column-gap:72px;align-items:start}
+body .wv2-root main>*{grid-column:1/-1}
+body .wv2-root main>.wv2-mapsec{grid-column:1;grid-row:1}
+body .wv2-root main>.wv2-acc{grid-column:2;grid-row:1;align-self:start;margin-top:64px;min-width:0}
+body .wv2-root .wv2-acc .wv2-b-x{max-width:100%!important;width:auto!important}
+}
+</style>
+<style id="polish2">
+@media(max-width:700px){body .wv2-root .wv2-sign,body .wv2-root .wv2-letter-in .wv2-sign,body .wv2-root .wv2-storyclose .wv2-sign,body .wv2-root .wv2-homeclose .wv2-sign{font-size:15px!important}}
+body .wv2-root .wv2-b-t,body .wv2-root .wv2-dest-t{transition:color .35s ease,letter-spacing .35s ease}
+@media(hover:hover){body .wv2-root summary:hover .wv2-b-t,body .wv2-root .wv2-dest-a:hover .wv2-dest-t{color:#2563eb}}
+body .wv2-root summary:focus-visible,body .wv2-root a:focus-visible{outline:1px solid #2563eb;outline-offset:6px}
+</style>
+<style id="optA">
+@media(min-width:1000px){
+body .wv2-root .wv2-mapsec{position:sticky;top:28px;align-self:start}
+body .wv2-root .wv2-path{grid-template-columns:1fr!important}
+body .wv2-root .wv2-path svg{width:auto!important;height:min(862px,calc(100vh - 170px))!important;max-width:100%}
+body .wv2-root main{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}
+body .wv2-root main>.wv2-acc{margin-top:0!important}
+}
+</style>
+<style id="optB">
+@media(min-width:1000px){
+body .wv2-root main>.wv2-acc{display:flex;flex-direction:column;min-height:calc(100vh - 170px);margin-top:0!important;padding-top:50px}
+body .wv2-root .wv2-acc>details.wv2-b:not([open]){flex:1 1 0;display:flex;align-items:center}
+body .wv2-root .wv2-acc>details.wv2-b:not([open])>summary{width:100%}
+}
+</style>
+<style id="optH">
+@media(min-width:900px){
+body .wv2-root .wv2-hero{grid-template-rows:auto 1fr auto auto!important;align-items:start!important;margin-bottom:0!important;row-gap:0}
+body .wv2-root .wv2-hero-text,body .wv2-root .wv2-hero-text>details.wv2-fold{display:contents!important}
+body .wv2-root .wv2-hero .wv2-h1{grid-column:1;grid-row:1}
+body .wv2-root .wv2-hero .wv2-standfirst{grid-column:1;grid-row:2;align-self:end!important;margin:32px 0 28px!important}
+body .wv2-root .wv2-hero .wv2-fold>summary{grid-column:1;grid-row:3;align-self:end;margin:0}
+body .wv2-root .wv2-hero .wv2-portrait{grid-column:2;grid-row:1/4}
+body .wv2-root .wv2-hero .wv2-letter-in{grid-column:1/-1;grid-row:4;max-width:760px}
+}
+</style>
+<style id="optM">
+@media(min-width:1000px){
+body .wv2-root main>.wv2-acc{--H:min(862px,calc(100vh - 170px));margin-top:calc(153.5px + .116*var(--H) - .0851*var(--H))!important;height:calc(.851*var(--H));min-height:0!important;padding-top:0!important}
+body .wv2-root .wv2-acc>details.wv2-b[open]{flex:0 0 auto}
+}
+@media(min-width:900px){
+body .wv2-root .wv2-homeclose p,body .wv2-root .wv2-letter-in p,body .wv2-root .wv2-letter-m p{max-width:560px!important}
+body .wv2-root .wv2-homeclose{max-width:560px!important}
+}
+</style>
+</head>
+<body><div id="root"></div><script type="module" src="/main.js?v=20261205a"></script></body>
 </html>
