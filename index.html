@@ -291,6 +291,51 @@ body .wv2-root .wv2-homeclose{margin-top:56px!important}@media(max-width:899px){
 .wv2-root .wv2-letter p:has(img[src="/surf.jpg"]){margin-bottom:0!important}
 @media(min-width:900px){body .wv2-root .wv2-hero{row-gap:0!important}}
 </style>
+<style id="motion">
+/* Motion layer (Dec 2026): slow reveals, soft clicks, lighter title. Nothing here changes content. */
+:root{--mm-ease:cubic-bezier(.16,1,.3,1)}
+body .wv2-root .wv2-hero .wv2-h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:300!important;letter-spacing:-.06em!important;line-height:1.04!important;font-stretch:90%;-webkit-font-smoothing:antialiased}
+body .wv2-root .wv2-hero .wv2-h1 .wv2-accent,body .wv2-root .wv2-hero .wv2-h1 em{font-weight:300!important}
+@media(min-width:1100px){body .wv2-root .wv2-hero .wv2-h1{font-size:clamp(60px,4.9vw,90px)!important;max-width:11.5em!important}}
+@media(max-width:1099px){body .wv2-root .wv2-hero .wv2-h1{font-size:clamp(34px,9.2vw,56px)!important}}
+a,button,summary,.wv2-navlink,.wv2-langb{transition:color .8s var(--mm-ease),opacity .8s var(--mm-ease),border-color .8s var(--mm-ease),background-color .8s var(--mm-ease)}
+a:active,button:active,summary:active{opacity:.55;transition-duration:.12s}
+summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+@keyframes mm-rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes mm-fade{from{opacity:0}to{opacity:1}}
+@keyframes mm-open{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.wv2-root .wv2-hero .wv2-h1{animation:mm-rise 1.6s var(--mm-ease) .05s both}
+.wv2-root .wv2-hero .wv2-standfirst{animation:mm-rise 1.6s var(--mm-ease) .35s both}
+.wv2-root .wv2-hero .wv2-fold{animation:mm-rise 1.6s var(--mm-ease) .6s both}
+.wv2-root .wv2-hero .wv2-portrait{animation:mm-fade 2.4s ease .25s both}
+.wv2-root .wv2-top{animation:mm-fade 1.8s ease both}
+body.mm-route .wv2-root>*:not(.wv2-top):not(.wv2-hero){animation:mm-rise 1.3s var(--mm-ease) both}
+body.mm-route .wv2-root .wv2-hero .wv2-h1{animation:mm-rise 1.6s var(--mm-ease) .05s both}
+.mm-r{opacity:0;transform:translate3d(0,26px,0);transition:opacity 1.3s var(--mm-ease),transform 1.5s var(--mm-ease);will-change:opacity,transform}
+.mm-r.mm-in{opacity:1;transform:none}
+details[open]>*:not(summary){animation:mm-open 1s var(--mm-ease) both}
+details[open]>*:not(summary):nth-child(3){animation-delay:.08s}
+details[open]>*:not(summary):nth-child(4){animation-delay:.16s}
+}
+@media(prefers-reduced-motion:reduce){.mm-r{opacity:1;transform:none}}
+</style>
+<script id="motion-js">
+(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var SEL='.wv2-letter p,.wv2-letter img,.wv2-homeclose,.wv2-pause,.wv2-contact,.wv2-ps,.wv2-dest,.wv2-storyclose,.wv2-e,.wv2-label,.wv2-h2,.wv2-path,.wv2-b,.wv2-row,.wv2-rowdetail,.wv2-sub';
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mm-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+var q=false;
+function scan(){q=false;var n=document.querySelectorAll(SEL);for(var i=0;i<n.length;i++){var el=n[i];if(el.__mm||el.closest('.wv2-hero')||el.closest('details:not([open])')||el.closest('.wv2-r'))continue;if(el.parentElement&&el.parentElement.closest('.mm-r'))continue;el.__mm=1;el.classList.add('mm-r');io.observe(el);}}
+function sched(){if(!q){q=true;requestAnimationFrame(scan);}}
+function route(){document.body.classList.remove('mm-route');void document.body.offsetWidth;document.body.classList.add('mm-route');var all=document.querySelectorAll('.mm-r');for(var i=0;i<all.length;i++){all[i].classList.remove('mm-r','mm-in');all[i].__mm=0;try{io.unobserve(all[i]);}catch(e){}}sched();}
+var ps=history.pushState;history.pushState=function(){var r=ps.apply(this,arguments);setTimeout(route,30);return r;};
+window.addEventListener('popstate',function(){setTimeout(route,30);});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wv2-langb');if(b)setTimeout(route,60);},true);
+function go(){var r=document.getElementById('root');if(!r)return;new MutationObserver(sched).observe(r,{childList:true,subtree:true});sched();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
 </head>
 <body><div id="root"></div><script type="module" src="/main.js?v=20261203e"></script></body>
 </html>
