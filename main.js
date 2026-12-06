@@ -173,7 +173,7 @@ let wvC=en?[
 let wvA=[
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
-["leg","","","","50% 50%"],["ipad","","Geometric design, 2021","Dise\u00f1o geom\u00e9trico, 2021","50% 40%"]];
+["leg","","Thesis, 2021/22","Tesis, 2021/22","50% 50%"],["ipad","","Geometric design, 2021","Dise\u00f1o geom\u00e9trico, 2021","50% 40%"]];
 let wvO=[
 ["thesis-f","p","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
 ["keep","p","52% 45%","MASKIN","Detail","Detalle"],
