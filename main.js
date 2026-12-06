@@ -167,7 +167,7 @@ let wvA=[
 ["mwc","MASKIN","MWC","MWC","28% 40%"],
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
-["xray","","","","80% 40%"],
+
 ["ipad","","","","50% 40%"]];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
