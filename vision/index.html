@@ -30,7 +30,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-root{max-width:none;margin:0;padding:18px 20px 120px}
 @media(min-width:900px){.vb-root{padding:44px clamp(24px,3vw,48px) 160px}}
 .vb-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px}
-.vb-mark{width:30px;height:18px;display:block}
+.vb-mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}
 .vb-nav{display:flex;align-items:center;gap:16px}
 .vb-nav a,.vb-lang,.vb-lang button{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase}
 .vb-nav a{color:#8a8a8a;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
@@ -45,7 +45,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 @media(min-width:701px){.vb-top{top:22px}}
 @media(min-width:900px){.vb-top{top:0;margin:0 37px}}
 @media(min-width:1000px){.vb-top{top:8px;margin:0 8px}}
-@media(min-width:1100px){.vb-mark{width:36px;height:22px}}
+@media(min-width:1100px){.vb-mark{width:36px;height:22px;object-fit:contain;object-position:left center}}
 .vb-intro{margin:88px 0 80px}
 .vb-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-bottom:22px}
 .vb-line{font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:clamp(26px,7.3vw,44px);color:#111;max-width:15em;text-wrap:balance;margin-left:-.03em}
@@ -104,7 +104,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <body>
 <div class="vb-root">
 <header class="vb-top">
-<a href="/" class="vb-brand" aria-label="Home"><svg class="vb-mark" viewBox="34 66 88 52" role="img" aria-label="Álvaro Martínez-Marco" fill="none" stroke-linecap="round"><path d="M66 110.5 L90 73.5" stroke="#111" stroke-width="7"/><path d="M50 92 H106" stroke="#2563eb" stroke-width="5"/></svg></a>
+<a href="/" class="vb-brand" aria-label="Home"><img class="vb-mark" src="/logo-mark.svg" alt="Álvaro Martínez-Marco" width="590" height="410"></a>
 <nav class="vb-nav">
 <a href="/" data-t="home">Home</a>
 <a href="/story" data-t="story">Story</a>
