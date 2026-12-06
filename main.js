@@ -163,10 +163,20 @@ wvAP("LesCoins d'Art",t.pressDesign[0].links),
 wvAP("Finanzas Canallas",t.pressDesign[1].links),
 wvAP(t.hacksLabel,[t.hacks[0].links[0]].concat(t.pressDesign[3].links)),
 wvAP(t.circlesLabel,t.circles[0].links)];
+let wvO=[
+["render","p","58% 50%","MASKIN","Render","Render"],
+["thesis","c","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
+["pack","p","50% 40%","MASKIN","Packaging, UNE 0065/2020","Packaging, UNE 0065/2020"],
+["eu","c","","MASKIN","EU registered design, EUIPO, 2021","Dise\u00f1o registrado de la UE, EUIPO, 2021"],
+["press","p","45% 30%","LesCoins d\u2019Art","Heraldo-Diario de Soria, 21 Oct 2022","Heraldo-Diario de Soria, 21 oct 2022"],
+["sketch","c","","MASKIN","Sketches, UPF, 2020","Bocetos, UPF, 2020"],
+["lescoins","p","82% 40%","LesCoins d\u2019Art","080 Barcelona Fashion","080 Barcelona Fashion"],
+["proto","c","","MASKIN","Prototypes, UPF, 2020","Prototipos, UPF, 2020"]];
 return Be("main",{children:[
 te("section",{className:"wv2-section wv2-storyhero",children:te("h1",{className:"wv2-storyhero-t"+(en?"":" wv2-es"),children:en?"Access to care, and its quality, engineered and designed":"El acceso a la atenci\u00f3n sanitaria y su calidad, con ingenier\u00eda y dise\u00f1o"})}), Be("section",{className:"wv2-section wv2-mapsec",id:"wv2-map",children:[
 te("p",{className:"wv2-sub wv2-hint2",children:wvAL.hint}),
 te("div",{className:"wv2-path",children:te(V4,{lang:e.lang,selected:null,onSelect:wvAGo,ariaLabel:t.pathLabel})})]}),
 te("div",{className:"wv2-acc",children:[te("div",{className:"wv2-feat",id:"wv2-feat",children:wvFeat}),te("p",{className:"wv2-themes-l",children:en?"Five themes":"Cinco temas"}),wvAB("med",wvAL.med,med),wvAB("des",wvAL.des,des),wvAB("soc",wvAL.soc,soc),wvAB("tec",wvAL.tec,tec),wvAB("pre",wvAL.pre,pre)]}),
+te("section",{className:"wv2-section wv2-objects",children:[te("p",{className:"wv2-themes-l",children:en?"Objects":"Objetos"}),te("div",{className:"wv2-obj-g",children:wvO.map((o,i)=>Be("figure",{className:"wv2-obj wv2-obj-"+o[1],tabIndex:0,style:{"--i":i},children:[te("div",{className:"wv2-obj-ph",children:te("img",{src:"/img/obj-"+o[0]+".jpg",alt:o[3]+". "+(en?o[4]:(o[5]||o[4])),loading:"lazy",style:o[2]?{objectPosition:o[2]}:null})}),Be("figcaption",{children:[te("b",{children:o[3]}),te("span",{children:en?o[4]:(o[5]||o[4])})]})]}))})]}),
 Be("section",{className:"wv2-letter wv2-storyclose",children:[te("p",{className:"wv2-letter-p",dangerouslySetInnerHTML:{__html:t.letter[t.letter.length-2]}}),te("p",{className:"wv2-letter-p",dangerouslySetInnerHTML:{__html:t.letter[t.letter.length-1]}}),te("p",{className:"wv2-sign",children:t.sign})]}),
 te(G4,{lang:e.lang})]})};
