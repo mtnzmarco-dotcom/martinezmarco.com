@@ -163,6 +163,15 @@ wvAP("LesCoins d'Art",t.pressDesign[0].links),
 wvAP("Finanzas Canallas",t.pressDesign[1].links),
 wvAP(t.hacksLabel,[t.hacks[0].links[0]].concat(t.pressDesign[3].links)),
 wvAP(t.circlesLabel,t.circles[0].links)];
+let wvA=[
+["mwc","MASKIN","MWC","MWC","28% 40%"],
+["tef","","Telef\u00f3nica","Telef\u00f3nica","c"],
+["mundo","LesCoins d\u2019Art","El Mundo CyL, 29 Mar 2022","El Mundo CyL, 29 mar 2022","c"],
+["label","LesCoins d\u2019Art","Label","Etiqueta","c"],
+["rose","LesCoins d\u2019Art","Rose Bouquet","Rose Bouquet","50% 40%"],
+["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
+["expo","LesCoins d\u2019Art","Exhibition","Exposici\u00f3n","50% 70%"],
+["enaut","LesCoins d\u2019Art \u00d7 E\u00f1aut","Collaboration","Colaboraci\u00f3n","50% 45%"]];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
 ["thesis","c","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
@@ -180,5 +189,6 @@ te("p",{className:"wv2-sub wv2-hint2",children:wvAL.hint}),
 te("div",{className:"wv2-path",children:te(V4,{lang:e.lang,selected:null,onSelect:wvAGo,ariaLabel:t.pathLabel})})]}),
 te("div",{className:"wv2-acc",children:[te("div",{className:"wv2-feat",id:"wv2-feat",children:wvFeat}),te("p",{className:"wv2-themes-l",children:en?"Five themes":"Cinco temas"}),wvAB("med",wvAL.med,med),wvAB("des",wvAL.des,des),wvAB("soc",wvAL.soc,soc),wvAB("tec",wvAL.tec,tec),wvAB("pre",wvAL.pre,pre)]}),
 te("section",{className:"wv2-section wv2-objects",children:[te("p",{className:"wv2-themes-l",children:en?"Objects":"Objetos"}),te("div",{className:"wv2-obj-g",children:wvO.map((o,i)=>Be("figure",{className:"wv2-obj wv2-obj-"+o[1],tabIndex:0,style:{"--i":i},children:[te("div",{className:"wv2-obj-ph",children:te("img",{src:"/img/obj-"+o[0]+".jpg",alt:o[3]+". "+(en?o[4]:(o[5]||o[4])),loading:"lazy",style:o[2]?{objectPosition:o[2]}:null})}),Be("figcaption",{children:[te("b",{children:o[3]}),te("span",{children:en?o[4]:(o[5]||o[4])})]})]}))})]}),
+te("section",{className:"wv2-section wv2-archive",children:[Be("div",{className:"wv2-arc-h",children:[te("p",{className:"wv2-themes-l",children:en?"Archive":"Archivo"}),Be("span",{className:"wv2-arc-n",children:[te("button",{type:"button","aria-label":en?"Previous":"Anterior","data-arc":"-1",children:"\u2190"}),te("button",{type:"button","aria-label":en?"Next":"Siguiente","data-arc":"1",children:"\u2192"})]})]}),te("div",{className:"wv2-arc",tabIndex:0,children:wvA.map((o,i)=>Be("figure",{className:"wv2-obj wv2-obj-"+(o[4]=="c"?"c":"p"),tabIndex:0,style:{"--i":i%4},children:[te("div",{className:"wv2-obj-ph",children:te("img",{src:"/img/arc-"+o[0]+".jpg",alt:(o[1]?o[1]+". ":"")+(en?o[2]:o[3]),loading:"lazy",style:o[4]=="c"?null:{objectPosition:o[4]}})}),Be("figcaption",{children:[te("b",{children:o[1]||"\u00a0"}),te("span",{children:en?o[2]:o[3]})]})]}))})]}),
 Be("section",{className:"wv2-letter wv2-storyclose",children:[te("p",{className:"wv2-letter-p",dangerouslySetInnerHTML:{__html:t.letter[t.letter.length-2]}}),te("p",{className:"wv2-letter-p",dangerouslySetInnerHTML:{__html:t.letter[t.letter.length-1]}}),te("p",{className:"wv2-sign",children:t.sign})]}),
 te(G4,{lang:e.lang})]})};
