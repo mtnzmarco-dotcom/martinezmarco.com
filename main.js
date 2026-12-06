@@ -165,24 +165,24 @@ wvAP(t.hacksLabel,[t.hacks[0].links[0]].concat(t.pressDesign[3].links)),
 wvAP(t.circlesLabel,t.circles[0].links)];
 let wvA=[
 ["mwc","MASKIN","MWC","MWC","28% 40%"],
-["tef","","Telef\u00f3nica","Telef\u00f3nica","c"],
-["mundo","LesCoins d\u2019Art","El Mundo CyL, 29 Mar 2022","El Mundo CyL, 29 mar 2022","c"],
-["label","LesCoins d\u2019Art","Label","Etiqueta","c"],
+["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
+
+["label","LesCoins d\u2019Art","Label","Etiqueta","38% 50%"],
 ["rose","LesCoins d\u2019Art","Rose Bouquet","Rose Bouquet","50% 40%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
 ["expo","LesCoins d\u2019Art","Exhibition","Exposici\u00f3n","50% 70%"],
-["enaut","LesCoins d\u2019Art \u00d7 E\u00f1aut","Collaboration","Colaboraci\u00f3n","50% 45%"]];
+["enautn","LesCoins d\u2019Art \u00d7 E\u00f1aut","Made in Spain","Made in Spain","50% 60%"],["enaut","LesCoins d\u2019Art \u00d7 E\u00f1aut","Collaboration","Colaboraci\u00f3n","50% 45%"]];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
-["thesis","c","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
+["thesis-f","p","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
 ["keep","p","52% 45%","MASKIN","Detail","Detalle"],
 ["pack","p","50% 40%","MASKIN","Packaging, UNE 0065/2020","Packaging, UNE 0065/2020"],
-["eu","c","","MASKIN","EU registered design, EUIPO, 2021","Dise\u00f1o registrado de la UE, EUIPO, 2021"],
+["eu-f","p","","MASKIN","EU registered design, EUIPO, 2021","Dise\u00f1o registrado de la UE, EUIPO, 2021"],
 ["press","p","45% 30%","LesCoins d\u2019Art","Heraldo-Diario de Soria, 21 Oct 2022","Heraldo-Diario de Soria, 21 oct 2022"],
 ["art","p","22% 55%","MASKIN","Packaging, printed art","Packaging, arte impreso"],
-["sketch","c","","MASKIN","Sketches, UPF, 2020","Bocetos, UPF, 2020"],
+["sketch-f","p","","MASKIN","Sketches, UPF, 2020","Bocetos, UPF, 2020"],
 ["lescoins","p","82% 40%","LesCoins d\u2019Art","080 Barcelona Fashion","080 Barcelona Fashion"],
-["proto","c","","MASKIN","Prototypes, UPF, 2020","Prototipos, UPF, 2020"]];
+["proto-f","p","","MASKIN","Prototypes, UPF, 2020","Prototipos, UPF, 2020"]];
 return Be("main",{children:[
 te("section",{className:"wv2-section wv2-storyhero",children:te("h1",{className:"wv2-storyhero-t"+(en?"":" wv2-es"),children:en?"Access to care, and its quality, engineered and designed":"El acceso a la atenci\u00f3n sanitaria y su calidad, con ingenier\u00eda y dise\u00f1o"})}), Be("section",{className:"wv2-section wv2-mapsec",id:"wv2-map",children:[
 te("p",{className:"wv2-sub wv2-hint2",children:wvAL.hint}),
