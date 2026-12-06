@@ -171,7 +171,6 @@ let wvC=en?[
 ["Dise\u00f1o","LesCoins d\u2019Art, 080 Barcelona Fashion. MASKIN, dise\u00f1o registrado de la UE, 2021","arc-miro","LesCoins d\u2019Art, Mir\u00f3"],
 ["Impacto","M\u00e1s all\u00e1 de la empresa: equidad en salud y soberan\u00eda tecnol\u00f3gica. El Youth Economic Circle forma a la pr\u00f3xima generación de l\u00edderes. En el comité de Econom\u00eda Digital de la American Chamber of Commerce en Espa\u00f1a, la soberan\u00eda tecnol\u00f3gica, la sanidad y los resultados de los pacientes son una misma conversación","",""],["Ahora","Salud digital con hospitales de toda Europa. Proyectos propios, en marcha","",""]];
 let wvA=[
-["mwc","MASKIN","MWC","MWC","28% 40%"],
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
 ["leg","","","","50% 50%"],["ipad","","Geometric design, 2021","Dise\u00f1o geom\u00e9trico, 2021","50% 40%"]];
