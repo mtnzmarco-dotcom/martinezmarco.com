@@ -163,7 +163,7 @@ wvAP("Finanzas Canallas",t.pressDesign[1].links),
 wvAP(t.hacksLabel,[t.hacks[0].links[0]].concat(t.pressDesign[3].links)),
 wvAP(t.circlesLabel,t.circles[0].links)];
 return Be("main",{children:[
-te("section",{className:"wv2-section wv2-storyhero",children:te("h1",{className:"wv2-storyhero-t",children:en?"Access to care, and its quality, through technology.":"El acceso a la atenci\u00f3n sanitaria y su calidad, mediante la tecnolog\u00eda."})}), Be("section",{className:"wv2-section wv2-mapsec",id:"wv2-map",children:[
+te("section",{className:"wv2-section wv2-storyhero",children:te("h1",{className:"wv2-storyhero-t"+(en?"":" wv2-es"),children:en?"Access to care, and its quality, through technology.":"El acceso a la atenci\u00f3n sanitaria y su calidad, mediante la tecnolog\u00eda."})}), Be("section",{className:"wv2-section wv2-mapsec",id:"wv2-map",children:[
 te("p",{className:"wv2-sub wv2-hint2",children:wvAL.hint}),
 te("div",{className:"wv2-path",children:te(V4,{lang:e.lang,selected:null,onSelect:wvAGo,ariaLabel:t.pathLabel})})]}),
 te("div",{className:"wv2-acc",children:[wvAB("med",wvAL.med,med),wvAB("des",wvAL.des,des),wvAB("soc",wvAL.soc,soc),wvAB("tec",wvAL.tec,tec),wvAB("pre",wvAL.pre,pre)]}),
