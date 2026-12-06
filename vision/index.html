@@ -11,8 +11,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;-webkit-font-smoothing:antialiased}
-.vb-root{max-width:1600px;margin:0 auto;padding:18px 22px 120px}
-@media(min-width:900px){.vb-root{padding:44px clamp(72px,8vw,160px) 160px}}
+.vb-root{max-width:none;margin:0;padding:18px 20px 120px}
+@media(min-width:900px){.vb-root{padding:44px clamp(24px,3vw,48px) 160px}}
 .vb-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px}
 .vb-mark{width:30px;height:18px;display:block}
 .vb-nav{display:flex;align-items:center;gap:16px}
@@ -36,18 +36,18 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-f{position:relative;overflow:hidden}
 .vb-f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
 @media(max-width:899px){
-.vb-board{display:grid;grid-template-rows:repeat(2,44vw);grid-auto-flow:column;grid-auto-columns:calc(50% - 4px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;margin:0;padding:0 0 10px;scrollbar-width:none}
+.vb-board{display:grid;grid-template-rows:repeat(2,42vw);grid-auto-flow:column;grid-auto-columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;margin:0;padding:0 0 10px;scrollbar-width:none}
 .vb-board::-webkit-scrollbar{display:none}
-.vb-f{margin:0;scroll-snap-align:start;cursor:pointer}
-.vb-f img{height:100%;object-fit:cover;object-position:50% 50%}
+.vb-f{margin:0;scroll-snap-align:start;cursor:pointer;height:42vw}
+.vb-f img{width:100%;height:100%;object-fit:contain}
 .vb-rail{left:-12px}
 }
 
 @media(min-width:900px){
-.vb-board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.vb-f{margin:0!important;cursor:pointer;aspect-ratio:4/3}
-.vb-f img{height:100%;object-fit:cover;object-position:50% 50%;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1)}
-.vb-f:hover img{transform:scale(1.045);filter:grayscale(0) contrast(1)}
+.vb-board{display:flex;flex-wrap:wrap;gap:6px}
+.vb-f{margin:0!important;cursor:pointer;flex:0 0 auto}
+.vb-f img{width:100%;height:100%;object-fit:contain;transition:filter .8s cubic-bezier(.16,1,.3,1)}
+.vb-f:hover img{filter:grayscale(0) contrast(1)}
 }
 
 .vb-end{margin:120px 0 0}
@@ -57,10 +57,10 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-endlink:hover span{color:#2563eb}
 .vb-foot{margin-top:120px;font-size:14px;color:#888}
 .vb-foot a{color:#111;text-decoration:none;border-bottom:1px solid #2563eb;padding-bottom:1px}
-#mm-tm{position:fixed;left:22px;bottom:12px;z-index:40}
-@media(min-width:900px){#mm-tm{left:clamp(72px,8vw,160px)}}
-#mm-tm>button{background:none;border:0;padding:10px 8px 10px 0;font-size:30px;letter-spacing:.04em;color:#c4c4c4;cursor:pointer;font-family:inherit}
-#mm-tm>button:hover{color:#8a8a8a}
+#mm-tm{position:fixed;left:20px;bottom:12px;z-index:40}
+@media(min-width:900px){#mm-tm{left:clamp(24px,3vw,48px)}}
+#mm-tm>button{background:none;border:0;padding:10px 8px 10px 0;font-size:34px;letter-spacing:.04em;color:#9a9a9a;cursor:pointer;font-family:inherit}
+#mm-tm>button:hover{color:#111}
 #mm-tm .mm-tm-pop{display:none;position:absolute;left:0;bottom:28px;width:min(260px,78vw);background:#fff;border:1px solid #efefef;padding:16px 18px;text-align:left}
 #mm-tm.on .mm-tm-pop{display:block}
 #mm-tm .mm-tm-pop p{font-size:10.5px;line-height:1.65;color:#b5b5b5;margin:0 0 10px;font-weight:300}
@@ -92,7 +92,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <main>
 <div class="vb-intro">
 <p class="vb-kicker" data-t="kicker">Vision</p>
-<p class="vb-line" data-t="intro">A field of references. Medicine, engineering and design, seen as one continuum.</p>
+<p class="vb-line" data-t="intro">A field of references.</p>
 </div>
 <div class="vb-board" id="board">
 <div class="vb-rail"><span class="vb-dot" id="raildot"></span></div>
@@ -127,6 +127,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <figure class="vb-f"><img src="img/29.jpg" width="1157" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/30.jpg" width="1051" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/31.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
+<figure class="vb-f"><img src="img/44.jpg" width="1400" height="1073" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/32.jpg" width="1170" height="1079" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/33.jpg" width="1170" height="1322" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/34.jpg" width="1078" height="1400" alt="" loading="lazy" decoding="async"></figure>
@@ -141,15 +142,6 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <figure class="vb-f"><img src="img/43.jpg" width="1106" height="1175" alt="" loading="lazy" decoding="async"></figure>
 </div>
 <div class="vb-end">
-<svg class="vb-cont" viewBox="0 0 760 210" fill="none" role="img" aria-label="Medicine, engineering and design as a continuum">
-<path id="vb-thread" d="M40 150 C 150 40, 260 40, 380 105 C 500 170, 610 170, 720 60" stroke="#2563eb" stroke-width="1" opacity=".8"/>
-<circle cx="40" cy="150" r="3" fill="#2563eb"/>
-<circle cx="532" cy="149" r="3" fill="#2563eb"/>
-<circle cx="720" cy="60" r="3" fill="#2563eb"/>
-<text x="40" y="184" font-size="12" letter-spacing="2.5" fill="#9a9a9a" font-family="inherit" data-t="w1">MEDICINE</text>
-<text x="532" y="182" font-size="12" letter-spacing="2.5" fill="#9a9a9a" font-family="inherit" text-anchor="middle" data-t="w2">ENGINEERING</text>
-<text x="720" y="44" font-size="12" letter-spacing="2.5" fill="#9a9a9a" font-family="inherit" text-anchor="end" data-t="w3">DESIGN</text>
-</svg>
 <a class="vb-endlink" href="/story"><span data-t="endlink">The path, in roles →</span></a>
 </div>
 <footer class="vb-foot"><a href="https://www.linkedin.com/in/alvaromartinezmarco" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
@@ -159,13 +151,22 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <div id="mm-tm"><button type="button" aria-label="Legal and privacy">™</button><div class="mm-tm-pop" role="note"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></div>
 <script>
 (function(){
-var T={en:{home:"Home",story:"Story",vision:"Vision",kicker:"Vision",intro:"A field of references. Medicine, engineering and design, seen as one continuum.",endlink:"The path, in roles →",w1:"MEDICINE",w2:"ENGINEERING",w3:"DESIGN"},
-es:{home:"Inicio",story:"Historia",vision:"Visión",kicker:"Visión",intro:"Un campo de referencias. Medicina, ingeniería y diseño como un continuo.",endlink:"El camino, en roles →",w1:"MEDICINA",w2:"INGENIERÍA",w3:"DISEÑO"}};
+var T={en:{home:"Home",story:"Story",vision:"Vision",kicker:"Vision",intro:"A field of references.",endlink:"The path, in roles →",w1:"MEDICINE",w2:"ENGINEERING",w3:"DESIGN"},
+es:{home:"Inicio",story:"Historia",vision:"Visión",kicker:"Visión",intro:"Un campo de referencias.",endlink:"El camino, en roles →",w1:"MEDICINA",w2:"INGENIERÍA",w3:"DISEÑO"}};
 function setLang(l){var d=T[l];document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k])el.textContent=d[k]});document.getElementById("lb-es").className=l==="es"?"on":"";document.getElementById("lb-en").className=l==="en"?"on":"";document.documentElement.lang=l;}
 var q=new URLSearchParams(location.search).get("lang");if(q==="es")setLang("es");
 document.getElementById("lb-es").addEventListener("click",function(){setLang("es")});
 document.getElementById("lb-en").addEventListener("click",function(){setLang("en")});
 var tm=document.getElementById("mm-tm");tm.querySelector("button").addEventListener("click",function(e){e.stopPropagation();tm.classList.toggle("on")});document.addEventListener("click",function(){tm.classList.remove("on")});
+var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
+figEls.forEach(function(f){var im=f.querySelector("img");var w=+im.getAttribute("width"),h=+im.getAttribute("height");f.__ar=w/h;f.style.setProperty("--ar",w+"/"+h);});
+var board=document.getElementById("board"),layT=null;
+function layout(){var i;if(window.innerWidth<900){var mh=Math.round(window.innerWidth*0.42);for(i=0;i<figEls.length;i++){figEls[i].style.height=mh+"px";figEls[i].style.width=Math.round(mh*figEls[i].__ar)+"px";}return;}
+var W=board.clientWidth,gap=6,S=2.0,rows=[],row=[],sum=0;
+figEls.forEach(function(f){row.push(f);sum+=f.__ar;if(sum>=S){rows.push([row,sum]);row=[];sum=0;}});
+if(row.length){if(row.length===1&&rows.length){var pr=rows[rows.length-1];var mv=pr[0].pop();pr[1]-=mv.__ar;row.unshift(mv);sum+=mv.__ar;}rows.push([row,sum]);}
+rows.forEach(function(r){var n=r[0].length;var h=(W-gap*(n-1))/r[1];var maxH=W/2.2;if(h>maxH)h=maxH;r[0].forEach(function(f){f.style.width=(h*f.__ar).toFixed(1)+"px";f.style.height=h.toFixed(1)+"px";});});}
+window.addEventListener("resize",function(){if(layT)clearTimeout(layT);layT=setTimeout(layout,120);});window.addEventListener("load",layout);layout();
 var dot=document.getElementById("raildot"),rail=dot.parentNode,ticking=false;
 function roll(){ticking=false;var h=rail.clientHeight-6;var max=document.documentElement.scrollHeight-window.innerHeight;var p=max>0?window.scrollY/max:0;dot.style.transform="translate3d(0,"+(p*h).toFixed(1)+"px,0)";}
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(roll)}}

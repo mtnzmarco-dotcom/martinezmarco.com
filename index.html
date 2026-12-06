@@ -219,7 +219,7 @@ window.addEventListener('scroll',upd,{passive:true});window.addEventListener('re
 (function(){
 function mark(){var p=location.pathname.replace(/\/+$/,'')||'/';var a=document.querySelectorAll('.wv2-navlink');for(var i=0;i<a.length;i++){var h=(a[i].getAttribute('href')||'/').replace(/\/+$/,'')||'/';var on=h==='/'?p==='/':(p===h||p.indexOf(h+'/')===0);if(a[i].classList.contains('wv2-here')!==on)a[i].classList.toggle('wv2-here',on);}}
 function keep(){var e=document.querySelectorAll('.wv2-letter em');for(var i=0;i<e.length;i++){var k=i===e.length-1;if(e[i].classList.contains('wv2-keep')!==k)e[i].classList.toggle('wv2-keep',k);}}
-function hero(){var p=document.querySelector('.wv2-portrait');if(!p)return;var G='/gaze-portrait.svg';if(p.getAttribute('data-ph')!==G){p.setAttribute('data-ph',G);p.src=G;p.removeAttribute('srcset');}if(!p.classList.contains('wv2-hero-ph'))p.classList.add('wv2-hero-ph');}
+function hero(){var p=document.querySelector('.wv2-portrait');if(!p)return;var G='/gaze-portrait.jpg';if(p.getAttribute('data-ph')!==G){p.setAttribute('data-ph',G);p.src=G;p.removeAttribute('srcset');}if(!p.classList.contains('wv2-hero-ph'))p.classList.add('wv2-hero-ph');}
 function start(){mark();keep();hero();new MutationObserver(function(){mark();keep();hero();}).observe(document.getElementById('root'),{childList:true,subtree:true});window.addEventListener('popstate',mark);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
@@ -462,10 +462,69 @@ body .wv2-root .wv2-hero .wv2-h1{animation:mm-fade 1.1s ease-out .05s both!impor
 #mm-tm .mm-tm-pop p:last-child{margin-bottom:0}
 </style>
 <style>body .wv2-root .wv2-hero .wv2-h1,body .wv2-root .wv2-hero .wv2-h1 em{font-weight:500!important}</style>
-<style>#mm-tm{left:22px}
-#mm-tm>button{font-size:30px;letter-spacing:.04em;padding:10px 8px 10px 0}
-@media(min-width:900px){#mm-tm{left:56px}}
+<style>#mm-tm{left:20px}
+#mm-tm>button{font-size:34px;letter-spacing:.04em;padding:10px 8px 10px 0;color:#9a9a9a}
+#mm-tm>button:hover{color:#111}
+@media(min-width:900px){#mm-tm{left:clamp(24px,3vw,48px)}}
 </style>
+<style id="ronda-wide">
+/* Common wide layout system (6 Dec): same container and left margin on Home/Story/Vision, separate desktop and mobile rhythms. */
+@media(min-width:1000px){
+body .wv2-root{max-width:none!important;padding:44px clamp(24px,3vw,48px) 160px!important}
+body .wv2-root .wv2-hero{grid-template-columns:minmax(0,1fr) minmax(300px,24vw)!important;grid-template-rows:auto auto auto auto!important;align-items:start!important;column-gap:clamp(48px,5vw,110px)!important}
+body .wv2-root .wv2-hero .wv2-standfirst{align-self:start!important;margin:44px 0 0!important}
+body .wv2-root .wv2-hero .wv2-fold>summary{align-self:start!important}
+body .wv2-root .wv2-path svg{height:min(600px,calc(100vh - 190px))!important}
+body .wv2-root main>.wv2-acc{min-height:0!important;padding-top:0!important}
+body .wv2-root main>.wv2-acc>details.wv2-b:not([open]){flex:0 0 auto!important;display:block!important}
+body .wv2-root main>.wv2-pause{grid-column:1;grid-row:2;width:100%;max-width:430px;margin:88px 0 0!important}
+body .wv2-root main>.wv2-storyclose:not(.wv2-homeclose){grid-column:2;grid-row:2;margin:88px 0 0!important;max-width:640px}
+body .wv2-root main>.wv2-contact{grid-column:1/-1}
+body .wv2-root .wv2-storyclose:not(.wv2-homeclose) p{margin:0 0 26px!important}
+body .wv2-root .wv2-storyclose:not(.wv2-homeclose) .wv2-sign{margin:56px 0 0!important}
+body .wv2-root .wv2-contact{margin-top:56px!important}
+.wv2-pause img{transition:filter .8s cubic-bezier(.16,1,.3,1)}
+.wv2-pause:hover img{filter:grayscale(0) contrast(1)!important}
+}
+@media(max-width:999px){
+body .wv2-root .wv2-pause{margin:64px 0 0!important}
+body .wv2-root .wv2-storyclose:not(.wv2-homeclose){margin:56px 0 0!important}
+body .wv2-root .wv2-storyclose:not(.wv2-homeclose) p{margin:0 0 22px!important}
+body .wv2-root .wv2-storyclose:not(.wv2-homeclose) .wv2-sign{margin:40px 0 0!important}
+body .wv2-root .wv2-contact{margin-top:56px!important}
+}
+</style>
+<script id="align-js">
+/* Story: centers each theme of the list on the height of its map milestone (desktop, all closed). */
+(function(){
+var rq=0;
+function clearA(acc,items){acc.style.height='';acc.style.marginTop='';items.forEach(function(d){d.style.marginTop='';});}
+function align(){rq=0;
+if(window.innerWidth<1000)return;
+var svg=document.querySelector('.wv2-map-svg'),acc=document.querySelector('.wv2-acc');
+if(!svg||!acc)return;
+var items=Array.prototype.slice.call(acc.querySelectorAll(':scope>details.wv2-b'));
+if(!items.length)return;
+if(items.some(function(d){return d.open})){clearA(acc,items);return;}
+var nodes=Array.prototype.slice.call(svg.querySelectorAll('.wv2-node')).map(function(g){var c=g.querySelector('circle');return c?c.getBoundingClientRect():null}).filter(Boolean);
+if(nodes.length<2)return;
+var sr=svg.getBoundingClientRect();
+var fr=nodes.map(function(r){return (r.top+r.height/2-sr.top)/sr.height}).sort(function(a,b){return a-b});
+clearA(acc,items);
+var ar=acc.getBoundingClientRect();
+acc.style.marginTop=Math.max(0,(sr.top-ar.top))+'px';
+var H=sr.height;acc.style.height=H+'px';
+var pick=items.map(function(_,i){return fr[Math.round(i*(fr.length-1)/(items.length-1))];});
+var used=0;
+items.forEach(function(d,i){var h=d.offsetHeight;var target=pick[i]*H-h/2;var mt=Math.max(i?10:0,target-used);d.style.marginTop=mt+'px';used+=h+mt;});
+}
+function sched(){if(!rq)rq=requestAnimationFrame(align);}
+window.addEventListener('resize',sched);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.wv2-acc summary'))setTimeout(sched,60);},true);
+function go(){var r=document.getElementById('root');if(!r)return;new MutationObserver(sched).observe(r,{childList:true,subtree:true});sched();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
 </head>
 <body><div id="root"></div><div id="mm-tm"><button type="button" aria-label="Legal and privacy">™</button><div class="mm-tm-pop" role="note"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></div>
 <script>(function(){var d=document.getElementById('mm-tm');d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();d.classList.toggle('on')});document.addEventListener('click',function(){d.classList.remove('on')})})();</script>
