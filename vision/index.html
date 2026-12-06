@@ -16,14 +16,14 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px}
 .vb-mark{width:30px;height:18px;display:block}
 .vb-nav{display:flex;align-items:center;gap:16px}
-.vb-nav a{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.vb-nav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:#6b6b6b;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 .vb-nav a:hover{color:#111}
 .vb-nav a.vb-here{color:#111;border-bottom-color:#2563eb}
-.vb-lang{font-size:9px;letter-spacing:.14em;color:#b5b5b5}
+.vb-lang{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b5b5b5}
 .vb-lang button{background:none;border:0;font:inherit;color:#b5b5b5;cursor:pointer;padding:2px 1px;letter-spacing:inherit}
 .vb-lang button.on{color:#6b6b6b;border-bottom:1px solid #ccc}
 .vb-lang .sep{color:#e2e2e2;padding:0 2px}
-@media(min-width:900px){.vb-mark{width:36px;height:22px}.vb-nav{gap:36px}.vb-nav a,.vb-lang{font-size:15px;letter-spacing:0;text-transform:none}.vb-lang button{letter-spacing:0}}
+@media(min-width:900px){.vb-mark{width:36px;height:22px}.vb-nav{gap:36px}}
 .vb-intro{margin:88px 0 80px}
 .vb-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-bottom:22px}
 .vb-line{font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:clamp(33px,9.1vw,55px);color:#111;max-width:15em;text-wrap:balance}
@@ -44,9 +44,9 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 }
 
 @media(min-width:900px){
-.vb-board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:start}
-.vb-f{margin:0!important;cursor:pointer}
-.vb-f img{transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1)}
+.vb-board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.vb-f{margin:0!important;cursor:pointer;aspect-ratio:4/3}
+.vb-f img{height:100%;object-fit:cover;object-position:50% 50%;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1)}
 .vb-f:hover img{transform:scale(1.045);filter:grayscale(0) contrast(1)}
 }
 
