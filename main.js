@@ -166,9 +166,11 @@ wvAP(t.circlesLabel,t.circles[0].links)];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
 ["thesis","c","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
+["keep","p","52% 45%","MASKIN","Detail","Detalle"],
 ["pack","p","50% 40%","MASKIN","Packaging, UNE 0065/2020","Packaging, UNE 0065/2020"],
 ["eu","c","","MASKIN","EU registered design, EUIPO, 2021","Dise\u00f1o registrado de la UE, EUIPO, 2021"],
 ["press","p","45% 30%","LesCoins d\u2019Art","Heraldo-Diario de Soria, 21 Oct 2022","Heraldo-Diario de Soria, 21 oct 2022"],
+["art","p","22% 55%","MASKIN","Packaging, printed art","Packaging, arte impreso"],
 ["sketch","c","","MASKIN","Sketches, UPF, 2020","Bocetos, UPF, 2020"],
 ["lescoins","p","82% 40%","LesCoins d\u2019Art","080 Barcelona Fashion","080 Barcelona Fashion"],
 ["proto","c","","MASKIN","Prototypes, UPF, 2020","Prototipos, UPF, 2020"]];
