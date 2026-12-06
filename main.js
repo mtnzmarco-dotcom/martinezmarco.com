@@ -159,13 +159,13 @@ wvAE(k9(e.lang,"maskin")+wvAL.ex,t.nodes.maskin.sub,t.nodes.maskin.text,[t.press
 
 let wvC=en?[
 ["Soria","Cold. Calm. Nature","soria",""],
-["Medicine","Roche, through START-TECH: Barcelona, Z\u00fcrich, Basel. Bristol Myers Squibb since March 2025: digital health with hospitals, 21 countries","",""],
+["Medicine","Roche, 2023\u20132025, through START-TECH: Barcelona, Z\u00fcrich, Basel. Bristol Myers Squibb, 2025\u20132026: digital health with hospitals, 21 countries","",""],
 ["Engineering","Biomedical Engineering, UPF Barcelona. iGEM gold medal, 2021. Bachelor\u2019s thesis, 2021/22: closed-loop control of injectable microstimulators. HEC Paris and IESE: medical devices and innovation","arc-leg",""],
 ["Wellbeing","","surf",""],
 ["Design","LesCoins d\u2019Art, 080 Barcelona Fashion. MASKIN, EU registered design, 2021","arc-miro","LesCoins d\u2019Art, Mir\u00f3"],
 ["Impact","Beyond the company: health equity and technological sovereignty. The Youth Economic Circle trains the next generation of leaders. On the Digital Economy board of the American Chamber of Commerce in Spain, technology sovereignty, healthcare and patient outcomes are one conversation","",""],["Now","Digital health with hospitals across Europe. Things of my own, in the making","",""]]:[
 ["Soria","Fr\u00edo. Calma. Naturaleza","soria",""],
-["Medicina","Roche, con START-TECH: Barcelona, Z\u00farich, Basilea. Bristol Myers Squibb desde marzo de 2025: salud digital con hospitales, 21 pa\u00edses","",""],
+["Medicina","Roche, 2023\u20132025, con START-TECH: Barcelona, Z\u00farich, Basilea. Bristol Myers Squibb, 2025\u20132026: salud digital con hospitales, 21 pa\u00edses","",""],
 ["Ingenier\u00eda","Ingenier\u00eda Biom\u00e9dica, UPF Barcelona. Medalla de oro iGEM, 2021. TFG, 2021/22: control en lazo cerrado de microestimuladores inyectables. HEC Paris e IESE: dispositivos m\u00e9dicos e innovaci\u00f3n","arc-leg",""],
 ["Bienestar","","surf",""],
 ["Dise\u00f1o","LesCoins d\u2019Art, 080 Barcelona Fashion. MASKIN, dise\u00f1o registrado de la UE, 2021","arc-miro","LesCoins d\u2019Art, Mir\u00f3"],
@@ -174,7 +174,7 @@ let wvA=[
 ["mwc","MASKIN","MWC","MWC","28% 40%"],
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
-["leg","","","","50% 50%"],["ipad","","","","50% 40%"]];
+["leg","","","","50% 50%"],["ipad","","Geometric design, 2021","Dise\u00f1o geom\u00e9trico, 2021","50% 40%"]];
 let wvO=[
 ["thesis-f","p","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
 ["keep","p","52% 45%","MASKIN","Detail","Detalle"],
