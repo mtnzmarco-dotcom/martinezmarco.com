@@ -166,12 +166,9 @@ wvAP(t.circlesLabel,t.circles[0].links)];
 let wvA=[
 ["mwc","MASKIN","MWC","MWC","28% 40%"],
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
-
-["label","LesCoins d\u2019Art","Label","Etiqueta","38% 50%"],
-["rose","LesCoins d\u2019Art","Rose Bouquet","Rose Bouquet","50% 40%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
-["expo","LesCoins d\u2019Art","Exhibition","Exposici\u00f3n","50% 70%"],
-["enautn","LesCoins d\u2019Art \u00d7 E\u00f1aut","Made in Spain","Made in Spain","50% 60%"],["enaut","LesCoins d\u2019Art \u00d7 E\u00f1aut","Collaboration","Colaboraci\u00f3n","50% 45%"]];
+["xray","","","","80% 40%"],
+["ipad","","","","50% 40%"]];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
 ["thesis-f","p","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
