@@ -155,12 +155,6 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <figure class="vb-f"><img src="img/35.jpg" width="1085" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/36.jpg" width="1134" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/37.jpg" width="1091" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/38.jpg" width="500" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/39.jpg" width="1112" height="1134" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/40.jpg" width="1121" height="1344" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/41.jpg" width="739" height="1078" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/42.jpg" width="1170" height="1086" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/43.jpg" width="1106" height="1175" alt="" loading="lazy" decoding="async"></figure>
 </div>
 <div class="vb-end">
 <a class="vb-endlink" href="/story"><span data-t="endlink">The path →</span></a>
@@ -182,11 +176,11 @@ var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
 figEls.forEach(function(f){var im=f.querySelector("img");var w=+im.getAttribute("width"),h=+im.getAttribute("height");f.__ar=w/h;f.style.setProperty("--ar",w+"/"+h);});
 var board=document.getElementById("board"),layT=null;
 function layout(){var i;if(window.innerWidth<900){var mh=Math.round(window.innerWidth*0.42);for(i=0;i<figEls.length;i+=2){var fa=figEls[i],fb=figEls[i+1];var wa=mh*fa.__ar,wb=fb?mh*fb.__ar:wa;var w=Math.round(Math.min(wa,wb));fa.style.height=mh+"px";fa.style.width=w+"px";if(fb){fb.style.height=mh+"px";fb.style.width=w+"px";}}return;}
-var W=board.clientWidth,gap=6,S=2.0,rows=[],row=[],sum=0;
+var W=Math.floor(board.getBoundingClientRect().width),gap=6,S=2.0,rows=[],row=[],sum=0;
 figEls.forEach(function(f){row.push(f);sum+=f.__ar;if(sum>=S){rows.push([row,sum]);row=[];sum=0;}});
 if(row.length){if(row.length===1&&rows.length){var pr=rows[rows.length-1];var mv=pr[0].pop();pr[1]-=mv.__ar;row.unshift(mv);sum+=mv.__ar;}rows.push([row,sum]);}
 rows.forEach(function(r){var n=r[0].length;var h=(W-gap*(n-1))/r[1];r[0].forEach(function(f){f.style.width=(Math.floor(h*f.__ar*10)/10).toFixed(1)+"px";f.style.height=h.toFixed(1)+"px";});});}
-window.addEventListener("resize",function(){if(layT)clearTimeout(layT);layT=setTimeout(layout,120);});window.addEventListener("load",layout);layout();
+window.addEventListener("resize",function(){if(layT)clearTimeout(layT);layT=setTimeout(layout,120);});window.addEventListener("load",layout);layout();var lastW=board.clientWidth;if(window.ResizeObserver){new ResizeObserver(function(){if(board.clientWidth!==lastW){lastW=board.clientWidth;layout();}}).observe(board);}
 var dot=document.getElementById("raildot"),rail=dot.parentNode,ticking=false;
 function roll(){ticking=false;var h=rail.clientHeight-6;var max=document.documentElement.scrollHeight-window.innerHeight;var p=max>0?window.scrollY/max:0;dot.style.transform="translate3d(0,"+(p*h).toFixed(1)+"px,0)";}
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(roll)}}
