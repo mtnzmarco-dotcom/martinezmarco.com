@@ -168,7 +168,7 @@ let wvA=[
 ["tef","","Telef\u00f3nica","Telef\u00f3nica","38% 50%"],
 ["miro","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3","50% 55%"],
 
-["ipad","","","","50% 40%"]];
+["leg","","","","50% 50%"],["ipad","","","","50% 40%"]];
 let wvO=[
 ["render","p","58% 50%","MASKIN","Render","Render"],
 ["thesis-f","p","","UPF","Bachelor\u2019s thesis, 2022","Trabajo de fin de grado, 2022"],
