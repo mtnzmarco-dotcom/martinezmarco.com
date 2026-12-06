@@ -580,8 +580,21 @@ body .wv2-root .wv2-storyhero-t{font-size:clamp(44px,4.4vw,62px);max-width:14em}
 body .wv2-root .wv2-storyhero-t.wv2-es{font-size:clamp(40px,4vw,56px);max-width:16em}
 body .wv2-root main>.wv2-mapsec{grid-row:2}
 body .wv2-root main>.wv2-acc{grid-row:2}
-body .wv2-root main>:not(.wv2-storyhero):not(.wv2-mapsec):not(.wv2-acc){grid-row:3}
+body .wv2-root main>.wv2-storyhero~:not(.wv2-mapsec):not(.wv2-acc){grid-row:3}
 body .wv2-root .wv2-bleed{width:100%;margin:0 0 32px;aspect-ratio:16/9}
+}
+@media(min-width:1000px){
+body .wv2-root .wv2-mapsec{margin-top:40px!important;top:20px!important}
+body .wv2-root .wv2-path svg{height:min(1000px,calc(100vh - 96px))!important}
+body .wv2-root main{column-gap:clamp(56px,5vw,120px)!important}
+body .wv2-root .wv2-acc{margin-top:40px!important}
+body .wv2-root .wv2-acc .wv2-e-x{max-width:62ch!important;font-size:clamp(16px,1.2vw,19px)!important}
+body .wv2-root .wv2-acc .wv2-e-x .wv2-lead{font-size:clamp(17px,1.3vw,21px)!important}
+body .wv2-root .wv2-acc .wv2-e-x .wv2-rest,body .wv2-root .wv2-acc .wv2-e-x .wv2-hl{font-size:inherit!important}
+body .wv2-root .wv2-acc .wv2-e-t{font-size:clamp(21px,1.6vw,26px)!important}
+body .wv2-root .wv2-acc .wv2-e-tag,body .wv2-root .wv2-acc .wv2-e-s,body .wv2-root .wv2-acc .wv2-edu-a,body .wv2-root .wv2-acc .wv2-edu-b{font-size:clamp(15px,1.1vw,17px)!important}
+body .wv2-root .wv2-acc .wv2-b-t{font-size:clamp(24px,1.9vw,32px)!important}
+body .wv2-root .wv2-bleed{aspect-ratio:2/1!important;max-height:56vh}
 }
 </style>
 </body>
