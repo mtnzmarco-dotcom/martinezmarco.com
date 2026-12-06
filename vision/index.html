@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script id="bluelab">(function(){try{var m=/[?&]blue=([abc])/.exec(location.search),k='bluelab';if(m)sessionStorage.setItem(k,m[1]);var v=sessionStorage.getItem(k)||'c';document.documentElement.setAttribute('data-blue',v)}catch(e){}})()</script>
+<style id="bluevars">html{--ui:#2563eb;--logo:#2563eb}html[data-blue=a]{--ui:#111;--logo:#2563eb}html[data-blue=b]{--ui:#111;--logo:#1f3a68}[style*="2563eb"]{color:var(--ui)!important}svg [fill="#2563eb"]{fill:var(--ui)}svg [stroke="#2563eb"]{stroke:var(--logo)}</style>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vision: Álvaro Martínez-Marco</title>
@@ -33,10 +36,10 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-nav a,.vb-lang,.vb-lang button{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase}
 .vb-nav a{color:#8a8a8a;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 .vb-nav a:hover{color:#111}
-.vb-nav a.vb-here{color:#111;border-bottom-color:#2563eb}
+.vb-nav a.vb-here{color:#111;border-bottom-color:var(--ui)}
 .vb-lang{color:#8a8a8a}
 .vb-lang button{background:none;border:0;font-family:inherit;color:#8a8a8a;cursor:pointer;padding:4px 1px;border-bottom:1px solid transparent}
-.vb-lang button.on{color:#111;border-bottom-color:#2563eb}
+.vb-lang button.on{color:#111;border-bottom-color:var(--ui)}
 .vb-lang .sep{color:#d8d8d8;padding:0 2px}
 @media(min-width:701px){.vb-nav a,.vb-lang,.vb-lang button{font-size:10px;letter-spacing:.16em}.vb-nav{gap:20px}}
 .vb-top{position:relative;top:8px;margin:0 10px}
@@ -52,7 +55,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .vb-board{position:relative}
 .vb-rail{position:absolute;top:0;bottom:0;left:-2px;width:1px;background:rgba(37,99,235,.16)}
 @media(min-width:900px){.vb-rail{left:-28px}}
-.vb-dot{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:#2563eb;opacity:.7;will-change:transform}
+.vb-dot{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:var(--ui);opacity:.7;will-change:transform}
 .vb-f{position:relative;overflow:hidden}
 .vb-f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
 @media(max-width:899px){
@@ -74,10 +77,10 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 @media(min-width:900px){.vb-end{margin:110px 0 0}}
 .vb-cont{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
 .vb-endlink{display:block;text-align:center;margin-top:0;font-size:14px;color:#111;text-decoration:none}
-.vb-endlink span{border-bottom:1px solid #2563eb;padding-bottom:2px}
-.vb-endlink:hover span{color:#2563eb}
+.vb-endlink span{border-bottom:1px solid var(--ui);padding-bottom:2px}
+.vb-endlink:hover span{color:var(--ui)}
 .vb-foot{margin-top:120px;font-size:14px;color:#888}
-.vb-foot a{color:#111;text-decoration:none;border-bottom:1px solid #2563eb;padding-bottom:1px}
+.vb-foot a{color:#111;text-decoration:none;border-bottom:1px solid var(--ui);padding-bottom:1px}
 #mm-tm{position:fixed;left:20px;bottom:12px;z-index:40}
 @media(min-width:900px){#mm-tm{left:clamp(24px,3vw,48px)}}
 #mm-tm>button{background:none;border:0;padding:12px 14px 12px 0;font-size:11px;font-weight:500;letter-spacing:.08em;color:#9a9a9a;cursor:pointer;font-family:inherit;line-height:1}
