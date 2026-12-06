@@ -174,6 +174,8 @@ let wvO=[
 ["pack","p","50% 40%","MASKIN","Packaging, UNE 0065/2020","Packaging, UNE 0065/2020"],
 ["eu-f","p","","MASKIN","EU registered design, EUIPO, 2021","Dise\u00f1o registrado de la UE, EUIPO, 2021"],
 ["miro","p","50% 55%","LesCoins d\u2019Art","Mir\u00f3","Mir\u00f3"],
+["lclabel","p","","LesCoins d\u2019Art","Label","Etiqueta"],
+["lcexpo","p","","LesCoins d\u2019Art","Shirts","Camisetas"],
 ["art","p","22% 55%","MASKIN","Packaging, printed art","Packaging, arte impreso"],
 ["sketch-f","p","","MASKIN","Sketches, UPF, 2020","Bocetos, UPF, 2020"],
 
