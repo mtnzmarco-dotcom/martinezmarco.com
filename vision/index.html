@@ -109,6 +109,7 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <a href="/" data-t="home">Home</a>
 <a href="/story" data-t="story">Story</a>
 <a href="/vision/" class="vb-here" data-t="vision">Vision</a>
+<a href="/letters/" data-t="letters">Letters</a>
 <span class="vb-lang"><button type="button" id="lb-es" aria-pressed="false">ES</button><span class="sep">|</span><button type="button" id="lb-en" class="on" aria-pressed="true">EN</button></span>
 </nav>
 </header>
@@ -165,8 +166,8 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <div id="mm-tm"><button type="button" aria-label="Legal and privacy">TM</button><div class="mm-tm-pop" role="note"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></div>
 <script>
 (function(){
-var T={en:{home:"Home",story:"Story",vision:"Vision",kicker:"Vision",intro:"A field of references",endlink:"The path →",w1:"MEDICINE",w2:"ENGINEERING",w3:"DESIGN"},
-es:{home:"Inicio",story:"Historia",vision:"Vision",kicker:"Vision",intro:"Un campo de referencias",endlink:"El camino →",w1:"MEDICINA",w2:"INGENIERÍA",w3:"DISEÑO"}};
+var T={en:{home:"Home",story:"Story",vision:"Vision",letters:"Letters",kicker:"Vision",intro:"A field of references",endlink:"The path →",w1:"MEDICINE",w2:"ENGINEERING",w3:"DESIGN"},
+es:{home:"Inicio",story:"Historia",vision:"Vision",letters:"Cartas",kicker:"Vision",intro:"Un campo de referencias",endlink:"El camino →",w1:"MEDICINA",w2:"INGENIERÍA",w3:"DISEÑO"}};
 function setLang(l){var d=T[l];document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k])el.textContent=d[k]});document.getElementById("lb-es").className=l==="es"?"on":"";document.getElementById("lb-en").className=l==="en"?"on":"";document.documentElement.lang=l;}
 var q=new URLSearchParams(location.search).get("lang");if(q==="es")setLang("es");
 document.getElementById("lb-es").addEventListener("click",function(){setLang("es")});
