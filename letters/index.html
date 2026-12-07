@@ -14,17 +14,31 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;--ui:#111}
 body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;-webkit-font-smoothing:antialiased}
-.lt-root{padding:18px 20px 120px;max-width:1100px;margin:0 auto}
+.lt-root{padding:18px 20px 120px;max-width:none;margin:0}
+.lt-root>main{max-width:1014px;margin:0 auto}
 @media(min-width:900px){.lt-root{padding:44px clamp(24px,3vw,48px) 160px}}
-.lt-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px}
+.lt-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;position:relative;top:8px;margin:0 10px}
+@media(min-width:701px){.lt-top{top:22px;margin:0 20px}}
+@media(min-width:900px){.lt-top{top:0;margin:0 37px}}
+@media(min-width:1000px){.lt-top{top:8px;margin:0 8px}}
 .lt-mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}
+@media(min-width:1100px){.lt-mark{width:36px;height:22px}}
 .lt-nav{display:flex;align-items:center;gap:16px}
-.lt-nav a{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase;color:#8a8a8a;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.lt-nav a,.lt-lang,.lt-lang button{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase}
+.lt-nav a{color:#8a8a8a;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 .lt-nav a:hover{color:#111}
-@media(min-width:701px){.lt-nav a{font-size:10px;letter-spacing:.16em}.lt-nav{gap:20px}}
+.lt-nav a.lt-here{color:#111;border-bottom-color:var(--ui)}
+.lt-lang{color:#8a8a8a;position:relative}
+.lt-lang button{background:none;border:0;font-family:inherit;color:#8a8a8a;cursor:pointer;padding:4px 1px;border-bottom:1px solid transparent}
+.lt-lang button.on{color:#111;border-bottom-color:var(--ui)}
+.lt-lang .sep{color:#d8d8d8;padding:0 2px}
+.lt-note{position:absolute;right:0;top:100%;margin-top:6px;white-space:nowrap;font-size:9px;letter-spacing:.14em;color:#8a8a8a;opacity:0;transition:opacity .3s;pointer-events:none}
+.lt-note.show{opacity:1}
+@media(min-width:701px){.lt-nav a,.lt-lang,.lt-lang button,.lt-note{font-size:10px;letter-spacing:.16em}.lt-nav{gap:20px}}
 .lt-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-bottom:22px}
+.lt-sub{font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.55;color:#555;max-width:30em;margin-top:-4px}
 .lt-intro{margin:88px 0 56px}
-@media(min-width:900px){.lt-intro{margin:120px 0 72px}}
+@media(min-width:900px){.lt-intro{margin:120px 0 72px}.lt-sub{font-size:21px}}
 .lt-h1{font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:clamp(30px,8vw,52px);color:#111;max-width:15em;text-wrap:balance;margin-left:-.03em}
 @media(min-width:1100px){.lt-h1{font-size:clamp(47px,3.9vw,71px)}}
 .lt-date{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-top:26px}
@@ -47,14 +61,18 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <div class="lt-root">
 <header class="lt-top">
 <a href="/" aria-label="Home"><img class="lt-mark" src="/logo-mark.svg" alt="Álvaro Martínez-Marco" width="590" height="410"></a>
-<nav class="lt-nav"><a href="/">Home</a><a href="/story">Story</a><a href="/vision/">Vision</a><a href="/letters/" style="color:#111;border-bottom-color:var(--ui)">Letters</a></nav>
+<nav class="lt-nav"><a href="/">Home</a><a href="/story">Story</a><a href="/vision/">Vision</a><a href="/letters/" class="lt-here">Letters</a><span class="lt-lang"><button type="button" id="lb-es" aria-pressed="false">ES</button><span class="sep">|</span><button type="button" id="lb-en" class="on" aria-pressed="true">EN</button><span class="lt-note" id="lt-note" role="status"></span></span></nav>
 </header>
 <main>
 <div class="lt-intro">
 <p class="lt-kicker">Letters</p>
+<p class="lt-sub">Reflections and observations on how I connect disciplines while travelling through health systems, cultures and innovations around the world, to improve patients' lives and serve society.</p>
 </div>
 <a class="lt-card" href="/letters/medicine-digitised/"><img src="/letters/moma-helicopter.jpg" width="640" height="760" alt=""><span class="t">The Year Medicine Digitised Itself</span></a>
 </main>
 </div>
+<script>
+(function(){var n=document.getElementById("lt-note"),t;document.getElementById("lb-es").addEventListener("click",function(){n.textContent="Letters are in English";n.classList.add("show");clearTimeout(t);t=setTimeout(function(){n.classList.remove("show")},2200)})})();
+</script>
 </body>
 </html>
