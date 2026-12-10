@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A case study by Álvaro Martínez-Marco on turning molecular lab workflows into a digital roadmap.">
+<title>Between the sample and the answer | Álvaro Martínez-Marco</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--ink:#111;--soft:#626262;--blue:#2563eb;--rule:#e4e4e4;--outer:30px;--reading:700px}
+*{box-sizing:border-box}body,h1,h2,p,ol{margin:0}html{-webkit-text-size-adjust:100%}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}a:hover{color:var(--blue)}[hidden]{display:none!important}
+.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}.languages{display:flex;align-items:center;gap:4px}.languages [aria-current]{color:var(--blue)}
+.hero{margin-top:clamp(76px,10vw,148px);max-width:1000px}.label,.eyebrow,.meta,.track li,.foot,.byline{font-size:10px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}.label{color:var(--soft);display:flex;align-items:center;gap:9px}.label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none}h1{font-weight:500;font-size:clamp(38px,7.35vw,98px);letter-spacing:-.065em;line-height:1;max-width:13em;margin:18px 0 15px;text-wrap:balance}.meta{color:var(--soft)}.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(23px,3vw,34px);line-height:1.2;max-width:27em;margin-top:38px;text-wrap:pretty}
+.track{max-width:var(--reading);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:42px 0 0;border-top:1px solid var(--rule)}.track li{position:relative;padding:14px 8px 0 0;color:var(--soft);letter-spacing:.10em}.track li::before{content:'';width:5px;height:5px;background:var(--blue);border-radius:50%;position:absolute;top:-3px;left:0}
+.body{max-width:var(--reading);margin-top:clamp(64px,8vw,105px)}.chapter{margin-bottom:49px}.eyebrow{color:var(--blue);display:block;margin-bottom:7px}h2{font-size:clamp(20px,2.8vw,31px);font-weight:500;letter-spacing:-.045em;line-height:1.15;margin-bottom:15px}.chapter p{font-family:Newsreader,Georgia,serif;font-size:clamp(19px,2.1vw,23px);line-height:1.49;color:#252525}.chapter p+p{margin-top:14px}.source{font-size:12px;line-height:1.5;display:inline-block;margin-top:13px;color:var(--blue);text-underline-offset:4px}.closing{max-width:var(--reading);border-top:1px solid var(--rule);padding-top:29px;margin-top:64px}.closing p:first-child{font:400 clamp(26px,3.4vw,39px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:21em;text-wrap:pretty}.byline{margin-top:20px;color:var(--soft)}.foot{margin-top:64px;padding-bottom:80px}.foot a{text-decoration:none}.foot span{color:var(--blue);margin-right:5px}
+@media(max-width:350px){:root{--outer:20px}.nav{font-size:8px;letter-spacing:.06em}}
+@media(min-width:701px){:root{--outer:46px}.nav{font-size:10px;letter-spacing:.15em}.masthead{padding-top:44px}.mark{width:36px;height:22px}}
+@media(min-width:900px){:root{--outer:calc(clamp(24px,3vw,48px) + 37px)}}
+@media(min-width:1000px){:root{--outer:calc(clamp(24px,3vw,48px) + 8px)}}
+</style>
+<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.className='es';document.title='Entre la muestra y la respuesta | Álvaro Martínez-Marco'}</script>
+<style>.localized-es{display:none}.es .localized-en{display:none}.es .localized-es{display:block}.es ol.localized-es{display:grid}.es .localized-es.inline{display:inline}</style>
+</head>
+<body>
+<div class="frame">
+<header class="masthead">
+<a href="/" aria-label="Álvaro Martínez-Marco"><img class="mark" src="/logo-mark.svg" width="36" height="22" alt=""></a>
+<nav class="nav" aria-label="Main">
+<a href="/"><span class="localized-en">Home</span><span class="localized-es">Inicio</span></a><a href="/story" class="trail"><span class="localized-en">Story</span><span class="localized-es">Historia</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
+<span class="languages"><a href="?lang=es" lang="es" aria-label="Español" id="lang-es">ES</a><span aria-hidden="true">|</span><a href="./" lang="en" aria-label="English" id="lang-en">EN</a></span>
+</nav>
+</header>
+<main>
+<article class="localized-en">
+<header class="hero">
+<p class="label">Case study / Molecular diagnostics</p>
+<h1>Between the sample and the answer</h1>
+<p class="meta">Roche Molecular Incubator · Zurich · 2024</p>
+<p class="lede">What happens between a sample arriving at the lab and a doctor being able to act on the result?</p>
+</header>
+<ol class="track" aria-label="From sample to clinical decision"><li>Sample arrives</li><li>Lab runs the test</li><li>Doctor acts on result</li></ol>
+<div class="body">
+<section class="chapter"><span class="eyebrow" aria-hidden="true">01 / The lab</span><h2>Where a sample loses time</h2>
+<p>I took that question to Roche teams and lab customers. We talked through where samples lost time, where quality checks still lived in spreadsheets, and what happened when an instrument went down. The delays that mattered were often between the steps: someone had to move a sample, check a record or work out what to do next.</p></section>
+<section class="chapter"><span class="eyebrow" aria-hidden="true">02 / The work</span><h2>From the lab to the roadmap</h2>
+<p>My market research covered Europe, the Middle East and Africa, Latin America, and Asia-Pacific. I worked with Roche affiliates and lab customers to understand what a shift in the lab actually looked like. I compared what we heard in international workshops with what other PCR systems could already do. That helped us separate problems worth solving now from questions that needed more work.</p>
+<p>Language models had everyone's attention. The questions from the lab were more concrete: which sample should go next, and who would know if an instrument stopped? We delivered the workstreams I led: we launched priority use cases and identified where to focus next. That gave teams a roadmap: which ideas to build first, where to spend less time and effort, and what to explore over the following years.</p></section>
+<section class="chapter"><span class="eyebrow" aria-hidden="true">03 / What followed</span><h2>Make room for the next decision</h2>
+<p>That work helped lay the groundwork for what came next. A public example is Roche's 2025 U.S. launch of the cobas 6800/8800 update, which gave labs more flexibility in how they ran tests and which samples they put first.</p>
+<a class="source" href="https://diagnostics.roche.com/us/en/news-listing/2025/next-generation-cobas-6800-8800.html">Read Roche's launch announcement</a></section>
+</div>
+<footer class="closing"><p>Before choosing what to automate, find the person who has to make the next decision. Ask what they'd need to know sooner.</p><p class="byline">Álvaro Martínez-Marco</p></footer>
+</article>
+<article class="localized-es" lang="es">
+<header class="hero">
+<p class="label">Caso de estudio / Diagnóstico molecular</p>
+<h1>Entre la muestra y la respuesta</h1>
+<p class="meta">Roche Molecular Incubator · Zúrich · 2024</p>
+<p class="lede">¿Qué pasa entre que una muestra llega al laboratorio y que un médico puede actuar con el resultado?</p>
+</header>
+<ol class="track" aria-label="De la muestra a la decisión clínica"><li>Llega la muestra</li><li>El laboratorio hace la prueba</li><li>El médico actúa</li></ol>
+<div class="body">
+<section class="chapter"><span class="eyebrow" aria-hidden="true">01 / El laboratorio</span><h2>Dónde se pierde tiempo</h2>
+<p>Llevé esa pregunta a equipos de Roche y a clientes de laboratorio. Hablamos de dónde se perdía tiempo, de los controles de calidad que aún se hacían en hojas de cálculo y de qué pasaba cuando se paraba un instrumento. Las demoras que importaban solían estar entre un paso y otro: alguien tenía que mover una muestra, comprobar un registro o decidir qué hacer después.</p></section>
+<section class="chapter"><span class="eyebrow" aria-hidden="true">02 / El trabajo</span><h2>Del laboratorio a la hoja de ruta</h2>
+<p>Mi análisis de mercado abarcó Europa, Oriente Medio y África, Latinoamérica y Asia-Pacífico. Trabajé con filiales de Roche y clientes de laboratorio para entender cómo era un turno en el laboratorio. Comparé lo que oímos en talleres internacionales con lo que ya podían hacer otros sistemas de PCR. Eso nos ayudó a distinguir los problemas que merecía la pena abordar de inmediato de las preguntas que requerían más trabajo.</p>
+<p>Todo el mundo hablaba de los modelos de lenguaje. En el laboratorio, las preguntas eran más concretas: ¿qué muestra va ahora? ¿Quién se entera si se para un instrumento? Sacamos adelante las líneas de trabajo que lideré: lanzamos casos de uso prioritarios y definimos en qué centrarnos después. Así quedó una hoja de ruta: qué ideas llevar a la práctica primero, dónde ahorrar tiempo y esfuerzo y qué explorar en los años siguientes.</p></section>
+<section class="chapter"><span class="eyebrow" aria-hidden="true">03 / Lo que vino después</span><h2>Dar margen a la siguiente decisión</h2>
+<p>Aquel trabajo ayudó a sentar las bases de lo que vino después. Un ejemplo público de esa dirección fue el lanzamiento en EE. UU. de la actualización de cobas 6800/8800 en 2025, con más flexibilidad para programar las pruebas y decidir qué muestras procesar primero.</p>
+<a class="source" href="https://diagnostics.roche.com/us/en/news-listing/2025/next-generation-cobas-6800-8800.html">Leer el anuncio de Roche (en inglés)</a></section>
+</div>
+<footer class="closing"><p>Antes de elegir qué automatizar, busca a quien debe tomar la siguiente decisión. Pregúntale qué necesitaría saber antes.</p><p class="byline">Álvaro Martínez-Marco</p></footer>
+</article>
+</main>
+<footer class="foot"><a href="/story#wv2-b-med" class="localized-en"><span aria-hidden="true">←</span> Back to Story</a><a href="/story?lang=es#wv2-b-med" class="localized-es"><span aria-hidden="true">←</span> Volver a Historia</a></footer>
+</div>
+<script>document.getElementById('lang-'+document.documentElement.lang).setAttribute('aria-current','true');if(document.documentElement.lang==='es')document.querySelector('nav').setAttribute('aria-label','Navegación principal')</script>
+</body>
+</html>
