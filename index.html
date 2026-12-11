@@ -661,15 +661,20 @@ function clip(d){d.style.overflow='hidden';if(d.id==='wv2-b-med')d.setAttribute(
 function unclip(d){d.style.overflow='';d.removeAttribute('data-mm-vertical-clip');}
 function kids(d){return Array.prototype.filter.call(d.children,function(c){return c.tagName!=='SUMMARY'});}
 function done(list,fn){var n=list.length;if(!n){fn();return}list.forEach(function(a){a.onfinish=a.oncancel=function(){if(--n===0)fn()}})}
-function scrollAnim(to,dur){var from=window.scrollY,t0=null;if(Math.abs(to-from)<2)return null;var stop=false;
- function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
- function step(t){if(stop)return;if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur);window.scrollTo(0,from+(to-from)*ease(p));if(p<1)requestAnimationFrame(step)}
- requestAnimationFrame(step);var cancel=function(){stop=true};['wheel','touchstart'].forEach(function(ev){window.addEventListener(ev,cancel,{once:true,passive:true})});return cancel}
+function trackPanel(d,startTop,duration){
+ var root=document.documentElement,prevAnchor=root.style.overflowAnchor,prevBehavior=root.style.scrollBehavior,t0=null,raf=0,stopped=false;
+ root.style.overflowAnchor='none';root.style.scrollBehavior='auto';
+ function place(top){window.scrollTo(0,window.scrollY+d.getBoundingClientRect().top-top)}
+ function cleanup(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);root.style.overflowAnchor=prevAnchor;root.style.scrollBehavior=prevBehavior;['wheel','touchstart','keydown'].forEach(function(ev){window.removeEventListener(ev,interrupt)})}
+ function interrupt(e){if(e.type!=='keydown'||['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].indexOf(e.key)!==-1)cleanup()}
+ function step(t){if(stopped||!d.isConnected){cleanup();return}if(t0===null)t0=t;var p=Math.min(1,(t-t0)/duration),q=p*p*(3-2*p);place(startTop+(16-startTop)*q);if(p<1)raf=requestAnimationFrame(step);else cleanup()}
+ place(startTop);['wheel','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,interrupt,{passive:true})});raf=requestAnimationFrame(step);
+}
 document.addEventListener('click',function(e){
  var s=e.target.closest&&e.target.closest('details.wv2-b>summary');if(!s)return;
  var d=s.parentNode;e.preventDefault();
  if(busy)return;
- if(reduce()){var wasOpen=d.open;if(!wasOpen){document.querySelectorAll('details.wv2-b[open]').forEach(function(o){o.open=false})}d.open=!wasOpen;return}
+ if(reduce()){var wasOpen=d.open,hadOther=!!document.querySelector('details.wv2-b[open]');if(!wasOpen){document.querySelectorAll('details.wv2-b[open]').forEach(function(o){o.open=false})}d.open=!wasOpen;if(!wasOpen&&hadOther)window.scrollTo({top:window.scrollY+d.getBoundingClientRect().top-16,behavior:'instant'});return}
  busy=true;window.__mmAnim=true;
  var fin=function(){busy=false;setTimeout(function(){window.__mmAnim=false},60)};
  if(d.open){ // close
@@ -682,16 +687,14 @@ document.addEventListener('click',function(e){
  // open (closing any other open one at the same time)
  var others=Array.prototype.filter.call(document.querySelectorAll('details.wv2-b[open]'),function(o){return o!==d});
  var dh0=d.offsetHeight,oh0=others.map(function(o){return o.offsetHeight});
- var y0=window.scrollY;
+ var startTop=d.getBoundingClientRect().top, switchDur=1080;
  others.forEach(function(o){o.open=false});d.open=true;
  var dh1=d.offsetHeight,oh1=others.map(function(o){return o.offsetHeight});
- var target=null;
- if(others.length){var max=document.documentElement.scrollHeight-window.innerHeight;target=Math.max(0,Math.min(max,d.getBoundingClientRect().top+window.scrollY-16))}
  others.forEach(function(o){o.open=true});
  var a=[];clip(d);
- a.push(d.animate([{height:dh0+'px'},{height:dh1+'px'}],{duration:760,easing:EASE,fill:'forwards'}));
- others.forEach(function(o,i){clip(o);a.push(o.animate([{height:oh0[i]+'px'},{height:oh1[i]+'px'}],{duration:620,easing:EASE,fill:'forwards'}));kids(o).forEach(function(k){a.push(k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease',fill:'forwards'}))})});
- var cancelScroll=null;if(target!==null)cancelScroll=scrollAnim(target,820);
+ a.push(d.animate([{height:dh0+'px'},{height:dh1+'px'}],{duration:others.length?switchDur:760,easing:EASE,fill:'forwards'}));
+ others.forEach(function(o,i){clip(o);a.push(o.animate([{height:oh0[i]+'px'},{height:oh1[i]+'px'}],{duration:switchDur,easing:EASE,fill:'forwards'}));kids(o).forEach(function(k){a.push(k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease',fill:'forwards'}))})});
+ if(others.length)trackPanel(d,startTop,switchDur);
  done(a,function(){others.forEach(function(o){o.open=false;unclip(o)});unclip(d);a.forEach(function(x){try{x.cancel()}catch(_){}});fin()});
 },true);
 })();</script><style id="storyhero">
