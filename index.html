@@ -667,7 +667,7 @@ function trackPanel(d,startTop,duration){
  function place(top){window.scrollTo(0,window.scrollY+d.getBoundingClientRect().top-top)}
  function cleanup(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);root.style.overflowAnchor=prevAnchor;root.style.scrollBehavior=prevBehavior;['wheel','touchstart','keydown'].forEach(function(ev){window.removeEventListener(ev,interrupt)})}
  function interrupt(e){if(e.type!=='keydown'||['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].indexOf(e.key)!==-1)cleanup()}
- function step(t){if(stopped||!d.isConnected){cleanup();return}if(t0===null)t0=t;var p=Math.min(1,(t-t0)/duration),q=p*p*(3-2*p);place(startTop+(16-startTop)*q);if(p<1)raf=requestAnimationFrame(step);else cleanup()}
+ function step(t){if(stopped||!d.isConnected){cleanup();return}if(t0===null)t0=t;var p=Math.min(1,(t-t0)/duration),u=Math.max(0,Math.min(1,(p-.24)/.76)),q=u*u*(3-2*u);place(startTop+(16-startTop)*q);if(p<1)raf=requestAnimationFrame(step);else cleanup()}
  place(startTop);['wheel','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,interrupt,{passive:true})});raf=requestAnimationFrame(step);
 }
 document.addEventListener('click',function(e){
@@ -687,13 +687,15 @@ document.addEventListener('click',function(e){
  // open (closing any other open one at the same time)
  var others=Array.prototype.filter.call(document.querySelectorAll('details.wv2-b[open]'),function(o){return o!==d});
  var dh0=d.offsetHeight,oh0=others.map(function(o){return o.offsetHeight});
- var startTop=d.getBoundingClientRect().top, switchDur=1080;
+ var startTop=d.getBoundingClientRect().top, switchDur=1560;
  others.forEach(function(o){o.open=false});d.open=true;
  var dh1=d.offsetHeight,oh1=others.map(function(o){return o.offsetHeight});
  others.forEach(function(o){o.open=true});
  var a=[];clip(d);
- a.push(d.animate([{height:dh0+'px'},{height:dh1+'px'}],{duration:others.length?switchDur:760,easing:EASE,fill:'forwards'}));
- others.forEach(function(o,i){clip(o);a.push(o.animate([{height:oh0[i]+'px'},{height:oh1[i]+'px'}],{duration:switchDur,easing:EASE,fill:'forwards'}));kids(o).forEach(function(k){a.push(k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease',fill:'forwards'}))})});
+ var duration=others.length?switchDur:1100;
+ a.push(d.animate([{height:dh0+'px'},{height:dh1+'px'}],{duration:duration,easing:'cubic-bezier(.42,0,.24,1)',fill:'forwards'}));
+ kids(d).forEach(function(k){a.push(k.animate([{opacity:0,offset:0},{opacity:0,offset:.09},{opacity:1,offset:.63},{opacity:1,offset:1}],{duration:duration,easing:'linear',fill:'forwards'}))});
+ others.forEach(function(o,i){clip(o);a.push(o.animate([{height:oh0[i]+'px'},{height:oh1[i]+'px'}],{duration:switchDur,easing:'cubic-bezier(.42,0,.24,1)',fill:'forwards'}));kids(o).forEach(function(k){a.push(k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease',fill:'forwards'}))})});
  if(others.length)trackPanel(d,startTop,switchDur);
  done(a,function(){others.forEach(function(o){o.open=false;unclip(o)});unclip(d);a.forEach(function(x){try{x.cancel()}catch(_){}});fin()});
 },true);
