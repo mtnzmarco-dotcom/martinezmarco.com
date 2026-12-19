@@ -102,3 +102,8 @@ html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest .wv2-dest-t {
     line-height:1.55!important;
   }
 }
+
+/* Scale editorial titles on iPad and desktop without changing phones or body copy. */
+@media (min-width: 720px) {
+  :root { --editorial-title-scale: .8; }
+}
