@@ -1,0 +1,55 @@
+/* Running editorial prose only: preserve headings, navigation, labels and captions. */
+:is(.wv2-letter-p,.wv2-standfirst,.wv2-sub,.wv2-detail-x,.wv2-e-x,.wv2-b-d,.wv2-chap-s,
+    .lt-p,.lt-sub,main article .lede,main article .chapter > p,
+    main article .bms-prose,main article .bms-last,main article .related-text,
+    main article .closing > p:first-child:not(.related-kicker)) {
+  text-align:justify;
+  text-align-last:start;
+  hyphens:auto;
+  text-wrap:wrap;
+}
+/* Match the menu's serif voice in editorial titles, not interface labels. */
+:is(.wv2-home-t,.wv2-storyhero-t,.wv2-e-t,.wv2-b-t,.wv2-chap-t,.wv2-detail-t,.lt-title,.vb-title,main article h1,main article .chapter h2,main article .editorial-section h2,main article .bms-capflow h3) {
+  font-family:Newsreader, Georgia, serif;
+  font-weight:400;
+  letter-spacing:-.022em;
+}
+@font-face {font-family:ArchiveNewsreader;src:url('/fonts/newsreader-latin.woff2') format('woff2');font-weight:400;font-display:swap;}
+html body .wv2-root.wv2-root :is(.wv2-hero .wv2-h1,.wv2-storyhero-t,.wv2-e-t,.wv2-b-t,.wv2-chap-t,.wv2-detail-t,.wv2-rowtitle),.lt-h1,.lt-card .t,.vb-line {
+  font-family:ArchiveNewsreader,Georgia,serif!important;
+  font-weight:400!important;
+  letter-spacing:-.022em!important;
+}
+/* Keep the inset for letter paragraphs, but align the surf image to the closing block. */
+html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p:has(>img[src='/surf.jpg']) {
+  margin-inline-start:-17px!important;
+}
+html body .wv2-root.wv2-root :is(.wv2-letter-p,.wv2-standfirst,.wv2-sub,.wv2-detail-x,.wv2-e-x,.wv2-b-d,.wv2-chap-s,.wv2-chap-p,.wv2-herosub) {
+  text-align:justify!important;
+  text-align-last:start;
+  hyphens:auto;
+  text-wrap:wrap;
+}
+html body .wv2-root.wv2-root .wv2-hero .wv2-h1 .archive-last { font-family:inherit!important; font-weight:inherit!important; letter-spacing:inherit!important; }
+html body .wv2-root.wv2-root .wv2-hero .wv2-thesis.wv2-herosub { text-align:start!important; text-wrap:pretty; }
+
+/* Apply one display face to all editorial headings or headings rendered as styled spans. */
+html body main :is(h1,h2,h3,h4,h5,h6),
+html body .wv2-root.wv2-root main :is(h1,h2,h3,h4,h5,h6,.wv2-b-t,.wv2-chap-t,.wv2-e-t,.wv2-detail-t,.wv2-rowtitle,.wv2-storyhero-t),
+html body main :is(.lt-kicker,.lt-card .t,.vb-line) {
+  font-family:ArchiveNewsreader,Georgia,serif!important;
+  font-weight:400!important;
+  letter-spacing:-.022em!important;
+}
+html body main .wv2-h1 span { font-family:inherit!important; }
+/* Preserve the approved line breaks for technical diagram labels and small UI. */
+html body main .bms-capflow :is(h4,h5), html body main .bms-examplebody h4 {
+  letter-spacing:normal!important;
+}
+/* The Story should use the calm reading scale from tablet upward. */
+@media(min-width:745px) {
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero) :is(.wv2-letter-p,.wv2-e-x,.wv2-e-x :is(.wv2-lead,.wv2-rest,.wv2-hl,.wv2-school),.wv2-b-d,.wv2-b-l,.wv2-chap-p,.wv2-detail-d,.wv2-detail-x,.wv2-standfirst,.wv2-sub) {
+    font-size:clamp(14px,1.45vw,15px)!important;
+    line-height:1.55!important;
+  }
+}

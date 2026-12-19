@@ -57,6 +57,7 @@
     const header = document.querySelector('header.wv2-top,header.vb-top,header.lt-top');
     if (!header) return;
     const lang = activeLanguage(header);
+    if (header.matches('.wv2-top') && document.documentElement.lang !== lang) document.documentElement.lang = lang;
     let link = header.querySelector('.archive-trigger');
     if (!link) {
       link = document.createElement('a');
