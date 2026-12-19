@@ -5,6 +5,7 @@
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Vision: Álvaro Martínez-Marco</title>
 <meta name="description" content="A field of references." />
 <meta property="og:type" content="website" />
@@ -21,12 +22,11 @@
 <meta name="twitter:title" content="Vision: Álvaro Martínez-Marco" />
 <meta name="twitter:description" content="A field of references." />
 <meta name="twitter:image" content="https://martinezmarco.com/vision/og.jpg" />
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-@font-face{font-family:"TitleInter";src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;-webkit-font-smoothing:antialiased}
+body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoothing:antialiased}
 .vb-root{max-width:none;margin:0;padding:18px 20px 120px}
 @media(min-width:900px){.vb-root{padding:44px clamp(24px,3vw,48px) 160px}}
 .vb-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px}
@@ -96,10 +96,12 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 @media(max-width:899px){.vb-view button{padding:10px 12px}}
 @media(prefers-reduced-motion:no-preference){.vb-f{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}.vb-f.vb-in{opacity:1;transform:none}}
 </style>
-<style>.vb-f img,.wv2-pause img{transition:filter .6s cubic-bezier(.16,1,.3,1)}.mm-col img{filter:grayscale(0) contrast(1)!important}</style><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/archive-menu.css?v=20261219-en">
-<script defer src="/archive-menu.js?v=20261219-en"></script>
-<link rel="stylesheet" href="/editorial.css?v=20261219-titles">
+<style>.vb-f img,.wv2-pause img{transition:filter .6s cubic-bezier(.16,1,.3,1)}.mm-col img{filter:grayscale(0) contrast(1)!important}</style><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/archive-menu.css?v=20261219-mobile-review">
+<script defer src="/archive-menu.js?v=20261219-mobile-review"></script>
+<link rel="stylesheet" href="/editorial.css?v=20261219-mobile-review">
 <script src="/language-links.js?v=20261219-en"></script>
+<link rel="stylesheet" href="/site-type.css?v=20261219-mobile-review">
+<link rel="stylesheet" href="/desktop-read.css?v=20261219-desktop-review">
 </head>
 <body>
 <div class="vb-root">
@@ -171,8 +173,16 @@ figEls.forEach(function(f){var im=f.querySelector("img");var w=+im.getAttribute(
 var board=document.getElementById("board"),layT=null;
 function layout(){var i;if(window.innerWidth<900){var mh=Math.round(window.innerWidth*0.42);for(i=0;i<figEls.length;i+=2){var fa=figEls[i],fb=figEls[i+1];var wa=mh*fa.__ar,wb=fb?mh*fb.__ar:wa;var w=Math.round(Math.min(wa,wb));fa.style.height=mh+"px";fa.style.width=w+"px";if(fb){fb.style.height=mh+"px";fb.style.width=w+"px";}}return;}
 var W=Math.floor(board.getBoundingClientRect().width),gap=6,S=2.0,rows=[],row=[],sum=0;
-figEls.forEach(function(f){row.push(f);sum+=f.__ar;if(sum>=S){rows.push([row,sum]);row=[];sum=0;}});
-if(row.length){if(row.length===1&&rows.length){var pr=rows[rows.length-1];var mv=pr[0].pop();pr[1]-=mv.__ar;row.unshift(mv);sum+=mv.__ar;}rows.push([row,sum]);}
+if(window.innerWidth>=1000){
+ var groups=Math.ceil(figEls.length/5), floor=Math.floor(figEls.length/groups), remainder=figEls.length%groups, first=0;
+ for(var j=0;j<groups;j++){
+  var count=floor+(j<remainder?1:0), group=figEls.slice(first,first+count);
+  rows.push([group,group.reduce(function(total,f){return total+f.__ar;},0)]);first+=count;
+ }
+}else{
+ figEls.forEach(function(f){row.push(f);sum+=f.__ar;if(sum>=S){rows.push([row,sum]);row=[];sum=0;}});
+ if(row.length){if(row.length===1&&rows.length){var pr=rows[rows.length-1];var mv=pr[0].pop();pr[1]-=mv.__ar;row.unshift(mv);sum+=mv.__ar;}rows.push([row,sum]);}
+}
 rows.forEach(function(r){var n=r[0].length;var h=(W-gap*(n-1))/r[1];r[0].forEach(function(f){f.style.width=(Math.floor(h*f.__ar*10)/10).toFixed(1)+"px";f.style.height=h.toFixed(1)+"px";});});}
 window.addEventListener("resize",function(){if(layT)clearTimeout(layT);layT=setTimeout(layout,120);});window.addEventListener("load",layout);layout();var lastW=board.clientWidth;if(window.ResizeObserver){new ResizeObserver(function(){if(board.clientWidth!==lastW){lastW=board.clientWidth;layout();}}).observe(board);}
 var dot=document.getElementById("raildot"),rail=dot.parentNode,ticking=false;

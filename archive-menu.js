@@ -1,5 +1,12 @@
 (() => {
   const MENU = '/menu/';
+  function isMenu(url) {return !!url && new URL(url, location.href).pathname.replace(/\/$/, '') === '/menu';}
+  const allowMotion = matchMedia('(max-width: 719.98px) and (prefers-reduced-motion: no-preference)');
+  function scopeTransition(event, other) {
+    if (event.viewTransition && (!allowMotion.matches || !(isMenu(location.href) || isMenu(other)))) event.viewTransition.skipTransition();
+  }
+  window.addEventListener('pageswap', (e) => scopeTransition(e, e.activation?.entry?.url));
+  window.addEventListener('pagereveal', (e) => scopeTransition(e, window.navigation?.activation?.from?.url));
   function returnDestination(value) {
     if (!value || !value.startsWith('/') || value.startsWith('//')) return '/';
     try {
@@ -37,6 +44,11 @@
       link.className = 'archive-trigger';
       link.setAttribute('aria-label', 'Open menu');
       for (let i=0;i<2;i++) {const s = document.createElement('span'); s.setAttribute('aria-hidden','true'); link.append(s);}
+      const label = document.createElement('span');
+      label.setAttribute('aria-hidden', 'true');
+      label.className = 'archive-index-label';
+      label.textContent = 'Index';
+      link.append(label);
       header.appendChild(link);
       header.classList.add('archive-has-menu');
     }

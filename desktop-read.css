@@ -1,0 +1,95 @@
+/* Desktop reading and image layout. Mobile and tablet keep the approved layout. */
+@media (min-width: 1000px) {
+  :root{--desk-gutter:clamp(40px,5.6vw,110px);--desk-frame:1660px;--desk-reading:clamp(18px,1.26vw,21px);--desk-hero:clamp(48px,4.45vw,76px)}
+  html body .wv2-root.wv2-root:has(.wv2-hero){max-width:var(--desk-frame)!important;padding-inline:var(--desk-gutter)!important;padding-bottom:47px!important}
+  html body .wv2-root.wv2-root > main:has(> .wv2-hero .wv2-fold:not([open])),
+  html body .wv2-root.wv2-root main > .wv2-hero:has(.wv2-fold[open]){
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;
+    column-gap:clamp(48px,7.5vw,138px)!important;
+    padding-top:clamp(65px,7.2vw,112px)!important;
+  }
+  html body .wv2-root.wv2-root .wv2-hero .wv2-h1{font-size:var(--desk-hero)!important;max-width:13.4em!important;line-height:1.03!important}
+  html body .wv2-root.wv2-root .wv2-hero .wv2-thesis.wv2-herosub{font-size:clamp(23px,1.8vw,28px)!important;margin-top:22px!important}
+  html body .wv2-root.wv2-root .wv2-hero .wv2-fold>summary .wv2-fold-t{font-size:19px!important}
+  html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p{font-size:var(--desk-reading)!important;line-height:1.53!important}
+  html body .wv2-root.wv2-root .wv2-hero .wv2-portrait.wv2-hero-ph{width:100%!important;max-width:425px!important;margin:8px 0 0!important;justify-self:end!important}
+  html body .wv2-root.wv2-root:has(.wv2-hero){--home-closing-font-size:clamp(20px,1.55vw,25px)}
+  html body .wv2-root.wv2-root main:has(>.wv2-hero)>.wv2-homeclose.wv2-storyclose{max-width:46rem!important;margin-top:clamp(23px,2.5vw,40px)!important}
+  html body .wv2-root.wv2-root main:has(>.wv2-hero)>.wv2-homeclose.wv2-storyclose .wv2-letter-p{line-height:1.48!important;text-align:start!important}
+  html body .wv2-root.wv2-root main:has(>.wv2-hero)> .wv2-dest{margin-top:19px!important}
+  html body:has(.wv2-hero) #mm-tm{
+    width:min(calc(100% - 2 * var(--desk-gutter)),calc(var(--desk-frame) - 2 * var(--desk-gutter)));
+    max-width:none;margin-inline:auto;border-top:0;padding-top:3px!important;
+  }
+  /* Story: let the timeline help the writing, rather than dictate its scale. */
+  html body .wv2-root.wv2-root:has(.wv2-storyhero){box-sizing:border-box;max-width:var(--desk-frame)!important;padding-inline:var(--desk-gutter)!important}
+  html body .wv2-root.wv2-root:has(.wv2-storyhero)>main{
+    grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+    grid-template-rows:auto auto auto auto;
+    column-gap:clamp(46px,7vw,115px)!important;
+  }
+  html body .wv2-root.wv2-root main>.wv2-storyhero{padding:clamp(59px,6.2vw,98px) 0 0!important}
+  html body .wv2-root.wv2-root .wv2-storyhero-t{font-size:clamp(39px,3.65vw,61px)!important;line-height:1.05!important;max-width:14em!important}
+  html body .wv2-root.wv2-root .wv2-storyhero .wv2-herosub{font-size:clamp(21px,1.8vw,27px)!important}
+  html body .wv2-root.wv2-root main>.wv2-mapsec{
+    margin-top:clamp(65px,6.5vw,106px)!important;position:sticky!important;top:44px!important;
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+    align-self:start;justify-content:flex-start!important;
+  }
+  html body .wv2-root.wv2-root main>.wv2-mapsec .wv2-path svg.wv2-map-svg{
+    width:min(100%,535px)!important;height:auto!important;max-width:100%!important;max-height:min(63vh,580px)!important;
+  }
+  html body .wv2-root.wv2-root main>.wv2-acc{margin-top:clamp(32px,3.1vw,49px)!important;height:auto!important}
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero) :is(.wv2-e-x,.wv2-e-x :is(.wv2-lead,.wv2-rest,.wv2-hl,.wv2-school),.wv2-acc .wv2-edu-a,.wv2-acc .wv2-edu-b,.wv2-b-d,.wv2-b-l,.wv2-detail-d,.wv2-detail-x,.wv2-chap-s,.wv2-chap-p){
+    font-size:var(--desk-reading)!important;line-height:1.53!important;text-align:start!important;
+  }
+  html body .wv2-root.wv2-root .wv2-acc :is(.wv2-e-t,.wv2-b-t,.wv2-detail-t){font-size:clamp(23px,2vw,32px)!important;line-height:1.1!important}
+  html body .wv2-root.wv2-root .wv2-feat .wv2-e-x{max-width:64ch!important}
+  html body .wv2-root.wv2-root .wv2-acc>details.wv2-b>summary{padding-block:24px!important}
+  html body .wv2-root.wv2-root .wv2-acc>details.wv2-b:last-of-type{margin-top:35px!important}
+  html body .wv2-root.wv2-root .wv2-acc .wv2-chap-s{max-width:520px}
+  html body .wv2-root.wv2-root .wv2-acc :is(.wv2-bleed,.wv2-e-img:not(.wv2-feat img)){max-height:310px;object-fit:cover}
+  /* The photographed project strip contains ten items already. Keep two rows of five, at a quieter size. */
+  html body .wv2-root.wv2-root main>.wv2-section.wv2-objects{margin-top:clamp(95px,10vw,150px)!important;max-width:1120px}
+  .wv2-obj-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(10px,1.15vw,18px)}
+  .wv2-obj-ph{aspect-ratio:4/3}
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-storyclose:has(>.wv2-closeph){
+    grid-template-columns:minmax(220px,clamp(245px,24vw,320px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
+    column-gap:clamp(35px,5vw,85px);row-gap:0;margin-top:clamp(52px,6vw,96px)!important;
+  }
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-storyclose:has(>.wv2-closeph)>.wv2-closeph{grid-row:1/span 4;max-width:none;width:100%}
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-storyclose:has(>.wv2-closeph)>.wv2-closeph img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-storyclose:has(>.wv2-closeph)>.wv2-letter-p{font-size:var(--desk-reading)!important;line-height:1.53!important;max-width:64ch!important;text-align:start!important;margin-bottom:14px!important}
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-storyclose:has(>.wv2-closeph)>.wv2-sign{grid-column:1!important;grid-row:5!important;margin-top:14px!important;font-size:20px!important}
+  html body .wv2-root .wv2-closecap{color:#575754;font-size:12px}
+  /* One shared frame. Wide composition does not mean running prose across the full monitor. */
+  html body :is(.lt-root,.vb-root){box-sizing:border-box;max-width:var(--desk-frame);padding:clamp(29px,3.7vw,48px) var(--desk-gutter) 108px;margin-inline:auto}
+  html body :is(.lt-root,.vb-root) :is(.lt-top,.vb-top){margin:0;top:0;padding-bottom:0;border:0;min-height:52px}
+  html body :is(.lt-root,.vb-root)>main{margin:0;max-width:none}
+  html body .lt-root .lt-intro{margin:clamp(72px,8vw,116px) 0 43px}
+  html body .lt-root .lt-kicker,html body .vb-root .vb-kicker{color:#575754;font-size:12px;margin-bottom:17px}
+  html body .lt-root .lt-sub{font-size:clamp(24px,2.4vw,36px);line-height:1.2;text-align:start;max-width:30em}
+  html body .lt-root .lt-card{
+    display:grid;grid-template-columns:minmax(0,315px) minmax(0,1fr);gap:clamp(36px,4.2vw,70px);
+    max-width:none;width:100%;padding-block:25px;border-top:1px solid #dfdfdb;border-bottom:1px solid #dfdfdb;
+  }
+  html body .lt-root .lt-card img{width:min(100%,315px);height:auto;aspect-ratio:5/4;object-fit:cover}
+  html body .lt-root .lt-card .lt-ct{justify-self:start;max-width:100%;text-align:start}
+  html body .lt-root .lt-card .t{display:block;font-size:clamp(29px,2.55vw,42px);line-height:1.12;text-wrap:balance}
+  html body .lt-root .lt-card .lt-cd,html body .lt-root .lt-date{font-size:13px;color:#575754}
+  html body .lt-root .lt-name{margin-top:58px;font-size:18px}
+  html body .lt-root .lt-h1{font-size:clamp(46px,4.7vw,70px);max-width:16em}
+  html body .lt-root .lt-body{max-width:none;display:flow-root}
+  html body .lt-root .lt-body .lt-fig{float:right;box-sizing:border-box;width:32%;max-width:400px;margin:4px 0 28px clamp(28px,5vw,72px);shape-margin:24px}
+  html body .lt-root .lt-body :is(.lt-p,.lt-eqwrap){max-width:min(100%,70ch);font-size:var(--desk-reading);line-height:1.56;text-align:start}
+  html body .vb-root .vb-intro{margin:clamp(62px,7vw,105px) 0 clamp(39px,4.6vw,67px)}
+  html body .vb-root .vb-line{font-size:clamp(38px,3.55vw,58px)}
+  html body .vb-root .vb-rail{left:-18px}
+}
+@media(min-width:1000px){
+ html body .wv2-root .wv2-map-svg .wv2-stage{font-size:13px!important;fill:#626260!important;letter-spacing:.035em!important}
+ html body .wv2-root .wv2-map-svg .wv2-node-t{font-size:15px!important}
+ html body .wv2-root .wv2-objects .wv2-obj-ph img{object-fit:contain}
+ html body .lt-root .lt-sub{max-width:25em;text-wrap:balance}
+ html body .lt-root .lt-body :is(.lt-p,.lt-eqwrap){font-size:clamp(20px,1.45vw,23px);text-align:start!important}
+}
