@@ -42,7 +42,8 @@ html body .wv2-root.wv2-root .wv2-hero .wv2-fold{animation:none!important;opacit
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose.wv2-storyclose :is(.wv2-letter-p,.wv2-sign){max-width:none!important;width:auto!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > :is(.wv2-homeclose,.wv2-dest),html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose .wv2-letter-p{opacity:1!important;transform:none!important;animation:none!important}
 html body:has(.wv2-hero) #mm-tm{position:relative!important;inset:auto!important;display:block;pointer-events:auto;height:auto!important;max-width:1090px;margin:0 clamp(24px,6.5vw,85px);padding:18px 0 30px!important;box-sizing:border-box;background:none;border-top:1px solid #d8d8d4;font-family:ArchiveNewsreader,Georgia,serif}
-html body:has(.wv2-hero) #mm-tm>button{font-size:var(--home-closing-font-size)!important;letter-spacing:0!important;color:#575754!important;padding:0!important;min-height:36px;text-align:left}
+html body:has(.wv2-hero) #mm-tm>button{font-size:13px!important;letter-spacing:0!important;color:#575754!important;padding:0!important;min-height:36px;text-align:left}
+@media(min-width:720px){html body:has(.wv2-hero) #mm-tm>button{font-size:15px!important}}
 @media(min-width:1260px){html body:has(.wv2-hero) #mm-tm{margin-inline:auto}}
 
 /* While the letter is closed, start the closing note beside the portrait. */
