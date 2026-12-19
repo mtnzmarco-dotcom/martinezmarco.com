@@ -14,7 +14,7 @@
 @font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ink:#111;--soft:#626262;--blue:#111;--rule:#e4e4e4;--outer:30px;--reading:700px}
 *{box-sizing:border-box}body,h1,h2,p,ol{margin:0}html{-webkit-text-size-adjust:100%}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}a:hover{color:var(--blue)}[hidden]{display:none!important}
-.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}.languages{display:flex;align-items:center;gap:4px}.languages [aria-current]{color:var(--blue)}
+.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}
 .hero{margin-top:clamp(76px,10vw,148px);max-width:1000px}.label,.eyebrow,.meta,.track li,.foot{font-size:10px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}.label{color:var(--soft);display:flex;align-items:center;gap:9px}.label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none}h1{font-weight:500;font-size:clamp(34px,6.8vw,90px);letter-spacing:-.065em;line-height:1;max-width:13em;margin:18px 0 15px;text-wrap:balance}.meta{color:var(--soft)}.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(18px,2.3vw,25px);line-height:1.2;max-width:27em;margin-top:38px;text-wrap:pretty}
 .track{max-width:var(--reading);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:42px 0 0;border-top:1px solid var(--rule)}.track li{position:relative;padding:14px 8px 0 0;color:var(--soft);letter-spacing:.10em}.track li::before{content:'';width:5px;height:5px;background:var(--blue);border-radius:50%;position:absolute;top:-3px;left:0}
 .body{max-width:var(--reading);margin-top:clamp(64px,8vw,105px)}.chapter{margin-bottom:49px}.eyebrow{color:var(--blue);display:block;margin-bottom:7px}h2{font-size:clamp(20px,2.8vw,31px);font-weight:500;letter-spacing:-.045em;line-height:1.15;margin-bottom:15px}.chapter p{font-family:Newsreader,Georgia,serif;font-size:16.5px;line-height:1.49;color:#252525}.chapter p+p{margin-top:14px}.source{font-size:12px;line-height:1.5;display:inline-block;margin-top:13px;color:var(--blue);text-underline-offset:4px}.closing{max-width:var(--reading);border-top:1px solid var(--rule);padding-top:29px;margin-top:64px}.closing p:first-child{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:21em;text-wrap:pretty}.foot{margin-top:64px;padding-bottom:80px}.foot a{text-decoration:none}.foot span{color:var(--blue);margin-right:5px}
@@ -26,7 +26,6 @@
 
 .track.track-four{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}.track li{padding:0}.track a{display:block;min-height:44px;padding:12px 3px 8px 0;text-decoration:none;overflow-wrap:normal}.track a:hover{text-decoration:underline}.body{margin-top:clamp(44px,7.7vw,90px)}.label,.eyebrow,.meta,.track li,.foot{color:var(--soft)}.hero h1{font-size:clamp(34px,6.8vw,83px)}.lede{font-size:clamp(19px,2.35vw,28px);line-height:1.24;max-width:29em}.closing a{min-height:44px;display:inline-flex;align-items:center;color:#555}.closing p:first-child{max-width:26em}.foot a{display:inline-flex;min-height:44px;align-items:center}.bms-fde{scroll-margin-top:26px}.bms-wrap h2{margin-top:5px;margin-bottom:14px;text-wrap:balance}
 @media(max-width:420px){.track.track-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px;border-top:0}.track-four li{border-top:1px solid var(--rule)}}
-.localized-es{display:none}.es .localized-en{display:none}.es .localized-es{display:block}.es ol.localized-es{display:grid}.es .localized-es.inline{display:inline}
 .bms-wrap { --bms-ink:#111; --bms-body:#252525; --bms-muted:#565656; --bms-rule:#dadada; color:var(--bms-ink); font-family:Inter,Arial,sans-serif; background:#fff; max-width:740px; container-type:inline-size; }
 .bms-wrap :is(h1,h2,h3,h4,h5,p,figure,ol) { margin:0; }
 .bms-meta { font-size:10px; font-weight:500; color:var(--bms-muted); letter-spacing:.145em; text-transform:uppercase; line-height:1.55; }
@@ -93,7 +92,7 @@
 .bms-flow-human h4{margin:5px 0 3px;font-size:13px}
 .bms-flow-list{margin:0}
 .bms-examplebody p{margin-top:5px}
-#en-capstone,#es-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
+#en-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
 
 /* Use the phone's type scale throughout each case study. */
 main article { --case-measure:545px; }
@@ -138,17 +137,16 @@ main article { --case-measure:545px; }
 }
 
 </style>
-<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="La casilla en blanco"}</script>
-<link rel="stylesheet" href="/editorial.css?v=20261219-lines">
+<link rel="stylesheet" href="/editorial.css?v=20261219-en">
+<script src="/language-links.js?v=20261219-en"></script>
 </head>
 <body><div class="frame">
 <header class="masthead">
 <a aria-label="Home" href="/" id="home-link"><img alt="" class="mark" height="22" src="/logo-mark.svg" width="36"/></a>
 <nav aria-label="Main" class="nav">
-<a href="/"><span class="localized-en">Home</span><span class="localized-es">Inicio</span></a><a class="trail" data-es="/story?lang=es#story-clinical-trial-manager" href="/story#story-clinical-trial-manager"><span class="localized-en">Story</span><span class="localized-es">Historia</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
-<span class="languages"><a aria-label="Español" href="?lang=es" id="lang-es" lang="es">ES</a><span aria-hidden="true">|</span><a aria-label="English" href="./" id="lang-en" lang="en">EN</a></span>
+<a href="/"><span>Home</span></a><a class="trail" href="/story#story-clinical-trial-manager"><span>Story</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
 </nav></header>
-<main><article class="localized-en fde-page" lang="en"><header class="hero">
+<main><article class="fde-page" lang="en"><header class="hero">
 <p class="label">FDE case / Clinical trials</p>
 <h1>The blank field</h1>
 <p class="meta">Bristol Myers Squibb · 2026</p>
@@ -185,45 +183,7 @@ main article { --case-measure:545px; }
 </figure>
 <div class="fde-pair fde-finish"><p class="bms-last">At first, the brief seemed to be about writing an answer. I came back to the blank field. In a trial, a tool needs to know when to leave it blank.</p><figure class="fde-plate fde-close"><figcaption>03 / Sign-off</figcaption><svg aria-hidden="true" viewBox="0 0 144 40" fill="none"><path d="M.5 15.5h99M92 9l7 6.5-7 6.5" stroke="#818181"/><path d="M107.5 2.5h27v26h-27z" stroke="#555"/><path d="M114 15l4.5 4.5 8.5-9" stroke="currentColor" stroke-width="1.5"/></svg><strong>A person decides</strong><small>Approval before recording</small></figure></div>
 </section>
-</div></article><article class="localized-es fde-page" lang="es"><header class="hero">
-<p class="label">Caso FDE / Ensayos clínicos</p>
-<h1>La casilla en blanco</h1>
-<p class="meta">Bristol Myers Squibb · 2026</p>
-<div class="fde-pair fde-entry"><p class="lede">En un ensayo ficticio, una visita se hizo fuera de lo previsto. Al abrir el informe, falta la fecha. Para quien supervisa el ensayo, esa casilla vacía puede cambiar el siguiente paso. Ahí empieza el asistente que construí.</p><figure class="fde-plate fde-specimen"><figcaption>01 / Informe ficticio</figcaption><svg aria-hidden="true" viewBox="0 0 144 58" fill="none"><path d="M.5 11.5H143.5V50.5H.5Z" stroke="#ccc"/><path d="M10 22.5h27m-27 5h19" stroke="#aaa"/><path d="M61.5 20.5h67v21h-67z" stroke="currentColor" stroke-dasharray="2 3"/><path d="M68 35.5h13m7 0h13m7 0h13" stroke="#aaa"/></svg><strong>Fecha de la visita</strong><small>No consta</small></figure></div>
-</header>
-<ol aria-label="Capítulos del caso" class="track"><li><a href="#es-division">El diseño</a></li><li><a href="#es-test">La prueba</a></li><li><a href="#es-diagram">El diagrama</a></li></ol><div class="body">
-<section aria-label="Caso FDE / Ensayos clínicos" class="bms-wrap bms-fde">
-<div class="fde-pair fde-body-start"><div><p class="bms-prose">Quería ahorrar tiempo a quien revisa estos informes sin quitarle la decisión. Para el proyecto final de ingeniería aplicada (Forward Deployed Engineer) en Bristol Myers Squibb, construí un prototipo con Claude, de Anthropic. La primera idea era que el asistente propusiera qué hacer y mostrara la regla del ensayo que lo justificaba. La visita sin fecha plantea la otra mitad del encargo: ¿qué tiene que mostrar cuando no puede proponer nada?</p><section class="editorial-section" id="es-division"><h2>Lo que la pantalla no debe rellenar</h2><p class="bms-prose">Cuando consta la fecha, el programa busca las reglas del ensayo que estaban en vigor ese día. Claude puede preparar una propuesta, pero el programa comprueba que la norma citada la respalda. Si falta la fecha o la comprobación falla, lo que ve el revisor no es una recomendación: ve qué falta o qué no se pudo comprobar. El revisor decide si acepta, corrige o pide ayuda a un especialista. Sin su aprobación no se registra ninguna decisión.</p></section><section class="editorial-section" id="es-test"><h2>Probar el momento de parar</h2><p class="bms-prose">Antes de construirlo fijé qué haría fallar la prueba. Un caso que debía llegar a un especialista y se quedaba sin derivar era suficiente. Reservé casos ficticios para comprobarlo y dejé por escrito cómo repetir la evaluación. El prototipo cumplió los criterios del ejercicio para un piloto supervisado. No se desplegó ni se validó en ensayos reales.</p></section></div><figure class="fde-plate fde-method"><figcaption>02 / Comprobar la regla</figcaption><svg aria-hidden="true" viewBox="0 0 144 79" fill="none"><path d="M1 38.5h26m0 0V16.5h34m-34 22v25h34" stroke="#818181"/><circle r="3.5" cx="27" cy="38.5" fill="#fff" stroke="currentColor"/><path d="M63.5 5.5h68v23h-68v-23z" stroke="#999"/><path d="M63.5 52.5h68v23h-68v-23z" stroke="currentColor" stroke-dasharray="2 3"/><path d="M71 13.5h35m-35 6h24m-24 43h25" stroke="#aaa"/></svg><strong>Sin fecha, sin recomendación</strong><small>La revisión sigue abierta</small></figure></div><figure class="bms-sketch"><img alt="Dibujo en blanco y negro de un puente atravesado por una línea que une las dos plataformas." height="580" src="/img/bms-bridge.png" width="1000"/><figcaption>La recomendación puede cruzar el puente con la regla a la vista. La decisión queda del lado de quien revisa.</figcaption></figure>
-<aside aria-label="El dato que falta" class="bms-example"><div class="bms-examplehead"><p class="bms-meta">Ilustración / ensayo ficticio</p><h3>El dato que falta</h3></div>
-<div class="bms-examplebody"><h4>Lo que llega</h4><p>Un informe ficticio describe una visita que no se hizo como estaba previsto. No consta cuándo ocurrió.</p></div>
-<div class="bms-examplebody"><h4>Lo que vuelve</h4><p>El asistente señala qué dato falta para saber qué versión de las reglas consultar. La revisión queda abierta.</p></div>
-</aside>
-<figure aria-labelledby="es-flow-title" class="bms-capflow" id="es-diagram">
-<p class="bms-meta">Proyecto final FDE / solo casos ficticios</p>
-<h3 id="es-flow-title">Cómo funcionaba la revisión simulada</h3>
-<div class="bms-flow-key"><span class="bms-role bms-role-code">Código</span><span class="bms-role bms-role-model">Modelo</span><span class="bms-role bms-role-human">Persona</span></div>
-<section class="bms-flow-stage">
-<h4>01 / Antes de redactar</h4>
-<ol class="bms-flow-list bms-flow-list-four">
-<li><span class="bms-role bms-role-code">Código</span><strong>Leer el informe</strong><p>Cola de desvíos ficticios, de solo lectura.</p></li>
-<li><span class="bms-role bms-role-code">Código</span><strong>Buscar datos identificativos</strong><p>Revisar el texto antes de pasarlo al siguiente paso.</p><p class="bms-flow-branch">Si aparecen → retener el caso por privacidad sin repetir el texto.</p></li>
-<li><span class="bms-role bms-role-model">Modelo</span><strong>Revisar la urgencia</strong><p>Detectar posibles problemas de seguridad, conducta o datos.</p><p class="bms-flow-branch">Si hay una alerta → derivar el caso a un especialista.</p></li>
-<li><span class="bms-role bms-role-code">Código</span><strong>Elegir la norma vigente</strong><p>Usar la versión del protocolo que regía en la fecha del desvío.</p></li>
-</ol></section>
-<section class="bms-flow-stage">
-<h4>02 / Redactar y comprobar</h4>
-<ol class="bms-flow-list">
-<li><span class="bms-role bms-role-model">Modelo</span><strong>Redactar una recomendación</strong><p>Proponer una clasificación y un paso, con la norma que los respalda.</p></li>
-<li><span class="bms-role bms-role-code">Código</span><strong>Comprobar el borrador</strong><p>Verificar la referencia y si respalda la acción propuesta.</p><p class="bms-flow-branch">Si falla → devolver el caso sin recomendación. Si pasa → mostrar la recomendación y su fundamento.</p></li>
-</ol></section>
-<div class="bms-flow-human"><span class="bms-role bms-role-human">Persona</span><h4>03 / Decide el Clinical Trial Manager</h4><p>Puede aceptar, modificar o escalar. Los casos retenidos, derivados o que no superan las comprobaciones también vuelven a revisión humana.</p></div>
-<div class="bms-flow-human"><span class="bms-role bms-role-human">Persona</span><h4>04 / Registrar la decisión</h4><p>La única escritura en la simulación requiere aprobación humana y deja constancia. Un caso mayor requiere una segunda firma.</p></div>
-<figcaption>Diagrama redibujado a partir del proyecto final. La simulación usó casos ficticios y no accedió a un sistema de ensayos en producción.</figcaption>
-</figure>
-<div class="fde-pair fde-finish"><p class="bms-last">Al principio, el encargo parecía consistir en escribir una respuesta. Volví a la casilla vacía: en un ensayo, una herramienta también tiene que saber cuándo dejarla en blanco.</p><figure class="fde-plate fde-close"><figcaption>03 / Validación</figcaption><svg aria-hidden="true" viewBox="0 0 144 40" fill="none"><path d="M.5 15.5h99M92 9l7 6.5-7 6.5" stroke="#818181"/><path d="M107.5 2.5h27v26h-27z" stroke="#555"/><path d="M114 15l4.5 4.5 8.5-9" stroke="currentColor" stroke-width="1.5"/></svg><strong>Una persona decide</strong><small>Aprobación antes de registrar</small></figure></div>
-</section>
 </div></article></main>
-<footer class="foot"><a class="localized-en" href="/story#story-clinical-trial-manager"><span aria-hidden="true">←</span> Back to Story</a><a class="localized-es" href="/story?lang=es#story-clinical-trial-manager"><span aria-hidden="true">←</span> Volver a Historia</a></footer>
+<footer class="foot"><a href="/story#story-clinical-trial-manager"><span aria-hidden="true">←</span> Back to Story</a></footer>
 </div>
-<script>document.getElementById('lang-'+document.documentElement.lang).setAttribute('aria-current','page');if(document.documentElement.lang==='es'){const nav=document.querySelector('.nav');nav.setAttribute('aria-label','Navegación principal');document.getElementById('home-link').setAttribute('aria-label','Inicio');const trail=nav.querySelector('.trail');trail.href=trail.dataset.es}</script>
 </body></html>

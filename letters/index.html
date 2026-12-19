@@ -24,17 +24,11 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .lt-mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}
 @media(min-width:1100px){.lt-mark{width:36px;height:22px}}
 .lt-nav{display:flex;align-items:center;gap:16px}
-.lt-nav a,.lt-lang,.lt-lang button{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase}
+.lt-nav a{font-size:9px;letter-spacing:.14em;font-weight:350;text-transform:uppercase}
 .lt-nav a{color:#8a8a8a;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 .lt-nav a:hover{color:#111}
 .lt-nav a.lt-here{color:#111;border-bottom-color:var(--ui)}
-.lt-lang{color:#8a8a8a;position:relative}
-.lt-lang button{background:none;border:0;font-family:inherit;color:#8a8a8a;cursor:pointer;padding:4px 1px;border-bottom:1px solid transparent}
-.lt-lang button.on{color:#111;border-bottom-color:var(--ui)}
-.lt-lang .sep{color:#d8d8d8;padding:0 2px}
-.lt-note{position:absolute;right:0;top:100%;margin-top:6px;white-space:nowrap;font-size:9px;letter-spacing:.14em;color:#8a8a8a;opacity:0;transition:opacity .3s;pointer-events:none}
-.lt-note.show{opacity:1}
-@media(min-width:701px){.lt-nav a,.lt-lang,.lt-lang button,.lt-note{font-size:10px;letter-spacing:.16em}.lt-nav{gap:20px}}
+@media(min-width:701px){.lt-nav a{font-size:10px;letter-spacing:.16em}.lt-nav{gap:20px}}
 .lt-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-bottom:22px}
 .lt-sub{font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.55;color:#555;max-width:30em;margin-top:-4px}
 .lt-sub2{margin-top:14px}
@@ -58,15 +52,16 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 .lt-foot{margin-top:96px;font-size:14px;color:#888}
 .lt-foot a{color:#111;text-decoration:none;border-bottom:1px solid var(--ui);padding-bottom:1px}
 </style>
-<link rel="stylesheet" href="/archive-menu.css">
-<script defer src="/archive-menu.js"></script>
-<link rel="stylesheet" href="/editorial.css?v=20261219-lines">
+<link rel="stylesheet" href="/archive-menu.css?v=20261219-en">
+<script defer src="/archive-menu.js?v=20261219-en"></script>
+<link rel="stylesheet" href="/editorial.css?v=20261219-en">
+<script src="/language-links.js?v=20261219-en"></script>
 </head>
 <body>
 <div class="lt-root">
 <header class="lt-top">
 <a href="/" aria-label="Home"><img class="lt-mark" src="/logo-mark.svg" alt="Álvaro Martínez-Marco" width="590" height="410"></a>
-<nav class="lt-nav"><a href="/">Home</a><a href="/story">Story</a><a href="/vision/">Vision</a><a href="/letters/" class="lt-here">Letters</a><span class="lt-lang"><button type="button" id="lb-es" aria-pressed="false">ES</button><span class="sep">|</span><button type="button" id="lb-en" class="on" aria-pressed="true">EN</button><span class="lt-note" id="lt-note" role="status"></span></span></nav>
+<nav class="lt-nav"><a href="/">Home</a><a href="/story">Story</a><a href="/vision/">Vision</a><a href="/letters/" class="lt-here">Letters</a></nav>
 </header>
 <main>
 <div class="lt-intro">
@@ -76,11 +71,8 @@ body{font-family:"TitleInter",-apple-system,"Helvetica Neue",Arial,sans-serif;co
 <a class="lt-card" href="/letters/medicine-digitised/"><img src="/letters/moma-helicopter.jpg" width="640" height="760" alt=""><span class="lt-ct"><span class="lt-cd">2026</span><span class="t">The Year Medicine Digitised Itself</span></span></a>
 </main>
 </div>
-<script>
-(function(){var n=document.getElementById("lt-note"),t;document.getElementById("lb-es").addEventListener("click",function(){n.textContent="Letters are in English";n.classList.add("show");clearTimeout(t);t=setTimeout(function(){n.classList.remove("show")},2200)})})();
-</script>
 <style>#mm-up{position:fixed;right:14px;bottom:18px;z-index:60;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}#mm-up.on{opacity:1;pointer-events:auto}#mm-up svg{width:13px;height:20px;display:block;stroke:#2563EB;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#mm-up:hover svg{transform:translateY(-2px)}#mm-up:focus-visible{outline:1px solid #2563EB;outline-offset:-6px}@media(min-width:900px){#mm-up{right:calc(clamp(24px,3vw,48px) + 2px);bottom:22px}}@media(prefers-reduced-motion:reduce){#mm-up,#mm-up svg{transition:none}}</style>
-<script>(function(){if(document.getElementById("mm-up"))return;var b=document.createElement("button");b.id="mm-up";b.type="button";b.innerHTML='<svg viewBox="0 0 13 20" aria-hidden="true"><path d="M6.5 19V1M1 6.5L6.5 1L12 6.5"/></svg>';function lab(){b.setAttribute("aria-label",document.documentElement.lang==="es"?"Volver arriba":"Back to top")}lab();var rm=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){scrollTo({top:0,behavior:rm.matches?"auto":"smooth"})});document.body.appendChild(b);function u(){b.classList.toggle("on",(window.scrollY||document.documentElement.scrollTop)>200);lab()}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})()</script>
+<script>(function(){if(document.getElementById("mm-up"))return;var b=document.createElement("button");b.id="mm-up";b.type="button";b.innerHTML='<svg viewBox="0 0 13 20" aria-hidden="true"><path d="M6.5 19V1M1 6.5L6.5 1L12 6.5"/></svg>';function lab(){b.setAttribute("aria-label","Back to top")}lab();var rm=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){scrollTo({top:0,behavior:rm.matches?"auto":"smooth"})});document.body.appendChild(b);function u(){b.classList.toggle("on",(window.scrollY||document.documentElement.scrollTop)>200);lab()}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})()</script>
 <style id="mm-lt">@media(min-width:900px){.lt-root>main{margin:0 37px;max-width:none}.lt-body,.lt-hero{max-width:760px}}@media(min-width:1000px){.lt-root>main{margin:0 8px}}</style>
 </body>
 </html>

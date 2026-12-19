@@ -14,7 +14,7 @@
 @font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ink:#111;--soft:#626262;--blue:#111;--rule:#e4e4e4;--outer:30px;--reading:700px}
 *{box-sizing:border-box}body,h1,h2,p,ol{margin:0}html{-webkit-text-size-adjust:100%}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}a:hover{color:var(--blue)}[hidden]{display:none!important}
-.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}.languages{display:flex;align-items:center;gap:4px}.languages [aria-current]{color:var(--blue)}
+.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}
 .hero{margin-top:clamp(76px,10vw,148px);max-width:1000px}.label,.eyebrow,.meta,.track li,.foot{font-size:10px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}.label{color:var(--soft);display:flex;align-items:center;gap:9px}.label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none}h1{font-weight:500;font-size:clamp(34px,6.8vw,90px);letter-spacing:-.065em;line-height:1;max-width:13em;margin:18px 0 15px;text-wrap:balance}.meta{color:var(--soft)}.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(18px,2.3vw,25px);line-height:1.2;max-width:27em;margin-top:38px;text-wrap:pretty}
 .track{max-width:var(--reading);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:42px 0 0;border-top:1px solid var(--rule)}.track li{position:relative;padding:14px 8px 0 0;color:var(--soft);letter-spacing:.10em}.track li::before{content:'';width:5px;height:5px;background:var(--blue);border-radius:50%;position:absolute;top:-3px;left:0}
 .body{max-width:var(--reading);margin-top:clamp(64px,8vw,105px)}.chapter{margin-bottom:49px}.eyebrow{color:var(--blue);display:block;margin-bottom:7px}h2{font-size:clamp(20px,2.8vw,31px);font-weight:500;letter-spacing:-.045em;line-height:1.15;margin-bottom:15px}.chapter p{font-family:Newsreader,Georgia,serif;font-size:16.5px;line-height:1.49;color:#252525}.chapter p+p{margin-top:14px}.source{font-size:12px;line-height:1.5;display:inline-block;margin-top:13px;color:var(--blue);text-underline-offset:4px}.closing{max-width:var(--reading);border-top:1px solid var(--rule);padding-top:29px;margin-top:64px}.closing p:first-child{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:21em;text-wrap:pretty}.foot{margin-top:64px;padding-bottom:80px}.foot a{text-decoration:none}.foot span{color:var(--blue);margin-right:5px}
@@ -26,9 +26,8 @@
 
 .track.track-four{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}.track li{padding:0}.track a{display:block;min-height:44px;padding:12px 3px 8px 0;text-decoration:none;overflow-wrap:normal}.track a:hover{text-decoration:underline}.body{margin-top:clamp(44px,7.7vw,90px)}.label,.eyebrow,.meta,.track li,.foot{color:var(--soft)}.hero h1{font-size:clamp(34px,6.8vw,83px)}.lede{font-size:clamp(19px,2.35vw,28px);line-height:1.24;max-width:29em}.closing a{min-height:44px;display:inline-flex;align-items:center;color:#555}.closing p:first-child{max-width:26em}.foot a{display:inline-flex;min-height:44px;align-items:center}.bms-fde{scroll-margin-top:26px}.bms-wrap h2{margin-top:5px;margin-bottom:14px;text-wrap:balance}
 @media(max-width:420px){.track.track-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px;border-top:0}.track-four li{border-top:1px solid var(--rule)}}
-.localized-es{display:none}.es .localized-en{display:none}.es .localized-es{display:block}.es ol.localized-es{display:grid}.es .localized-es.inline{display:inline}
 
-#en-capstone,#es-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
+#en-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
 
 /* Use the phone's type scale throughout each case study. */
 main article { --case-measure:545px; }
@@ -42,17 +41,16 @@ main article { --case-measure:545px; }
 .track { margin-top:34px; }
 .body { margin-top:clamp(38px,5vw,58px); }
 </style>
-<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="Lo que una cifra deja fuera"}</script>
-<link rel="stylesheet" href="/editorial.css?v=20261219-lines">
+<link rel="stylesheet" href="/editorial.css?v=20261219-en">
+<script src="/language-links.js?v=20261219-en"></script>
 </head>
 <body><div class="frame">
 <header class="masthead">
 <a aria-label="Home" href="/" id="home-link"><img alt="" class="mark" height="22" src="/logo-mark.svg" width="36"/></a>
 <nav aria-label="Main" class="nav">
-<a href="/"><span class="localized-en">Home</span><span class="localized-es">Inicio</span></a><a class="trail" data-es="/story?lang=es#story-bristoles" href="/story#story-bristoles"><span class="localized-en">Story</span><span class="localized-es">Historia</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
-<span class="languages"><a aria-label="Español" href="?lang=es" id="lang-es" lang="es">ES</a><span aria-hidden="true">|</span><a aria-label="English" href="./" id="lang-en" lang="en">EN</a></span>
+<a href="/"><span>Home</span></a><a class="trail" href="/story#story-bristoles"><span>Story</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
 </nav></header>
-<main><article class="localized-en" lang="en"><header class="hero">
+<main><article lang="en"><header class="hero">
 <p class="label">Case study / Spain &amp; Portugal</p>
 <h1>What a number leaves out</h1>
 <p class="meta">Bristol Myers Squibb · 2025</p>
@@ -82,38 +80,7 @@ main article { --case-measure:545px; }
 <footer class="closing">
 <p>In Europe, the question left the spreadsheet. What has to happen before a finding reaches the person who can do something about it?</p>
 <a class="source" href="/work/bristol-myers-squibb-europe/">Read the Europe case study</a></footer>
-</div></article><article class="localized-es" lang="es"><header class="hero">
-<p class="label">Caso de estudio / España y Portugal</p>
-<h1>Lo que una cifra deja fuera</h1>
-<p class="meta">Bristol Myers Squibb · 2025</p>
-<p class="lede">Un medicamento puede estar disponible en España y aun así no llegar del mismo modo a todos. Empecé por ahí: quería entender qué decisiones, mucho antes de una consulta, cambiaban quién podía recibirlo.</p>
-</header>
-<ol aria-label="Capítulos del caso" class="track">
-<li><a href="#es-chapter-0">El acceso</a></li>
-<li><a href="#es-chapter-1">La pantalla</a></li>
-<li><a href="#es-chapter-2">El lunes</a></li>
-</ol><div class="body">
-<section class="chapter" id="es-chapter-0">
-<span class="eyebrow">01 / El acceso</span>
-<h2>En el margen de una hoja</h2>
-
-<p>En los análisis para las regiones, la cifra final ocupaba una celda. Lo que me interesaba estaba antes: ¿cuántas personas podrían necesitar el medicamento? ¿Qué cambiaría si la región lo financiaba de otra manera?</p><p>Probaba una hipótesis cada vez y llevaba a la conversación los casos en que cambiaba la conclusión. Mi punto de partida era sencillo: una cifra solo ayuda a decidir si se puede volver a lo que la hizo salir así.</p></section>
-<section class="chapter" id="es-chapter-1">
-<span class="eyebrow">02 / La pantalla</span>
-<h2>La misma palabra, dos cifras</h2>
-
-
-<p>Esa idea volvió al construir una pantalla para los equipos que trabajaban con hospitales. Dos personas podían pulsar sobre el mismo indicador y estar contando cosas distintas. Hacer más fácil la consulta habría dejado intacto el desacuerdo.</p><p>Primero, el equipo de producto y los técnicos acordamos qué se contaba, de dónde venía el dato y cómo se calculaba. La pantalla ya se usaba en España al cerrar el año. Después, un primer grupo pudo hacer preguntas con sus propias palabras.</p></section>
-<section class="chapter" id="es-chapter-2">
-<span class="eyebrow">03 / El lunes</span>
-<h2>La prueba era el lunes</h2>
-
-<p>Con la academia de IA de España y Portugal, la herramienta salió de la demostración. Cada equipo traía una pregunta real de su trabajo. La prueba era volver al escritorio, abrir la pantalla y poder explicar de dónde salía lo que veía.</p><p>El primer problema había sido entender una cifra. El siguiente era conseguir que otro pudiera usarla sin que su autor estuviera en la sala.</p></section>
-<footer class="closing">
-<p>En Europa, la pregunta salió de la hoja de cálculo. ¿Qué tiene que pasar para que un hallazgo llegue a la persona que puede hacer algo con él?</p>
-<a class="source" href="/work/bristol-myers-squibb-europe/?lang=es">Leer el caso de Europa</a></footer>
 </div></article></main>
-<footer class="foot"><a class="localized-en" href="/story#story-bristoles"><span aria-hidden="true">←</span> Back to Story</a><a class="localized-es" href="/story?lang=es#story-bristoles"><span aria-hidden="true">←</span> Volver a Historia</a></footer>
+<footer class="foot"><a href="/story#story-bristoles"><span aria-hidden="true">←</span> Back to Story</a></footer>
 </div>
-<script>document.getElementById('lang-'+document.documentElement.lang).setAttribute('aria-current','page');if(document.documentElement.lang==='es'){const nav=document.querySelector('.nav');nav.setAttribute('aria-label','Navegación principal');document.getElementById('home-link').setAttribute('aria-label','Inicio');const trail=nav.querySelector('.trail');trail.href=trail.dataset.es}</script>
 </body></html>

@@ -81,3 +81,24 @@ html body :is(.lt-nav a.lt-here,.vb-nav a.vb-here,.vb-endlink span,.lt-foot a,.v
 html body .wv2-root main:has(>.wv2-storyhero) .wv2-acc .wv2-e-tag::after {
   background:var(--editorial-underline);
 }
+
+/* Use the same serif for the Home-to-Story link as for the editorial headings. */
+html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest .wv2-dest-t {
+  font-family:ArchiveNewsreader,Georgia,serif!important;
+  font-size:15px!important;
+  letter-spacing:.02em!important;
+  text-transform:none!important;
+}
+@media(max-width:719.98px) {
+  html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p,
+  html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose .wv2-letter-p {
+    font-size:16px!important;
+    line-height:1.55!important;
+  }
+}
+@media(max-width:744.98px) {
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero) :is(.wv2-letter-p,.wv2-e-x,.wv2-e-x :is(.wv2-lead,.wv2-rest,.wv2-hl,.wv2-school),.wv2-b-d,.wv2-b-l,.wv2-chap-p,.wv2-detail-d,.wv2-detail-x,.wv2-standfirst,.wv2-sub) {
+    font-size:14.5px!important;
+    line-height:1.55!important;
+  }
+}
