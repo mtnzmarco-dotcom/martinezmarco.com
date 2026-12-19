@@ -23,6 +23,9 @@ html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose{margin:62px 0
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose :is(.wv2-letter-p,.wv2-sign){margin:0 0 19px!important;max-width:none!important;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:19px!important;line-height:1.58!important;font-weight:400!important;color:#191918!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest{justify-content:flex-start!important;max-width:none!important;margin:40px 0 0!important;padding:0!important;border:0!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest a{display:inline-flex!important;min-height:44px;align-items:center;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:19px!important;letter-spacing:0!important;text-transform:lowercase!important;color:#191918!important}
+@media(max-width:719.98px){
+ html body .wv2-root.wv2-root .wv2-hero .wv2-portrait.wv2-hero-ph{justify-self:start!important}
+}
 @media(min-width:720px){
  html body .wv2-root.wv2-root main > .wv2-hero{grid-template-columns:minmax(0,1fr) minmax(180px,29%)!important;grid-template-rows:auto!important;column-gap:clamp(40px,7vw,112px)!important;padding-top:clamp(80px,8.8vw,124px)!important}
  html body .wv2-root.wv2-root .wv2-hero .wv2-h1{font-size:clamp(42px,5.3vw,64px)!important;line-height:1.06!important;max-width:12.9em!important}

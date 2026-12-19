@@ -53,3 +53,31 @@ html body main .bms-capflow :is(h4,h5), html body main .bms-examplebody h4 {
     line-height:1.55!important;
   }
 }
+
+/* Story case links and domain labels share the heading serif. */
+html body .wv2-root.wv2-root main:has(>.wv2-storyhero) :is(.wv2-e-tag,.wv2-rowlinks a) {
+  font-family:ArchiveNewsreader,Georgia,serif!important;
+}
+/* Normalize existing text underlines without adding new ones. */
+:root { --editorial-underline: #8a8a8a; }
+html body :is(a,u,svg text) {
+  text-decoration-color:var(--editorial-underline)!important;
+  text-decoration-style:solid!important;
+  text-decoration-thickness:1px!important;
+}
+html body .wv2-root.wv2-root main:has(>.wv2-storyhero) .wv2-rowlinks a {
+  border-bottom:0!important;
+  text-decoration-color:var(--editorial-underline)!important;
+}
+html body .wv2-root .wv2-letter-in :is(u,p>u) {
+  text-decoration-color:var(--editorial-underline)!important;
+}
+html body .wv2-root.wv2-root .wv2-contact .wv2-links a,
+html body .wv2-root :is(.wv2-navlink.wv2-here,.wv2-langb.wv2-lang-on,.wv2-ps-cta),
+html body :is(.lt-nav a.lt-here,.vb-nav a.vb-here,.vb-endlink span,.lt-foot a,.vb-foot a,.nav .trail) {
+  border-bottom-color:var(--editorial-underline)!important;
+  border-bottom-width:1px!important;
+}
+html body .wv2-root main:has(>.wv2-storyhero) .wv2-acc .wv2-e-tag::after {
+  background:var(--editorial-underline);
+}
