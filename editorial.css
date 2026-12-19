@@ -20,10 +20,6 @@ html body .wv2-root.wv2-root :is(.wv2-hero .wv2-h1,.wv2-storyhero-t,.wv2-e-t,.wv
   font-weight:400!important;
   letter-spacing:-.022em!important;
 }
-/* Keep the inset for letter paragraphs, but align the surf image to the closing block. */
-html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p:has(>img[src='/surf.jpg']) {
-  margin-inline-start:-17px!important;
-}
 html body .wv2-root.wv2-root :is(.wv2-letter-p,.wv2-standfirst,.wv2-sub,.wv2-detail-x,.wv2-e-x,.wv2-b-d,.wv2-chap-s,.wv2-chap-p,.wv2-herosub) {
   text-align:justify!important;
   text-align-last:start;

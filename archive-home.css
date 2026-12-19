@@ -15,7 +15,7 @@ html body .wv2-root.wv2-root .wv2-hero .wv2-fold>summary{display:flex!important;
 html body .wv2-root.wv2-root .wv2-hero .wv2-fold>summary .wv2-fold-t{font-family:ArchiveNewsreader,Georgia,serif!important;font-size:17px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0!important;text-transform:lowercase!important;color:#191918!important}
 html body .wv2-root.wv2-root .wv2-hero .wv2-hook{display:none!important}
 html body .wv2-root.wv2-root .wv2-hero .wv2-portrait.wv2-hero-ph{display:block!important;position:static!important;grid-column:auto!important;grid-row:auto!important;order:initial!important;width:72%!important;max-width:265px!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:50% 28%!important;filter:grayscale(1)!important;opacity:1!important;border-radius:0!important;margin:0!important;justify-self:end!important;animation:none!important}
-html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in{margin:9px 0 0!important;padding:0 0 0 16px!important;border-left:1px solid #d8d8d4;max-width:31em!important}
+html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in{margin:9px 0 0!important;padding:0!important;border:0!important;max-width:31em!important}
 html body .wv2-root.wv2-root .wv2-hero .wv2-fold[open] .wv2-letter-in{display:block!important}
 html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p{margin:0 0 16px!important;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:18px!important;line-height:1.48!important;font-weight:400!important;color:#191918!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-letter-m{display:none!important}
@@ -69,4 +69,9 @@ html body:has(.wv2-hero) #mm-tm>button{font-size:14px!important;letter-spacing:0
   margin-top:24px!important;
  }
  html body .wv2-root.wv2-root main:has(> .wv2-hero .wv2-fold:not([open])) > .wv2-dest {grid-column:1!important;grid-row:3!important}
+}
+
+/* On mouse-driven layouts, the surf photo is the only photo in the open letter. */
+@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+ html body .wv2-root.wv2-root .wv2-hero:has(.wv2-fold[open]) > .wv2-portrait.wv2-hero-ph {display:none!important}
 }
