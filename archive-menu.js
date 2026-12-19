@@ -1,5 +1,6 @@
 (() => {
   const MENU = '/menu/';
+  const returnFocusKey = 'archive-menu-keyboard-return';
   function isMenu(url) {return !!url && new URL(url, location.href).pathname.replace(/\/$/, '') === '/menu';}
   const allowMotion = matchMedia('(max-width: 719.98px) and (prefers-reduced-motion: no-preference)');
   function scopeTransition(event, other) {
@@ -23,8 +24,16 @@
     const returnPath = returnDestination(params.get('from'));
     const close = document.querySelector('.archive-close');
     close.href = returnPath;
+    const normalize = (path) => path.replace(/\/$/, '') || '/';
+    const fromPath = normalize(new URL(returnPath, location.origin).pathname);
+    const routes = ['/story', '/vision', '/letters'];
+    const current = routes.find((route) => fromPath === route || fromPath.startsWith(route + '/')) || (fromPath === '/' ? '/' : null);
+    for (const section of document.querySelectorAll('.archive-menu-main nav a')) {
+      if (normalize(new URL(section.href).pathname) === current) section.setAttribute('aria-current', 'page');
+    }
     document.addEventListener('keydown', (e) => {if (e.key === 'Escape') {e.preventDefault(); close.click();}});
     close.addEventListener('click', (e) => {
+      if (e.detail === 0) {try { sessionStorage.setItem(returnFocusKey, returnPath); } catch {}}
       if (!params.has('from') || !document.referrer) return;
       const ref = new URL(document.referrer);
       const back = new URL(returnPath, location.origin);
@@ -54,6 +63,13 @@
     }
     const target = MENU + '?' + new URLSearchParams({from: location.pathname + location.search + location.hash});
     if (link.getAttribute('href') !== target) link.setAttribute('href', target);
+    try {
+      const pending = sessionStorage.getItem(returnFocusKey);
+      if (pending === location.pathname + location.search + location.hash) {
+        sessionStorage.removeItem(returnFocusKey);
+        link.focus({preventScroll: true});
+      }
+    } catch {}
   }
   mount();
   const root = document.getElementById('root');

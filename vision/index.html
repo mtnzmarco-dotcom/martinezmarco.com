@@ -47,26 +47,13 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 .vb-line{font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:calc(clamp(26px,7.3vw,44px) * var(--editorial-title-scale, 1));color:#111;max-width:15em;text-wrap:balance;margin-left:-.03em}
 @media(min-width:1100px){.vb-line{font-size:calc(clamp(47px,3.9vw,71px) * var(--editorial-title-scale, 1))}}
 @media(min-width:900px){.vb-intro{margin:120px 0 110px}}
-.vb-board{position:relative}
-.vb-rail{position:absolute;top:0;bottom:0;left:-2px;width:1px;background:rgba(37,99,235,.16)}
-@media(min-width:900px){.vb-rail{left:-28px}}
+.vb-board{position:relative;display:grid;gap:clamp(8px,.85vw,12px);max-width:960px}
+.vb-row{display:flex;align-items:flex-start;gap:inherit;min-width:0}
+.vb-rail{position:absolute;top:0;bottom:0;left:-12px;width:1px;background:rgba(37,99,235,.16)}
 .vb-dot{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:var(--ui);opacity:.7;will-change:transform}
-.vb-f{position:relative;overflow:hidden}
+.vb-f{position:relative;flex:var(--vb-weight,1) 1 0%;min-width:0;overflow:hidden;cursor:pointer}
 .vb-f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
-@media(max-width:899px){
-.vb-board{display:grid;grid-template-rows:repeat(2,42vw);grid-auto-flow:column;grid-auto-columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:8px;margin:0;padding:0;scrollbar-width:none}
-.vb-board::-webkit-scrollbar{display:none}
-.vb-f{margin:0;scroll-snap-align:start;cursor:pointer;height:42vw}
-.vb-f img{width:100%;height:100%;object-fit:cover}
-.vb-rail{left:-12px}
-}
-
-@media(min-width:900px){
-.vb-board{display:flex;flex-wrap:wrap;gap:6px}
-.vb-f{margin:0!important;cursor:pointer;flex:0 0 auto}
-.vb-f img{width:100%;height:100%;object-fit:contain;transition:filter .8s cubic-bezier(.16,1,.3,1)}
-.vb-f:hover img{filter:grayscale(0) contrast(1)}
-}
+@media(min-width:900px) and (hover:hover){.vb-f:hover img{filter:grayscale(0) contrast(1)}}
 
 .vb-end{margin:80px 0 0}
 @media(min-width:900px){.vb-end{margin:110px 0 0}}
@@ -133,7 +120,7 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 <figure class="vb-f"><img src="img/10.jpg" width="1122" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/11.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/12.jpg" width="1084" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/13.jpg?v=leaf" width="1099" height="1400" alt="" loading="lazy" decoding="async"></figure>
+<figure class="vb-f"><img src="img/13.jpg?v=leaf" width="1099" height="1447" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/14.jpg" width="1087" height="1400" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/15.jpg" width="1036" height="1237" alt="" loading="lazy" decoding="async"></figure>
 <figure class="vb-f"><img src="img/16.jpg" width="907" height="1400" alt="" loading="lazy" decoding="async"></figure>
@@ -169,22 +156,16 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 (function(){
 var tm=document.getElementById("mm-tm");tm.querySelector("button").addEventListener("click",function(e){e.stopPropagation();tm.classList.toggle("on")});document.addEventListener("click",function(){tm.classList.remove("on")});
 var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
-figEls.forEach(function(f){var im=f.querySelector("img");var w=+im.getAttribute("width"),h=+im.getAttribute("height");f.__ar=w/h;f.style.setProperty("--ar",w+"/"+h);});
-var board=document.getElementById("board"),layT=null;
-function layout(){var i;if(window.innerWidth<900){var mh=Math.round(window.innerWidth*0.42);for(i=0;i<figEls.length;i+=2){var fa=figEls[i],fb=figEls[i+1];var wa=mh*fa.__ar,wb=fb?mh*fb.__ar:wa;var w=Math.round(Math.min(wa,wb));fa.style.height=mh+"px";fa.style.width=w+"px";if(fb){fb.style.height=mh+"px";fb.style.width=w+"px";}}return;}
-var W=Math.floor(board.getBoundingClientRect().width),gap=6,S=2.0,rows=[],row=[],sum=0;
-if(window.innerWidth>=1000){
- var groups=Math.ceil(figEls.length/5), floor=Math.floor(figEls.length/groups), remainder=figEls.length%groups, first=0;
- for(var j=0;j<groups;j++){
-  var count=floor+(j<remainder?1:0), group=figEls.slice(first,first+count);
-  rows.push([group,group.reduce(function(total,f){return total+f.__ar;},0)]);first+=count;
+var board=document.getElementById("board");
+for(var i=0;i<figEls.length;i+=2){
+ var pair=document.createElement("div");pair.className="vb-row";
+ for(var j=i;j<Math.min(i+2,figEls.length);j++){
+  var figure=figEls[j], image=figure.querySelector("img");
+  figure.style.setProperty("--vb-weight",Number(image.getAttribute("width"))/Number(image.getAttribute("height")));
+  pair.appendChild(figure);
  }
-}else{
- figEls.forEach(function(f){row.push(f);sum+=f.__ar;if(sum>=S){rows.push([row,sum]);row=[];sum=0;}});
- if(row.length){if(row.length===1&&rows.length){var pr=rows[rows.length-1];var mv=pr[0].pop();pr[1]-=mv.__ar;row.unshift(mv);sum+=mv.__ar;}rows.push([row,sum]);}
+ board.appendChild(pair);
 }
-rows.forEach(function(r){var n=r[0].length;var h=(W-gap*(n-1))/r[1];r[0].forEach(function(f){f.style.width=(Math.floor(h*f.__ar*10)/10).toFixed(1)+"px";f.style.height=h.toFixed(1)+"px";});});}
-window.addEventListener("resize",function(){if(layT)clearTimeout(layT);layT=setTimeout(layout,120);});window.addEventListener("load",layout);layout();var lastW=board.clientWidth;if(window.ResizeObserver){new ResizeObserver(function(){if(board.clientWidth!==lastW){lastW=board.clientWidth;layout();}}).observe(board);}
 var dot=document.getElementById("raildot"),rail=dot.parentNode,ticking=false;
 function roll(){ticking=false;var h=rail.clientHeight-6;var max=document.documentElement.scrollHeight-window.innerHeight;var p=max>0?window.scrollY/max:0;dot.style.transform="translate3d(0,"+(p*h).toFixed(1)+"px,0)";}
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(roll)}}

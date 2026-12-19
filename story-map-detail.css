@@ -1,0 +1,36 @@
+/* Story detail only. Draw a current/focus cue without changing the route drawing. */
+html body .wv2-root .wv2-mapsec .wv2-node[aria-current=location] .wv2-node-ring{opacity:.72}
+html body .wv2-root .wv2-mapsec .wv2-node:focus-visible .wv2-node-ring{opacity:1;stroke-width:2;stroke-dasharray:2 2}
+html body .wv2-root .wv2-mapsec .wv2-node:focus-visible .wv2-node-t{text-decoration:underline;text-underline-offset:3px}
+html body .wv2-root .wv2-mapsec .wv2-node[aria-current=location] .wv2-node-t{font-weight:600}
+.wv2-to-map{display:none}
+@media(max-width:999px){
+ html body .wv2-root .wv2-to-map{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;color:#292929;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-size:clamp(14px,3.8vw,16px)}
+ html body .wv2-root .wv2-to-map:focus-visible{outline:2px solid #292929;outline-offset:3px}
+}
+html body .wv2-root .wv2-acc>details.wv2-b>summary:focus-visible{outline:2px solid #292929;outline-offset:3px}
+/* A map jump must land on legible content, not wait for a scroll reveal. */
+html body .wv2-root main:has(.wv2-storyhero) :is(.wv2-acc,.wv2-acc .wv2-stop,.wv2-acc .wv2-e,.wv2-acc .wv2-b){opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+html body .wv2-root>main:has(>.wv2-storyhero),html body .wv2-root main:has(>.wv2-storyhero) :is(.wv2-path,.wv2-hint2,.wv2-acc details[open]>.wv2-b-x){opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.wv2-to-map{scroll-margin-top:22px}
+/* Keep the sticky map readable without overriding the existing section stop. */
+html body .wv2-root main:has(>.wv2-storyhero)>.wv2-mapsec{opacity:1!important;animation:none!important;transition:none!important}
+/* Story review: only the five section labels change size. Match Beyond to the other rows. */
+html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b:last-of-type{margin-top:0!important}
+html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-origin .wv2-e-t,
+html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b>summary .wv2-b-t{font-size:14.7px!important;line-height:1.1!important}
+@media(min-width:900px) and (max-width:999px){
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-origin .wv2-e-t,
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b>summary .wv2-b-t{font-size:14.28px!important}
+}
+@media(min-width:1000px){
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-origin .wv2-e-t,
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b>summary .wv2-b-t{font-size:calc(.7 * clamp(23px,2vw,32px))!important}
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero){--story-gutter:clamp(46px,7vw,115px);--story-measure:calc(34 * var(--desk-reading));column-gap:var(--story-gutter)!important}
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-section.wv2-objects{
+  margin-top:410px!important;
+  font-size:var(--desk-reading);
+  width:min(100%,calc(39% + var(--story-gutter) * .61 + var(--story-measure)));
+  max-width:none;
+ }
+}

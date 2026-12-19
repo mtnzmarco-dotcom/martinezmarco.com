@@ -31,3 +31,34 @@ header.archive-has-menu{justify-content:space-between!important;align-items:cent
   }
 }
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Detail study. Keep the existing index and align its controls with Home. */
+.archive-menu-shell{max-width:1676px;padding-inline:calc(clamp(24px,6.5vw,85px) + 8px);padding-top:calc(clamp(20px,3.7vw,43px) + 8px)}
+@media(min-width:1000px){.archive-menu-shell{padding-inline:calc(clamp(40px,5.6vw,110px) + 8px)}}
+.archive-menu-top,.archive-has-menu{view-transition-name:archive-header}
+.archive-trigger,.archive-close{min-width:48px;min-height:48px;flex-basis:48px;transition:color 150ms ease,background-color 150ms ease}
+.archive-close{display:grid;place-items:center}.archive-close span{left:14px;top:23.5px;width:20px}
+.archive-close .archive-close-label{display:none}
+.archive-trigger:active,.archive-close:active,.archive-menu-main nav a:active{background-color:#f2f2f0}
+:is(.archive-trigger,.archive-close,.archive-menu-mark,.archive-menu-main a):focus-visible{outline:2px solid #252524;outline-offset:3px}
+.archive-menu-main{min-height:0}
+.archive-menu-main nav{animation:none;width:min(100%,290px);padding:24px 0 54px;align-items:stretch;text-align:left}
+html .archive-menu-main nav a{position:relative;justify-content:space-between;min-height:58px;padding:2px 14px 0 0;border-bottom:1px solid #dededa;font-size:clamp(27px,2.33vw,35px);line-height:1.15;text-decoration:none;transition:background-color 150ms ease,color 150ms ease}
+.archive-menu-main nav a:first-child{border-top:1px solid #dededa}
+.archive-menu-main nav a::after{content:'';width:5px;height:5px;border-radius:50%;flex:0 0 5px;background:currentColor;opacity:0;transition:opacity 150ms ease}
+.archive-menu-main nav a[aria-current=page]::after{opacity:1}
+@media(hover:hover){.archive-trigger:hover,.archive-close:hover,.archive-menu-main nav a:hover{background-color:#f7f7f5}}
+@media(max-width:719.98px){
+ .archive-trigger{flex-basis:auto;width:auto;padding:0 0 0 9px}
+ .archive-trigger .archive-index-label{font-size:16px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#777776;text-decoration-thickness:1px}
+ .archive-close{display:flex;gap:8px;padding-left:8px;width:auto;flex-basis:auto;align-items:center;margin-right:0}
+ .archive-close span:not(.archive-close-label){display:none}
+ .archive-close .archive-close-label{display:block;position:static;inset:auto;width:auto;height:auto;background:none;transform:none;font-size:16px;line-height:1;white-space:nowrap}
+ .archive-close::after{content:'×';font-size:19px;line-height:1}
+ .archive-menu-main nav{width:min(100%,220px);padding-block:14px 40px}
+ html .archive-menu-main nav a{font-size:clamp(20px,5.43vw,24px);min-height:52px}
+}
+::view-transition-old(root){animation-duration:150ms;animation-timing-function:ease-out}
+::view-transition-new(root){animation-duration:210ms;animation-timing-function:cubic-bezier(.2,.72,.28,1)}
+::view-transition-group(archive-header),::view-transition-old(archive-header),::view-transition-new(archive-header){animation-duration:180ms}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}.archive-menu-page *, .archive-trigger{transition:none!important}}
