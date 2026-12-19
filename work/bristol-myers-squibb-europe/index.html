@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bristol Myers Squibb case study: A signal is not a pathway.">
+<title>A signal is not a pathway</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--ink:#111;--soft:#626262;--blue:#111;--rule:#e4e4e4;--outer:30px;--reading:700px}
+*{box-sizing:border-box}body,h1,h2,p,ol{margin:0}html{-webkit-text-size-adjust:100%}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible{outline:2px solid var(--blue);outline-offset:5px}a:hover{color:var(--blue)}[hidden]{display:none!important}
+.frame{padding-inline:var(--outer)}.masthead{padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mark{width:30px;height:18px;display:block;object-fit:contain;object-position:left center}.nav{display:flex;gap:clamp(7px,2.6vw,20px);align-items:center;font-size:9px;letter-spacing:.10em;text-transform:uppercase;color:var(--soft)}.nav a{text-decoration:none;white-space:nowrap;padding:8px 0}.nav .trail{color:var(--ink);border-bottom:1px solid var(--blue)}.languages{display:flex;align-items:center;gap:4px}.languages [aria-current]{color:var(--blue)}
+.hero{margin-top:clamp(76px,10vw,148px);max-width:1000px}.label,.eyebrow,.meta,.track li,.foot{font-size:10px;line-height:1.5;letter-spacing:.17em;text-transform:uppercase}.label{color:var(--soft);display:flex;align-items:center;gap:9px}.label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none}h1{font-weight:500;font-size:clamp(34px,6.8vw,90px);letter-spacing:-.065em;line-height:1;max-width:13em;margin:18px 0 15px;text-wrap:balance}.meta{color:var(--soft)}.lede{font-family:Newsreader,Georgia,serif;font-size:clamp(18px,2.3vw,25px);line-height:1.2;max-width:27em;margin-top:38px;text-wrap:pretty}
+.track{max-width:var(--reading);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:42px 0 0;border-top:1px solid var(--rule)}.track li{position:relative;padding:14px 8px 0 0;color:var(--soft);letter-spacing:.10em}.track li::before{content:'';width:5px;height:5px;background:var(--blue);border-radius:50%;position:absolute;top:-3px;left:0}
+.body{max-width:var(--reading);margin-top:clamp(64px,8vw,105px)}.chapter{margin-bottom:49px}.eyebrow{color:var(--blue);display:block;margin-bottom:7px}h2{font-size:clamp(20px,2.8vw,31px);font-weight:500;letter-spacing:-.045em;line-height:1.15;margin-bottom:15px}.chapter p{font-family:Newsreader,Georgia,serif;font-size:16.5px;line-height:1.49;color:#252525}.chapter p+p{margin-top:14px}.source{font-size:12px;line-height:1.5;display:inline-block;margin-top:13px;color:var(--blue);text-underline-offset:4px}.closing{max-width:var(--reading);border-top:1px solid var(--rule);padding-top:29px;margin-top:64px}.closing p:first-child{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:21em;text-wrap:pretty}.foot{margin-top:64px;padding-bottom:80px}.foot a{text-decoration:none}.foot span{color:var(--blue);margin-right:5px}
+@media(max-width:350px){:root{--outer:20px}.nav{font-size:8px;letter-spacing:.06em}}
+@media(min-width:701px){:root{--outer:46px}.nav{font-size:10px;letter-spacing:.15em}.masthead{padding-top:44px}.mark{width:36px;height:22px}}
+@media(min-width:900px){.chapter p{font-size:21px}:root{--outer:calc(clamp(24px,3vw,48px) + 37px)}}
+@media(min-width:1000px){:root{--outer:calc(clamp(24px,3vw,48px) + 8px)}}
+.track a{text-decoration:none}.track a:hover{text-decoration:underline;text-underline-offset:3px}.chapter{scroll-margin-top:25px}.chapter p+p{margin-top:14px}.chapter a{transition:color .15s}
+
+.track.track-four{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}.track li{padding:0}.track a{display:block;min-height:44px;padding:12px 3px 8px 0;text-decoration:none;overflow-wrap:normal}.track a:hover{text-decoration:underline}.body{margin-top:clamp(44px,7.7vw,90px)}.label,.eyebrow,.meta,.track li,.foot{color:var(--soft)}.hero h1{font-size:clamp(34px,6.8vw,83px)}.lede{font-size:clamp(19px,2.35vw,28px);line-height:1.24;max-width:29em}.closing a{min-height:44px;display:inline-flex;align-items:center;color:#555}.closing p:first-child{max-width:26em}.foot a{display:inline-flex;min-height:44px;align-items:center}.bms-fde{scroll-margin-top:26px}.bms-wrap h2{margin-top:5px;margin-bottom:14px;text-wrap:balance}
+@media(max-width:420px){.track.track-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px;border-top:0}.track-four li{border-top:1px solid var(--rule)}}
+.localized-es{display:none}.es .localized-en{display:none}.es .localized-es{display:block}.es ol.localized-es{display:grid}.es .localized-es.inline{display:inline}
+.bms-wrap { --bms-ink:#111; --bms-body:#252525; --bms-muted:#565656; --bms-rule:#dadada; color:var(--bms-ink); font-family:Inter,Arial,sans-serif; background:#fff; max-width:740px; container-type:inline-size; }
+.bms-wrap :is(h1,h2,h3,h4,h5,p,figure,ol) { margin:0; }
+.bms-meta { font-size:10px; font-weight:500; color:var(--bms-muted); letter-spacing:.145em; text-transform:uppercase; line-height:1.55; }
+.bms-wrap h3 { font-size:clamp(26px,3vw,37px); font-weight:500; letter-spacing:-.052em; line-height:1.1; margin-top:5px; text-wrap:balance; }
+.bms-wrap h4 { font-size:16px; font-weight:550; line-height:1.35; letter-spacing:-.02em; }
+.bms-wrap h5 { font-size:12px; font-weight:600; line-height:1.2; }
+.bms-wrap .bms-prose { font-family:Newsreader,Georgia,serif!important; font-size:clamp(17px,2vw,22px); font-weight:400; line-height:1.48; margin-top:9px; color:var(--bms-body); }
+.bms-case { margin-top:30px; border-left:1px solid var(--bms-ink); padding-left:14px; }
+.bms-wrap .bms-caseintro { margin-top:15px; }
+.bms-chapter { margin-top:22px; }
+.bms-wrap .bms-note { margin:22px 0 0; color:var(--bms-muted); font-family:Newsreader,Georgia,serif!important; font-size:clamp(17px,2vw,21px); line-height:1.48; }
+.bms-fde { margin-top:37px; padding-top:19px; border-top:1px solid var(--bms-rule); }
+.bms-fde h3 + .bms-prose { margin-top:13px; }
+.bms-wrap .bms-sketch { margin-top:23px; max-width:700px; }
+.bms-sketch img { width:100%; height:auto; display:block; }
+.bms-wrap figcaption { margin-top:6px; font-size:11px; line-height:1.45; color:var(--bms-muted); }
+.bms-example { display:grid; margin:24px 0 0; background:#f6f6f6; border-left:1px solid var(--bms-ink); }
+.bms-examplehead, .bms-examplebody { padding:12px 14px; }
+.bms-examplehead h4 { margin-top:4px; }
+.bms-examplebody { border-top:1px solid var(--bms-rule); }
+.bms-examplebody p { margin-top:5px; font-size:13px; line-height:1.5; color:var(--bms-body); }
+.bms-wrap .bms-last { max-width:60ch; margin:26px 0 0; font-family:Newsreader,Georgia,serif!important; font-size:clamp(19px,2vw,24px); line-height:1.46; }
+@media (min-width:735px) {
+ .bms-case { padding-left:24px; margin-top:38px; }
+
+}
+.bms-wrap .bms-capflow { margin-top:32px; }
+.bms-capflow h4 { margin-top:4px; font-size:20px; font-weight:510; }
+.bms-flow-key { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 4px; }
+.bms-role { display:inline-block; width:max-content; border:1px solid #7d7d7d; color:#242424; font-size:9px; font-weight:600; letter-spacing:.05em; line-height:1.25; padding:2px 5px; }
+.bms-role-model { border-style:dashed; }
+.bms-role-human { background:#222; color:white; border-color:#222; }
+.bms-flow-stage { margin-top:17px; }
+.bms-flow-stage > h5 { margin-bottom:7px; font-size:12px; color:var(--bms-muted); }
+.bms-flow-list { display:grid; gap:10px; list-style:none; padding:0; }
+.bms-flow-list li { position:relative; border:1px solid var(--bms-rule); padding:11px; min-width:0; }
+.bms-flow-list li + li::before { position:absolute; top:-10px; left:15px; content:'↓'; line-height:10px; font-size:10px; color:var(--bms-muted); }
+.bms-flow-list strong { display:block; font-size:13px; line-height:1.35; margin:6px 0 3px; }
+.bms-capflow p:not(.bms-meta) { font-size:12px; line-height:1.48; color:var(--bms-body); }
+.bms-capflow .bms-flow-branch { border-top:1px solid var(--bms-rule); margin-top:7px; padding-top:6px; }
+.bms-flow-human { margin-top:12px; padding:11px; background:#f4f4f4; border-left:2px solid #161616; }
+.bms-flow-human h5 { margin:5px 0 3px; font-size:13px; }
+@media (min-width:735px) {
+ .bms-flow-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+ .bms-flow-list-four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .bms-flow-list li + li::before { content:'›'; top:12px; left:-11px; font-size:15px; }
+}
+
+@container (min-width:580px) {
+ .bms-example { grid-template-columns:.9fr 1fr 1.25fr; }
+ .bms-examplebody { border-top:0; border-left:1px solid var(--bms-rule); }
+ .bms-flow-list-four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (min-width:735px) {
+ .bms-flow-list-four li:nth-child(3)::before { content:'↓'; top:-13px; left:15px; line-height:12px; font-size:10px; }
+}
+@container (min-width:580px) {
+ .bms-flow-list-four li:nth-child(3)::before { content:'›'; top:12px; left:-11px; font-size:15px; }
+}
+.bms-examplehead h3,.bms-capflow h3{font-size:16px;font-weight:550;line-height:1.35;letter-spacing:-.02em;margin-top:4px}
+.bms-capflow h3{font-size:20px;font-weight:510}
+.bms-examplebody h4,.bms-flow-stage h4,.bms-flow-human h4{font-size:12px;font-weight:600;line-height:1.25}
+.bms-flow-stage h4{margin-bottom:7px;color:#565656}
+.bms-flow-human h4{margin:5px 0 3px;font-size:13px}
+.bms-flow-list{margin:0}
+.bms-examplebody p{margin-top:5px}</style>
+<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="Una señal no cambia la atención por sí sola"}</script>
+</head>
+<body><div class="frame">
+<header class="masthead">
+<a href="/" id="home-link" aria-label="Home"><img class="mark" src="/logo-mark.svg" width="36" height="22" alt=""></a>
+<nav class="nav" aria-label="Main">
+<a href="/"><span class="localized-en">Home</span><span class="localized-es">Inicio</span></a><a href="/story#story-bristoleu" data-es="/story?lang=es#story-bristoleu" class="trail"><span class="localized-en">Story</span><span class="localized-es">Historia</span></a><a href="/vision/">Vision</a><a href="/letters/">Letters</a>
+<span class="languages"><a href="?lang=es" lang="es" aria-label="Español" id="lang-es">ES</a><span aria-hidden="true">|</span><a href="./" lang="en" aria-label="English" id="lang-en">EN</a></span>
+</nav></header>
+<main><article class="localized-en" lang="en"><header class="hero">
+<p class="label">Case study / Europe</p>
+<h1>A signal is not a pathway</h1>
+<p class="meta">Bristol Myers Squibb · 2026</p>
+<p class="lede">In early diagnosis, a finding matters only if someone can act on it.</p>
+</header>
+<ol class="track track-four" aria-label="Case chapters">
+<li><a href="#en-chapter-0">Diagnosis</a></li>
+<li><a href="#en-chapter-1">Forecasting</a></li>
+<li><a href="#en-chapter-2">Incubation</a></li>
+<li><a href="#en-capstone">FDE capstone</a></li>
+</ol><div class="body">
+<section class="chapter" id="en-chapter-0">
+<span class="eyebrow">01 / Diagnosis</span>
+<h2>What happens after a finding?</h2>
+<p>I led the Southern European expansion of a clinical AI programme from first contact with hospitals through agreements. My job was to define the work with each site, coordinate the privacy and approval steps, and build the value model we brought to European leadership. We reached signed agreements, a milestone distinct from integration or routine clinical use. The clinical results belong to the programme and its partners.</p>
+</section>
+<section class="chapter" id="en-chapter-1">
+<span class="eyebrow">02 / Forecasting</span>
+<h2>Build here. Let them build there</h2>
+<p>Forecasts and access scenarios were scattered across files and versions. With a colleague, I designed and co-built a forecasting tool that let teams in Spain and Portugal work through scenarios in one place. It moved from a local prototype into use there; the European phase was still being worked out. That difference matters. Copying a tool is easy compared with giving the next team the means to make it fit.</p>
+</section>
+<section class="chapter" id="en-chapter-2">
+<span class="eyebrow">03 / Incubation</span>
+<h2>Teach the method, leave them the decision</h2>
+<p>I designed an incubation model around problems brought by teams themselves. They built a small test with coaching and took it back to their function for review. I handed the coaching to local teams as the model spread. Their tools were theirs; what I built was a way to get from a problem to something they could test and own.</p>
+</section>
+<section class="bms-wrap bms-fde" id="en-capstone" aria-labelledby="en-fde-title">
+<p class="bms-meta">FDE case study / Clinical Trial Manager</p>
+<h2 id="en-fde-title">The answer I didn’t want it to give</h2>
+<p class="bms-prose">A report lands on a Clinical Trial Manager’s desk: something happened differently from what the trial protocol specified. Is it something to document, or something that needs another pair of eyes now? For my Forward Deployed Engineer capstone at Bristol Myers Squibb, I built a prototype with Anthropic’s Claude to help a reviewer make that call. It could propose a next step and point to the rule that supported it. The reviewer could accept it, change it or send the case for specialist review.</p>
+<p class="bms-prose">Before writing the prototype, I decided which mistakes would stop the test. Missing a case that needed escalation was one of them. I checked the assistant on fictional cases set aside for evaluation and left instructions to run the checks again. It met the exercise’s criteria for a supervised pilot. That was a result on mock cases, not a launch or a validation on real trials.</p>
+<figure class="bms-sketch"><img src="/img/bms-bridge.png" width="1000" height="580" alt="A black-and-white bridge sketch with one line passing from platform to platform."><figcaption>What crosses the bridge: the reasoning. What stays with the reviewer: the decision.</figcaption></figure>
+<aside class="bms-example" aria-label="A useful pause"><div class="bms-examplehead"><p class="bms-meta">Illustration / fictional trial review</p><h3>A useful pause</h3></div>
+<div class="bms-examplebody"><h4>What came in</h4><p>A trial report describes a departure from the protocol but omits a fact needed to judge it.</p></div>
+<div class="bms-examplebody"><h4>What goes back</h4><p>Instead of closing the case, the assistant tells the reviewer what is missing and points to the relevant rule.</p></div>
+</aside>
+<figure class="bms-capflow" aria-labelledby="en-flow-title">
+<p class="bms-meta">FDE capstone / fictional cases only</p>
+<h3 id="en-flow-title">How the mock review worked</h3>
+<div class="bms-flow-key"><span class="bms-role bms-role-code">Code</span><span class="bms-role bms-role-model">Model</span><span class="bms-role bms-role-human">Person</span></div>
+<section class="bms-flow-stage">
+<h4>01 / Before drafting</h4>
+<ol class="bms-flow-list bms-flow-list-four">
+<li><span class="bms-role bms-role-code">Code</span><strong>Read the report</strong><p>Read-only queue of fictional deviations.</p></li>
+<li><span class="bms-role bms-role-code">Code</span><strong>Check for identifiers</strong><p>Look for identifying details before sending text onward.</p><p class="bms-flow-branch">If found → hold for privacy; don’t repeat the text.</p></li>
+<li><span class="bms-role bms-role-model">Model</span><strong>Triage the case</strong><p>Look for possible safety, misconduct or data concerns.</p><p class="bms-flow-branch">If flagged → refer to a specialist for review.</p></li>
+<li><span class="bms-role bms-role-code">Code</span><strong>Pick the rule in force</strong><p>Use the protocol version applicable on the date of the deviation.</p></li>
+</ol></section>
+<section class="bms-flow-stage">
+<h4>02 / Draft and verify</h4>
+<ol class="bms-flow-list">
+<li><span class="bms-role bms-role-model">Model</span><strong>Draft a recommendation</strong><p>Suggest a classification and next step, citing the rule.</p></li>
+<li><span class="bms-role bms-role-code">Code</span><strong>Check the draft</strong><p>Verify the cited rule and whether it supports the proposed action.</p><p class="bms-flow-branch">If the check fails → return without a recommendation. If it passes → show the recommendation and its basis.</p></li>
+</ol></section>
+<div class="bms-flow-human"><span class="bms-role bms-role-human">Person</span><h4>03 / The Clinical Trial Manager decides</h4><p>Accept, revise or escalate. Privacy holds, referrals and failed checks also return to human review.</p></div>
+<div class="bms-flow-human"><span class="bms-role bms-role-human">Person</span><h4>04 / Record the decision</h4><p>The only write in the mock flow requires human approval and leaves a record. A major case requires a second sign-off.</p></div>
+<figcaption>Redrawn from the capstone. This mock flow used fictional cases, with no access to a live trial system.</figcaption>
+</figure>
+<p class="bms-last">When a tool changes what someone can do in a hospital, the rules it follows, the way we test it and who gets the last word are all part of its design.</p>
+</section>
+</div></article><article class="localized-es" lang="es"><header class="hero">
+<p class="label">Caso de estudio / Europa</p>
+<h1>Una señal no cambia la atención por sí sola</h1>
+<p class="meta">Bristol Myers Squibb · 2026</p>
+<p class="lede">En diagnóstico temprano, una señal importa si alguien puede actuar a partir de ella.</p>
+</header>
+<ol class="track track-four" aria-label="Capítulos del caso">
+<li><a href="#es-chapter-0">Diagnóstico</a></li>
+<li><a href="#es-chapter-1">Previsión</a></li>
+<li><a href="#es-chapter-2">Incubación</a></li>
+<li><a href="#es-capstone">Proyecto final FDE</a></li>
+</ol><div class="body">
+<section class="chapter" id="es-chapter-0">
+<span class="eyebrow">01 / Diagnóstico</span>
+<h2>Qué pasa después de detectar algo</h2>
+<p>Lideré la expansión de un programa de IA clínica en el sur de Europa, desde el primer contacto con los hospitales hasta el acuerdo. Definí el alcance con los centros, coordiné los pasos de privacidad y aprobación, y construí el modelo con el que presentamos el valor del programa a la dirección europea. Llegamos a acuerdos firmados. Una firma no equivale a una integración ni a uso clínico habitual. Los resultados clínicos corresponden al programa y a sus socios.</p>
+</section>
+<section class="chapter" id="es-chapter-1">
+<span class="eyebrow">02 / Previsión</span>
+<h2>Construir aquí, dejar que construyan allí</h2>
+<p>Las previsiones y los escenarios de acceso estaban repartidos entre archivos y versiones. Diseñé y construí con un compañero una herramienta para que los equipos de España y Portugal pudieran trabajar esos escenarios en un mismo sitio. Pasó de prototipo local a estar en uso allí; el paso a escala europea seguía en preparación. Copiar una herramienta es más fácil que darle a otro equipo los medios para adaptarla.</p>
+</section>
+<section class="chapter" id="es-chapter-2">
+<span class="eyebrow">03 / Incubación</span>
+<h2>Compartir el método, dejarles decidir</h2>
+<p>Diseñé un modelo de incubación a partir de problemas que traían los propios equipos. Preparaban una primera prueba con apoyo y la llevaban de vuelta a su área para decidir si merecía seguir. Cuando el modelo se extendió, pasé el acompañamiento a equipos locales. Las herramientas eran suyas. Mi parte fue construir la forma de llegar del problema a algo que pudieran probar y hacer suyo.</p>
+</section>
+<section class="bms-wrap bms-fde" id="es-capstone" aria-labelledby="es-fde-title">
+<p class="bms-meta">Caso FDE / Clinical Trial Manager</p>
+<h2 id="es-fde-title">La respuesta que no quería que diera</h2>
+<p class="bms-prose">A la mesa de un Clinical Trial Manager llega un informe: algo ocurrió de forma distinta a lo previsto en el protocolo del ensayo. ¿Basta con documentarlo o hace falta que alguien más lo revise ya? Para mi proyecto final de Forward Deployed Engineer en Bristol Myers Squibb, construí con Claude, de Anthropic, un prototipo de apoyo a esa revisión. Podía proponer un paso y señalar la regla en que se apoyaba. El revisor podía aceptar la recomendación, cambiarla o elevar el caso a un especialista.</p>
+<p class="bms-prose">Antes de escribir el prototipo, decidí qué errores obligarían a parar la prueba. Pasar por alto un caso que había que elevar era uno de ellos. Lo comprobé con casos ficticios reservados para la evaluación y dejé instrucciones para repetir las pruebas. Superó los criterios del ejercicio para un piloto supervisado. El resultado se limita a los casos ficticios: no hubo un despliegue ni una validación en ensayos reales.</p>
+<figure class="bms-sketch"><img src="/img/bms-bridge.png" width="1000" height="580" alt="Dibujo en blanco y negro de un puente atravesado por una línea que une las dos plataformas."><figcaption>Lo que cruza el puente: el razonamiento. Lo que se queda con el revisor: la decisión.</figcaption></figure>
+<aside class="bms-example" aria-label="Una pausa útil"><div class="bms-examplehead"><p class="bms-meta">Ilustración / ensayo ficticio</p><h3>Una pausa útil</h3></div>
+<div class="bms-examplebody"><h4>Lo que llega</h4><p>Un informe recoge un desvío del protocolo, pero falta un dato para juzgarlo.</p></div>
+<div class="bms-examplebody"><h4>Lo que vuelve</h4><p>En vez de cerrar el caso, el asistente indica qué falta y remite al revisor a la regla aplicable.</p></div>
+</aside>
+<figure class="bms-capflow" aria-labelledby="es-flow-title">
+<p class="bms-meta">Proyecto final FDE / solo casos ficticios</p>
+<h3 id="es-flow-title">Cómo funcionaba la revisión simulada</h3>
+<div class="bms-flow-key"><span class="bms-role bms-role-code">Código</span><span class="bms-role bms-role-model">Modelo</span><span class="bms-role bms-role-human">Persona</span></div>
+<section class="bms-flow-stage">
+<h4>01 / Antes de redactar</h4>
+<ol class="bms-flow-list bms-flow-list-four">
+<li><span class="bms-role bms-role-code">Código</span><strong>Leer el informe</strong><p>Cola de desvíos ficticios, de solo lectura.</p></li>
+<li><span class="bms-role bms-role-code">Código</span><strong>Buscar datos identificativos</strong><p>Revisar el texto antes de pasarlo al siguiente paso.</p><p class="bms-flow-branch">Si aparecen → retener el caso por privacidad sin repetir el texto.</p></li>
+<li><span class="bms-role bms-role-model">Modelo</span><strong>Revisar la urgencia</strong><p>Detectar posibles problemas de seguridad, conducta o datos.</p><p class="bms-flow-branch">Si hay una alerta → derivar el caso a un especialista.</p></li>
+<li><span class="bms-role bms-role-code">Código</span><strong>Elegir la norma vigente</strong><p>Usar la versión del protocolo que regía en la fecha del desvío.</p></li>
+</ol></section>
+<section class="bms-flow-stage">
+<h4>02 / Redactar y comprobar</h4>
+<ol class="bms-flow-list">
+<li><span class="bms-role bms-role-model">Modelo</span><strong>Redactar una recomendación</strong><p>Proponer una clasificación y un paso, con la norma que los respalda.</p></li>
+<li><span class="bms-role bms-role-code">Código</span><strong>Comprobar el borrador</strong><p>Verificar la referencia y si respalda la acción propuesta.</p><p class="bms-flow-branch">Si falla → devolver el caso sin recomendación. Si pasa → mostrar la recomendación y su fundamento.</p></li>
+</ol></section>
+<div class="bms-flow-human"><span class="bms-role bms-role-human">Persona</span><h4>03 / Decide el Clinical Trial Manager</h4><p>Puede aceptar, modificar o escalar. Los casos retenidos, derivados o que no superan las comprobaciones también vuelven a revisión humana.</p></div>
+<div class="bms-flow-human"><span class="bms-role bms-role-human">Persona</span><h4>04 / Registrar la decisión</h4><p>La única escritura en la simulación requiere aprobación humana y deja constancia. Un caso mayor requiere una segunda firma.</p></div>
+<figcaption>Diagrama redibujado a partir del proyecto final. La simulación usó casos ficticios y no accedió a un sistema de ensayos en producción.</figcaption>
+</figure>
+<p class="bms-last">Si una herramienta cambia lo que alguien puede hacer en un hospital, las reglas que sigue, cómo se prueba y quién tiene la última palabra forman parte de su diseño.</p>
+</section>
+</div></article></main>
+<footer class="foot"><a href="/story#story-bristoleu" class="localized-en"><span aria-hidden="true">←</span> Back to Story</a><a href="/story?lang=es#story-bristoleu" class="localized-es"><span aria-hidden="true">←</span> Volver a Historia</a></footer>
+</div>
+<script>document.getElementById('lang-'+document.documentElement.lang).setAttribute('aria-current','page');if(document.documentElement.lang==='es'){const nav=document.querySelector('.nav');nav.setAttribute('aria-label','Navegación principal');document.getElementById('home-link').setAttribute('aria-label','Inicio');const trail=nav.querySelector('.trail');trail.href=trail.dataset.es}</script>
+</body></html>
