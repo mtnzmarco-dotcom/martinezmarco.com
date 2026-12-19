@@ -53,11 +53,6 @@
       link.className = 'archive-trigger';
       link.setAttribute('aria-label', 'Open menu');
       for (let i=0;i<2;i++) {const s = document.createElement('span'); s.setAttribute('aria-hidden','true'); link.append(s);}
-      const label = document.createElement('span');
-      label.setAttribute('aria-hidden', 'true');
-      label.className = 'archive-index-label';
-      label.textContent = 'Index';
-      link.append(label);
       header.appendChild(link);
       header.classList.add('archive-has-menu');
     }
