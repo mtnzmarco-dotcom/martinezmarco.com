@@ -81,14 +81,19 @@ html body .wv2-root main:has(>.wv2-storyhero) .wv2-acc .wv2-e-tag::after {
 /* Use the same serif for the Home-to-Story link as for the editorial headings. */
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest .wv2-dest-t {
   font-family:ArchiveNewsreader,Georgia,serif!important;
-  font-size:15px!important;
+  font-size:var(--home-closing-font-size)!important;
   letter-spacing:.02em!important;
   text-transform:none!important;
 }
+html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest .wv2-dest-ar {
+  font-size:var(--home-closing-font-size)!important;
+}
 @media(max-width:719.98px) {
-  html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p,
-  html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose .wv2-letter-p {
+  html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p {
     font-size:16px!important;
+    line-height:1.55!important;
+  }
+  html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose .wv2-letter-p {
     line-height:1.55!important;
   }
 }

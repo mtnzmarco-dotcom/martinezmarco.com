@@ -1,4 +1,6 @@
 /* Landing only. Story and its case prose keep their existing styles. */
+html body:has(.wv2-hero){--home-closing-font-size:16px}
+@media(min-width:720px){html body:has(.wv2-hero){--home-closing-font-size:21px}}
 html body .wv2-root.wv2-root:has(.wv2-hero){box-sizing:border-box;max-width:1260px!important;margin-inline:auto;padding:clamp(20px,3.7vw,43px) clamp(24px,6.5vw,85px) 85px!important}
 html body .wv2-root.wv2-root:has(.wv2-hero) > .wv2-top{min-height:52px;padding:0!important;animation:none!important;border:0!important}
 html body .wv2-root.wv2-root > .wv2-top .wv2-mark{width:35px!important;height:auto!important}
@@ -20,7 +22,7 @@ html body .wv2-root.wv2-root .wv2-hero .wv2-fold[open] .wv2-letter-in{display:bl
 html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p{margin:0 0 16px!important;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:18px!important;line-height:1.48!important;font-weight:400!important;color:#191918!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-letter-m{display:none!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose{margin:62px 0 0!important;max-width:665px!important}
-html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose :is(.wv2-letter-p,.wv2-sign){margin:0 0 19px!important;max-width:none!important;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:19px!important;line-height:1.58!important;font-weight:400!important;color:#191918!important}
+html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose :is(.wv2-letter-p,.wv2-sign){margin:0 0 19px!important;max-width:none!important;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:var(--home-closing-font-size)!important;line-height:1.58!important;font-weight:400!important;color:#191918!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest{justify-content:flex-start!important;max-width:none!important;margin:40px 0 0!important;padding:0!important;border:0!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest a{display:inline-flex!important;min-height:44px;align-items:center;font-family:ArchiveNewsreader,Georgia,serif!important;font-size:19px!important;letter-spacing:0!important;text-transform:lowercase!important;color:#191918!important}
 @media(max-width:719.98px){
@@ -33,7 +35,6 @@ html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest a{display:inline-f
  html body .wv2-root.wv2-root .wv2-hero .wv2-fold{margin-top:20px!important}
  html body .wv2-root.wv2-root .wv2-hero .wv2-portrait.wv2-hero-ph{width:100%!important;max-width:none!important;margin:26px 0 0!important}
  html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose{margin-top:clamp(75px,9vw,124px)!important}
- html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose :is(.wv2-letter-p,.wv2-sign){font-size:21px!important}
 }
 @media(max-width:359px){html body .wv2-root.wv2-root .wv2-hero .wv2-h1{font-size:calc(31px * var(--editorial-title-scale, 1))!important}html body .wv2-root.wv2-root main > .wv2-hero{padding-top:32px!important}}
 html body .wv2-root.wv2-root:has(.wv2-hero){padding-bottom:64px!important}
@@ -41,7 +42,7 @@ html body .wv2-root.wv2-root .wv2-hero .wv2-fold{animation:none!important;opacit
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose.wv2-storyclose :is(.wv2-letter-p,.wv2-sign){max-width:none!important;width:auto!important}
 html body .wv2-root.wv2-root main:has(>.wv2-hero) > :is(.wv2-homeclose,.wv2-dest),html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-homeclose .wv2-letter-p{opacity:1!important;transform:none!important;animation:none!important}
 html body:has(.wv2-hero) #mm-tm{position:relative!important;inset:auto!important;display:block;pointer-events:auto;height:auto!important;max-width:1090px;margin:0 clamp(24px,6.5vw,85px);padding:18px 0 30px!important;box-sizing:border-box;background:none;border-top:1px solid #d8d8d4;font-family:ArchiveNewsreader,Georgia,serif}
-html body:has(.wv2-hero) #mm-tm>button{font-size:14px!important;letter-spacing:0!important;color:#575754!important;padding:0!important;min-height:36px;text-align:left}
+html body:has(.wv2-hero) #mm-tm>button{font-size:var(--home-closing-font-size)!important;letter-spacing:0!important;color:#575754!important;padding:0!important;min-height:36px;text-align:left}
 @media(min-width:1260px){html body:has(.wv2-hero) #mm-tm{margin-inline:auto}}
 
 /* While the letter is closed, start the closing note beside the portrait. */
