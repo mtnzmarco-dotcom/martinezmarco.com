@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Bristol Myers Squibb · FDE case study / Clinical Trial Manager" name="description"/>
-<title>When an answer should wait</title>
+<meta content="Bristol Myers Squibb · The blank field" name="description"/>
+<title>The blank field</title>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fonts/inter.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/newsreader-latin.woff2" rel="preload" type="font/woff2"/>
@@ -94,8 +94,20 @@
 .bms-flow-list{margin:0}
 .bms-examplebody p{margin-top:5px}
 #en-capstone,#es-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
+
+/* Use the phone's type scale throughout each case study. */
+main article { --case-measure:545px; }
+.hero h1 { font-size:34px; }
+.lede { font-size:19px; max-width:var(--case-measure); }
+.body .chapter h2,.body .bms-wrap h2 { font-size:20px; }
+.body .chapter p { font-size:16.5px; max-width:var(--case-measure); }
+.body .bms-wrap .bms-prose { font-size:17px; max-width:var(--case-measure); }
+.body .bms-wrap .bms-last { font-size:19px; max-width:var(--case-measure); }
+.closing p:first-child:not(.related-kicker),.closing .related-text { font-size:23px; max-width:var(--case-measure); }
+.track { margin-top:34px; }
+.body { margin-top:clamp(38px,5vw,58px); }
 </style>
-<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="Cuándo debe esperar una respuesta"}</script>
+<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="La casilla en blanco"}</script>
 </head>
 <body><div class="frame">
 <header class="masthead">
@@ -105,24 +117,17 @@
 <span class="languages"><a aria-label="Español" href="?lang=es" id="lang-es" lang="es">ES</a><span aria-hidden="true">|</span><a aria-label="English" href="./" id="lang-en" lang="en">EN</a></span>
 </nav></header>
 <main><article class="localized-en" lang="en"><header class="hero">
-<p class="label">FDE case study / Clinical Trial Manager</p>
-<h1>When an answer should wait</h1>
+<p class="label">FDE case / Clinical trials</p>
+<h1>The blank field</h1>
 <p class="meta">Bristol Myers Squibb · 2026</p>
-<p class="lede">A trial report reaches the Clinical Trial Manager’s desk. Something departed from the protocol. Depending on which fact is missing, it might be enough to document it, or it might need a specialist’s attention.</p>
+<p class="lede">In a fictional trial, a visit didn’t go to plan. When the report is opened, the date is missing. For the person overseeing the trial, that blank field could change what happens next. It’s where the assistant I built begins.</p>
 </header>
-<ol aria-label="Case chapters" class="track"><li><a href="#en-division">Design</a></li><li><a href="#en-test">Evaluation</a></li><li><a href="#en-diagram">Diagram</a></li></ol><div class="body">
-
-
-
-<section aria-label="FDE case study / Clinical Trial Manager" class="bms-wrap bms-fde">
-
-
-
-
-<p class="bms-prose">I built a prototype with Anthropic’s Claude for the Forward Deployed Engineer capstone at Bristol Myers Squibb. It could suggest a next step and show the clause that supported it. The reviewer could accept it, revise it or escalate the case. If a decisive fact was missing, the screen had to show the gap rather than fill it.</p><section class="editorial-section" id="en-division"><h2>Who does what</h2><p class="bms-prose">Code selects the protocol version in force and checks whether the cited rule supports the proposed action. The model prepares the draft. If the check fails, the case goes back to the reviewer without a recommendation. And the only step that writes to the record requires human approval. That division determines what the tool can do, even when its answer sounds convincing.</p></section><section class="editorial-section" id="en-test"><h2>What would stop the test</h2><p class="bms-prose">Before building it, I set out which errors would stop the test, including missing a case that needed escalation. The prototype was tested on fictional cases set aside for evaluation, with instructions to repeat the checks. It met the exercise’s criteria for a supervised pilot. It was neither deployed nor validated in real trials.</p></section><figure class="bms-sketch"><img alt="A black-and-white bridge sketch with one line passing from platform to platform." height="580" src="/img/bms-bridge.png" width="1000"/><figcaption>The recommendation can cross the bridge with the rule in view. The decision stays with the reviewer.</figcaption></figure>
-<aside aria-label="A useful pause" class="bms-example"><div class="bms-examplehead"><p class="bms-meta">Illustration / fictional trial review</p><h3>The missing fact</h3></div>
-<div class="bms-examplebody"><h4>What came in</h4><p>A trial report describes a departure from the protocol but omits a fact needed to judge it.</p></div>
-<div class="bms-examplebody"><h4>What goes back</h4><p>Instead of closing the case, the assistant tells the reviewer what is missing and points to the relevant rule.</p></div>
+<ol aria-label="Case chapters" class="track"><li><a href="#en-division">The design</a></li><li><a href="#en-test">The test</a></li><li><a href="#en-diagram">The diagram</a></li></ol><div class="body">
+<section aria-label="FDE case / Clinical trials" class="bms-wrap bms-fde">
+<p class="bms-prose">I wanted to give the person reviewing these reports time back without taking the decision away from them. For my Forward Deployed Engineer capstone at Bristol Myers Squibb, I built a prototype with Anthropic’s Claude. The starting idea was to suggest a way forward and show the trial rule behind it. The visit without a date brings the other half of the brief into view: what should the assistant show when it can’t make a suggestion?</p><section class="editorial-section" id="en-division"><h2>What the screen shouldn’t fill in</h2><p class="bms-prose">When the date is known, the software finds the trial rules that were in force that day. Claude can draft a suggestion, but the software checks that the cited rule supports it. If the date is missing or the check fails, the reviewer sees what’s missing or what couldn’t be verified instead of a recommendation. They still decide whether to accept, revise or ask a specialist. Nothing goes into the record without their approval.</p></section><section class="editorial-section" id="en-test"><h2>Testing when to stop</h2><p class="bms-prose">Before building it, I decided what would make the test fail. Missing a case that should have gone to a specialist was enough. I set aside fictional cases to test this and wrote down how to repeat the evaluation. The prototype met the exercise’s criteria for a supervised pilot. It wasn’t deployed or validated in real trials.</p></section><figure class="bms-sketch"><img alt="A black-and-white bridge sketch with one line passing from platform to platform." height="580" src="/img/bms-bridge.png" width="1000"/><figcaption>The recommendation can cross the bridge with the rule in view. The decision stays with the reviewer.</figcaption></figure>
+<aside aria-label="The missing fact" class="bms-example"><div class="bms-examplehead"><p class="bms-meta">Illustration / fictional trial review</p><h3>The missing fact</h3></div>
+<div class="bms-examplebody"><h4>What came in</h4><p>A fictional report describes a visit that didn’t go to plan. It doesn’t say when it happened.</p></div>
+<div class="bms-examplebody"><h4>What goes back</h4><p>The assistant shows which detail is needed to know which version of the rules to consult. The review stays open.</p></div>
 </aside>
 <figure aria-labelledby="en-flow-title" class="bms-capflow" id="en-diagram">
 <p class="bms-meta">FDE capstone / fictional cases only</p>
@@ -146,27 +151,20 @@
 <div class="bms-flow-human"><span class="bms-role bms-role-human">Person</span><h4>04 / Record the decision</h4><p>The only write in the mock flow requires human approval and leaves a record. A major case requires a second sign-off.</p></div>
 <figcaption>Redrawn from the capstone. This mock flow used fictional cases, with no access to a live trial system.</figcaption>
 </figure>
-<p class="bms-last">Medicine sets the standard. Engineering makes it possible to check. Design determines what someone sees at the moment of action, even when the most useful thing to see is why there isn’t an answer yet.</p>
+<p class="bms-last">At first, the brief seemed to be about writing an answer. I came back to the blank field. In a trial, a tool needs to know when to leave it blank.</p>
 </section>
 </div></article><article class="localized-es" lang="es"><header class="hero">
-<p class="label">Caso FDE / Clinical Trial Manager</p>
-<h1>Cuándo debe esperar una respuesta</h1>
+<p class="label">Caso FDE / Ensayos clínicos</p>
+<h1>La casilla en blanco</h1>
 <p class="meta">Bristol Myers Squibb · 2026</p>
-<p class="lede">Un informe de ensayo llega a la mesa del Clinical Trial Manager. Algo se apartó del protocolo. Según el dato que falte, puede bastar con registrarlo o hacer falta que lo revise un especialista.</p>
+<p class="lede">En un ensayo ficticio, una visita se hizo fuera de lo previsto. Al abrir el informe, falta la fecha. Para quien supervisa el ensayo, esa casilla vacía puede cambiar el siguiente paso. Ahí empieza el asistente que construí.</p>
 </header>
-<ol aria-label="Capítulos del caso" class="track"><li><a href="#es-division">Diseño</a></li><li><a href="#es-test">Evaluación</a></li><li><a href="#es-diagram">Diagrama</a></li></ol><div class="body">
-
-
-
-<section aria-label="Caso FDE / Clinical Trial Manager" class="bms-wrap bms-fde">
-
-
-
-
-<p class="bms-prose">Construí con Claude, de Anthropic, un prototipo para el proyecto final de Forward Deployed Engineer en Bristol Myers Squibb. Podía sugerir un paso y mostrar la cláusula que lo sustentaba. El revisor podía aceptarlo, corregirlo o elevar el caso. Si faltaba un dato decisivo, la pantalla tenía que mostrar el hueco en vez de llenarlo.</p><section class="editorial-section" id="es-division"><h2>Quién hace qué</h2><p class="bms-prose">El código elige la versión del protocolo que estaba en vigor y comprueba que la regla citada respalda el paso sugerido. El modelo prepara el borrador. Si la comprobación falla, el revisor recibe el caso sin una recomendación. Y el único paso que escribe en el registro exige aprobación humana. Ese reparto determina lo que la herramienta puede hacer, incluso cuando su respuesta suena convincente.</p></section><section class="editorial-section" id="es-test"><h2>Qué haría parar la prueba</h2><p class="bms-prose">Antes de construirlo fijé qué errores obligarían a parar la prueba, entre ellos pasar por alto un caso que debía elevarse. El prototipo se probó con casos ficticios reservados para la evaluación y quedó documentado cómo repetirla. Cumplió los criterios del ejercicio para un piloto supervisado. No se desplegó ni se validó en ensayos reales.</p></section><figure class="bms-sketch"><img alt="Dibujo en blanco y negro de un puente atravesado por una línea que une las dos plataformas." height="580" src="/img/bms-bridge.png" width="1000"/><figcaption>La recomendación puede cruzar el puente con la regla a la vista. La decisión queda del lado de quien revisa.</figcaption></figure>
-<aside aria-label="Una pausa útil" class="bms-example"><div class="bms-examplehead"><p class="bms-meta">Ilustración / ensayo ficticio</p><h3>El dato que falta</h3></div>
-<div class="bms-examplebody"><h4>Lo que llega</h4><p>Un informe recoge un desvío del protocolo, pero falta un dato para juzgarlo.</p></div>
-<div class="bms-examplebody"><h4>Lo que vuelve</h4><p>En vez de cerrar el caso, el asistente indica qué falta y remite al revisor a la regla aplicable.</p></div>
+<ol aria-label="Capítulos del caso" class="track"><li><a href="#es-division">El diseño</a></li><li><a href="#es-test">La prueba</a></li><li><a href="#es-diagram">El diagrama</a></li></ol><div class="body">
+<section aria-label="Caso FDE / Ensayos clínicos" class="bms-wrap bms-fde">
+<p class="bms-prose">Quería ahorrar tiempo a quien revisa estos informes sin quitarle la decisión. Para el proyecto final de ingeniería aplicada (Forward Deployed Engineer) en Bristol Myers Squibb, construí un prototipo con Claude, de Anthropic. La primera idea era que el asistente propusiera qué hacer y mostrara la regla del ensayo que lo justificaba. La visita sin fecha plantea la otra mitad del encargo: ¿qué tiene que mostrar cuando no puede proponer nada?</p><section class="editorial-section" id="es-division"><h2>Lo que la pantalla no debe rellenar</h2><p class="bms-prose">Cuando consta la fecha, el programa busca las reglas del ensayo que estaban en vigor ese día. Claude puede preparar una propuesta, pero el programa comprueba que la norma citada la respalda. Si falta la fecha o la comprobación falla, lo que ve el revisor no es una recomendación: ve qué falta o qué no se pudo comprobar. El revisor decide si acepta, corrige o pide ayuda a un especialista. Sin su aprobación no se registra ninguna decisión.</p></section><section class="editorial-section" id="es-test"><h2>Probar el momento de parar</h2><p class="bms-prose">Antes de construirlo fijé qué haría fallar la prueba. Un caso que debía llegar a un especialista y se quedaba sin derivar era suficiente. Reservé casos ficticios para comprobarlo y dejé por escrito cómo repetir la evaluación. El prototipo cumplió los criterios del ejercicio para un piloto supervisado. No se desplegó ni se validó en ensayos reales.</p></section><figure class="bms-sketch"><img alt="Dibujo en blanco y negro de un puente atravesado por una línea que une las dos plataformas." height="580" src="/img/bms-bridge.png" width="1000"/><figcaption>La recomendación puede cruzar el puente con la regla a la vista. La decisión queda del lado de quien revisa.</figcaption></figure>
+<aside aria-label="El dato que falta" class="bms-example"><div class="bms-examplehead"><p class="bms-meta">Ilustración / ensayo ficticio</p><h3>El dato que falta</h3></div>
+<div class="bms-examplebody"><h4>Lo que llega</h4><p>Un informe ficticio describe una visita que no se hizo como estaba previsto. No consta cuándo ocurrió.</p></div>
+<div class="bms-examplebody"><h4>Lo que vuelve</h4><p>El asistente señala qué dato falta para saber qué versión de las reglas consultar. La revisión queda abierta.</p></div>
 </aside>
 <figure aria-labelledby="es-flow-title" class="bms-capflow" id="es-diagram">
 <p class="bms-meta">Proyecto final FDE / solo casos ficticios</p>
@@ -190,7 +188,7 @@
 <div class="bms-flow-human"><span class="bms-role bms-role-human">Persona</span><h4>04 / Registrar la decisión</h4><p>La única escritura en la simulación requiere aprobación humana y deja constancia. Un caso mayor requiere una segunda firma.</p></div>
 <figcaption>Diagrama redibujado a partir del proyecto final. La simulación usó casos ficticios y no accedió a un sistema de ensayos en producción.</figcaption>
 </figure>
-<p class="bms-last">La medicina pone el criterio. La ingeniería permite comprobarlo. El diseño decide qué ve una persona en el momento de actuar, incluso cuando lo más útil que puede ver es por qué aún no hay una respuesta.</p>
+<p class="bms-last">Al principio, el encargo parecía consistir en escribir una respuesta. Volví a la casilla vacía: en un ensayo, una herramienta también tiene que saber cuándo dejarla en blanco.</p>
 </section>
 </div></article></main>
 <footer class="foot"><a class="localized-en" href="/story#story-clinical-trial-manager"><span aria-hidden="true">←</span> Back to Story</a><a class="localized-es" href="/story?lang=es#story-clinical-trial-manager"><span aria-hidden="true">←</span> Volver a Historia</a></footer>

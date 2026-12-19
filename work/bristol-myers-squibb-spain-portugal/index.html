@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Bristol Myers Squibb case study: Before the screen, agree on the number." name="description"/>
-<title>Before the screen, agree on the number</title>
+<meta content="Bristol Myers Squibb · What a number leaves out" name="description"/>
+<title>What a number leaves out</title>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fonts/inter.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/newsreader-latin.woff2" rel="preload" type="font/woff2"/>
@@ -29,8 +29,20 @@
 .localized-es{display:none}.es .localized-en{display:none}.es .localized-es{display:block}.es ol.localized-es{display:grid}.es .localized-es.inline{display:inline}
 
 #en-capstone,#es-capstone,.editorial-section,.bms-capflow{scroll-margin-top:25px}.editorial-section{margin-top:39px}.bms-wrap .editorial-section h2{margin-bottom:13px}.bms-wrap .bms-prose{max-width:none}.closing .related-kicker:first-child{font:400 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}.closing .related-text{font:400 clamp(23px,2.65vw,33px)/1.13 Newsreader,Georgia,serif;letter-spacing:-.018em;max-width:26em;text-wrap:pretty}.body .chapter h2{text-wrap:balance}
+
+/* Use the phone's type scale throughout each case study. */
+main article { --case-measure:545px; }
+.hero h1 { font-size:34px; }
+.lede { font-size:19px; max-width:var(--case-measure); }
+.body .chapter h2,.body .bms-wrap h2 { font-size:20px; }
+.body .chapter p { font-size:16.5px; max-width:var(--case-measure); }
+.body .bms-wrap .bms-prose { font-size:17px; max-width:var(--case-measure); }
+.body .bms-wrap .bms-last { font-size:19px; max-width:var(--case-measure); }
+.closing p:first-child:not(.related-kicker),.closing .related-text { font-size:23px; max-width:var(--case-measure); }
+.track { margin-top:34px; }
+.body { margin-top:clamp(38px,5vw,58px); }
 </style>
-<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="Antes de la pantalla, la cifra"}</script>
+<script>if(new URLSearchParams(location.search).get('lang')==='es'){document.documentElement.lang='es';document.documentElement.classList.add('es');document.title="Lo que una cifra deja fuera"}</script>
 </head>
 <body><div class="frame">
 <header class="masthead">
@@ -41,69 +53,63 @@
 </nav></header>
 <main><article class="localized-en" lang="en"><header class="hero">
 <p class="label">Case study / Spain &amp; Portugal</p>
-<h1>Before the screen, agree on the number</h1>
+<h1>What a number leaves out</h1>
 <p class="meta">Bristol Myers Squibb · 2025</p>
-<p class="lede">Two numbers on the table, both answering the same question. Before choosing one, it helps to know what each takes for granted. When the decision is about access to a medicine, that difference can matter more than the number itself.</p>
+<p class="lede">A medicine can be available in Spain without reaching everyone in the same way. That was where I started. I wanted to understand which decisions, long before an appointment, changed who could receive it.</p>
 </header>
 <ol aria-label="Case chapters" class="track">
 <li><a href="#en-chapter-0">Access</a></li>
-<li><a href="#en-chapter-1">Dashboard</a></li>
-<li><a href="#en-chapter-2">Training</a></li>
+<li><a href="#en-chapter-1">The screen</a></li>
+<li><a href="#en-chapter-2">Monday</a></li>
 </ol><div class="body">
 <section class="chapter" id="en-chapter-0">
 <span class="eyebrow">01 / Access</span>
-<h2>The assumption that changes the decision</h2>
+<h2>In the margin of a page</h2>
 
-<p>The economic models for access to medicines in Spain began with a question: what would have to change for the decision to go another way? In the regional analyses, I moved one assumption at a time and took the scenarios that changed the conclusion into the room. The discussion could go straight to what was at stake.</p>
-</section>
+<p>In the analyses for Spain’s regions, the final figure took up one cell. I was interested in what came before it. How many people might need the medicine? What would change if the region funded it differently?</p><p>I tested one assumption at a time and brought the cases where the conclusion changed into the discussion. The idea was simple: a number helps you decide only if you can go back to what made it come out that way.</p></section>
 <section class="chapter" id="en-chapter-1">
-<span class="eyebrow">02 / Dashboard</span>
-<h2>Trace the number back</h2>
+<span class="eyebrow">02 / The screen</span>
+<h2>Same name, different numbers</h2>
 
-<p>In account management, two teams could use the same name for an indicator and be counting different things. A natural-language query would have made it easier to get an answer without settling that difference.</p>
-<p>The first design decision was to agree on what to count. On the product team, we wrote down the definitions, formulas and filters, then traced discrepancies back to their sources with the technical teams. The dashboard was in use in Spain by year-end. Natural-language queries came later, with an initial group of users and training.</p>
-</section>
+
+<p>The idea came back as we built a dashboard for teams working with hospitals. Two people could click on the same measure and be counting different things. An easier way to ask would have left the disagreement intact.</p><p>The product and technical teams first agreed what to count, where the data came from and how to calculate it. The dashboard was in use in Spain by the end of the year. Later, a first group could ask questions in their own words.</p></section>
 <section class="chapter" id="en-chapter-2">
-<span class="eyebrow">03 / Training</span>
-<h2>Put the tool in other hands</h2>
+<span class="eyebrow">03 / Monday</span>
+<h2>Monday was the test</h2>
 
-<p>At the AI academy I set up for Spain and Portugal, each team brought a task from its own desk. The examples changed with the job. The question stayed the same: once the answer is in front of you, how do you know you can use it? A well-designed interface leaves room for doubt.</p>
-</section>
+<p>At the AI academy for Spain and Portugal, we took the tool out of the demo. Each team brought a question from its own work. The test was whether someone could go back to their desk, open the screen and explain where what they saw came from.</p><p>The first problem had been making sense of a number. The next was making it useful to someone without its author in the room.</p></section>
 <footer class="closing">
-<p>You can send a number in an email. The harder thing is for someone at the other end to trace it back. Between hospitals, the same question took on a different scale.</p>
+<p>In Europe, the question left the spreadsheet. What has to happen before a finding reaches the person who can do something about it?</p>
 <a class="source" href="/work/bristol-myers-squibb-europe/">Read the Europe case study</a></footer>
 </div></article><article class="localized-es" lang="es"><header class="hero">
 <p class="label">Caso de estudio / España y Portugal</p>
-<h1>Antes de la pantalla, la cifra</h1>
+<h1>Lo que una cifra deja fuera</h1>
 <p class="meta">Bristol Myers Squibb · 2025</p>
-<p class="lede">Dos cifras sobre la mesa para la misma pregunta. Antes de elegir una, conviene saber qué da por hecho cada una. Cuando la decisión es sobre el acceso a un medicamento, esa diferencia puede importar más que la cifra.</p>
+<p class="lede">Un medicamento puede estar disponible en España y aun así no llegar del mismo modo a todos. Empecé por ahí: quería entender qué decisiones, mucho antes de una consulta, cambiaban quién podía recibirlo.</p>
 </header>
 <ol aria-label="Capítulos del caso" class="track">
-<li><a href="#es-chapter-0">Acceso</a></li>
-<li><a href="#es-chapter-1">Cuadro de mando</a></li>
-<li><a href="#es-chapter-2">Formación</a></li>
+<li><a href="#es-chapter-0">El acceso</a></li>
+<li><a href="#es-chapter-1">La pantalla</a></li>
+<li><a href="#es-chapter-2">El lunes</a></li>
 </ol><div class="body">
 <section class="chapter" id="es-chapter-0">
-<span class="eyebrow">01 / Acceso</span>
-<h2>El supuesto que cambia la decisión</h2>
+<span class="eyebrow">01 / El acceso</span>
+<h2>En el margen de una hoja</h2>
 
-<p>Los modelos económicos para el acceso a medicamentos en España partían de una pregunta: ¿qué tendría que cambiar para que la decisión fuese otra? En los análisis regionales, movía un supuesto cada vez y llevaba a la mesa los escenarios en los que la conclusión cambiaba. Así, la discusión podía ir directamente a lo que estaba en juego.</p>
-</section>
+<p>En los análisis para las regiones, la cifra final ocupaba una celda. Lo que me interesaba estaba antes: ¿cuántas personas podrían necesitar el medicamento? ¿Qué cambiaría si la región lo financiaba de otra manera?</p><p>Probaba una hipótesis cada vez y llevaba a la conversación los casos en que cambiaba la conclusión. Mi punto de partida era sencillo: una cifra solo ayuda a decidir si se puede volver a lo que la hizo salir así.</p></section>
 <section class="chapter" id="es-chapter-1">
-<span class="eyebrow">02 / Cuadro de mando</span>
-<h2>Seguir el rastro de una cifra</h2>
+<span class="eyebrow">02 / La pantalla</span>
+<h2>La misma palabra, dos cifras</h2>
 
-<p>En gestión de cuentas, dos equipos podían usar el mismo nombre para un indicador y estar contando cosas distintas. Una consulta en lenguaje natural habría hecho más fácil obtener una respuesta sin resolver esa diferencia.</p>
-<p>La primera decisión de diseño fue acordar qué se medía. En el equipo de producto, dejamos por escrito las definiciones, las fórmulas y los filtros, y seguimos las discrepancias hasta su origen con los equipos técnicos. El cuadro de mando ya estaba en uso en España al cierre del año. La consulta en lenguaje natural llegó después, con un primer grupo de usuarios y formación.</p>
-</section>
+
+<p>Esa idea volvió al construir una pantalla para los equipos que trabajaban con hospitales. Dos personas podían pulsar sobre el mismo indicador y estar contando cosas distintas. Hacer más fácil la consulta habría dejado intacto el desacuerdo.</p><p>Primero, el equipo de producto y los técnicos acordamos qué se contaba, de dónde venía el dato y cómo se calculaba. La pantalla ya se usaba en España al cerrar el año. Después, un primer grupo pudo hacer preguntas con sus propias palabras.</p></section>
 <section class="chapter" id="es-chapter-2">
-<span class="eyebrow">03 / Formación</span>
-<h2>La herramienta en otras manos</h2>
+<span class="eyebrow">03 / El lunes</span>
+<h2>La prueba era el lunes</h2>
 
-<p>En la academia de IA que puse en marcha para España y Portugal, cada equipo traía una tarea de su mesa. Cambiaban los ejemplos según la función; la pregunta era la misma: al ver la respuesta, ¿cómo sabes si puedes usarla? Una interfaz bien resuelta también deja sitio para dudar.</p>
-</section>
+<p>Con la academia de IA de España y Portugal, la herramienta salió de la demostración. Cada equipo traía una pregunta real de su trabajo. La prueba era volver al escritorio, abrir la pantalla y poder explicar de dónde salía lo que veía.</p><p>El primer problema había sido entender una cifra. El siguiente era conseguir que otro pudiera usarla sin que su autor estuviera en la sala.</p></section>
 <footer class="closing">
-<p>Una cifra se puede enviar en un correo. Lo difícil es que, al otro lado, alguien pueda seguir su rastro. Entre hospitales, esa misma pregunta adquirió otra dimensión.</p>
+<p>En Europa, la pregunta salió de la hoja de cálculo. ¿Qué tiene que pasar para que un hallazgo llegue a la persona que puede hacer algo con él?</p>
 <a class="source" href="/work/bristol-myers-squibb-europe/?lang=es">Leer el caso de Europa</a></footer>
 </div></article></main>
 <footer class="foot"><a class="localized-en" href="/story#story-bristoles"><span aria-hidden="true">←</span> Back to Story</a><a class="localized-es" href="/story?lang=es#story-bristoles"><span aria-hidden="true">←</span> Volver a Historia</a></footer>
