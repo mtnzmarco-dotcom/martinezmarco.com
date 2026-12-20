@@ -59,3 +59,26 @@ html .archive-menu-main nav a{position:relative;justify-content:space-between;mi
 ::view-transition-new(root){animation-duration:210ms;animation-timing-function:cubic-bezier(.2,.72,.28,1)}
 ::view-transition-group(archive-header),::view-transition-old(archive-header),::view-transition-new(archive-header){animation-duration:180ms}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}.archive-menu-page *, .archive-trigger{transition:none!important}}
+
+/* In-flow navigation beneath the existing mobile header. */
+.archive-inline-toggle,.archive-inline-nav{display:none}
+@media(max-width:719.98px){
+ header.archive-inline-ready > a.archive-trigger{display:none}
+ header.archive-inline-ready > .archive-inline-toggle{display:block;appearance:none;padding:0}
+ .archive-inline-toggle span{transition:transform 180ms ease-out}
+ .archive-inline-toggle[aria-expanded=true] span{transform:rotate(45deg)}
+ .archive-inline-toggle[aria-expanded=true] span+span{transform:rotate(135deg)}
+ .archive-inline-nav:not([hidden]){display:block;padding:3px 0 13px;margin:0 0 4px;border-bottom:1px solid #e7e7e5}
+ .archive-inline-nav a{box-sizing:border-box;display:flex;align-items:center;gap:9px;min-height:44px;padding:3px 0 0;font-family:var(--site-serif,Georgia,serif);font-size:24px;font-weight:400;line-height:1;text-decoration:none;color:#70706f}
+ .archive-inline-nav a[aria-current]{color:#111}
+ .archive-inline-nav a[aria-current]::after{content:'';border-radius:50%;width:5px;height:5px;flex:0 0 5px;background:currentColor;align-self:center;margin-top:-2px}
+ .archive-inline-nav a:focus-visible,.archive-inline-toggle:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+ @media(prefers-reduced-motion:no-preference){
+  .archive-inline-nav:not([hidden]) a{animation:archive-inline-enter 200ms ease-out both}
+  @keyframes archive-inline-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+ }
+ @media(prefers-reduced-motion:reduce){.archive-inline-toggle span{transition:none}}
+}
+@media(max-width:719.98px){
+ .archive-inline-toggle[aria-expanded=false] span{width:16px;right:4px}
+}
