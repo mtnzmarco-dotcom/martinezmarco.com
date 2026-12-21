@@ -108,3 +108,20 @@ html body .wv2-root.wv2-root main:has(>.wv2-hero) > .wv2-dest .wv2-dest-ar {
 @media (min-width: 720px) {
   :root { --editorial-title-scale: .8; }
 }
+
+/* Carry Home's mobile reading treatment into Story and Letters. */
+@media (max-width: 719.98px) {
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero) :is(
+    .wv2-e-x, .wv2-e-x :is(.wv2-lead,.wv2-rest,.wv2-hl,.wv2-school),
+    .wv2-b-d, .wv2-b-l, .wv2-chap-p, .wv2-detail-d, .wv2-detail-x,
+    .wv2-standfirst, .wv2-sub:not(.wv2-hint2),
+    .wv2-storyclose .wv2-letter-p:not(:has(> a:only-child))
+  ),
+  html body .wv2-root.wv2-root main:has(>.wv2-storyhero) .wv2-acc .wv2-edu-a:last-child,
+  html body .lt-root > main :is(.lt-intro .lt-sub,.lt-body .lt-p) {
+    font-size: 17px !important;
+    line-height: 24px !important;
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+  }
+}
