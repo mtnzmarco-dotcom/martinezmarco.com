@@ -54,6 +54,10 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 .vb-f{position:relative;flex:var(--vb-weight,1) 1 0%;min-width:0;overflow:hidden;cursor:pointer}
 .vb-f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
 @media(min-width:900px) and (hover:hover){.vb-f:hover img{filter:grayscale(0) contrast(1)}}
+/* The gallery can fill the desktop viewport without widening the title or nav. */
+@media(min-width:1000px){
+ .vb-board{--vb-gutter:clamp(40px,2.5vw,48px);width:calc(100vw - 2 * var(--vb-gutter));margin-inline:calc((100% - 100vw) / 2 + var(--vb-gutter));max-width:none}
+}
 
 .vb-end{margin:80px 0 0}
 @media(min-width:900px){.vb-end{margin:110px 0 0}}
@@ -157,15 +161,29 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 var tm=document.getElementById("mm-tm");tm.querySelector("button").addEventListener("click",function(e){e.stopPropagation();tm.classList.toggle("on")});document.addEventListener("click",function(){tm.classList.remove("on")});
 var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
 var board=document.getElementById("board");
-for(var i=0;i<figEls.length;i+=2){
- var pair=document.createElement("div");pair.className="vb-row";
- for(var j=i;j<Math.min(i+2,figEls.length);j++){
-  var figure=figEls[j], image=figure.querySelector("img");
-  figure.style.setProperty("--vb-weight",Number(image.getAttribute("width"))/Number(image.getAttribute("height")));
-  pair.appendChild(figure);
+var desktop=matchMedia("(min-width:1000px)"),wide=matchMedia("(min-width:1800px)"),columns=0;
+figEls.forEach(function(figure){
+ var image=figure.querySelector("img");
+ figure.style.setProperty("--vb-weight",Number(image.getAttribute("width"))/Number(image.getAttribute("height")));
+});
+function layout(){
+ var count=wide.matches?6:desktop.matches?4:2;
+ if(count===columns)return;
+ columns=count;
+ var rows=document.createDocumentFragment();
+ for(var i=0;i<figEls.length;i+=count){
+  var row=document.createElement("div");row.className="vb-row";
+  for(var j=i;j<Math.min(i+count,figEls.length);j++)row.appendChild(figEls[j]);
+  rows.appendChild(row);
  }
- board.appendChild(pair);
+ board.querySelectorAll(".vb-row").forEach(function(row){row.remove()});
+ board.appendChild(rows);
 }
+layout();
+[desktop,wide].forEach(function(query){
+ if(query.addEventListener)query.addEventListener("change",layout);
+ else if(query.addListener)query.addListener(layout);
+});
 var dot=document.getElementById("raildot"),rail=dot.parentNode,ticking=false;
 function roll(){ticking=false;var h=rail.clientHeight-6;var max=document.documentElement.scrollHeight-window.innerHeight;var p=max>0?window.scrollY/max:0;dot.style.transform="translate3d(0,"+(p*h).toFixed(1)+"px,0)";}
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(roll)}}
@@ -184,6 +202,6 @@ document.addEventListener("keydown",function(e){if(!view.classList.contains("on"
 </script>
 <script>(function(){var cur=null;function pick(t){var e=document.elementFromPoint(t.clientX,t.clientY);return e&&e.closest?e.closest(".vb-f,.wv2-pause"):null}function set(n){if(n===cur)return;if(cur)cur.classList.remove("mm-col");cur=n;if(cur)cur.classList.add("mm-col")}function mv(e){var t=e.touches&&e.touches[0];if(t)set(pick(t))}function end(){set(null)}document.addEventListener("touchstart",mv,{passive:true});document.addEventListener("touchmove",mv,{passive:true});document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true})})();</script><style>#mm-up{position:fixed;right:14px;bottom:18px;z-index:60;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}#mm-up.on{opacity:1;pointer-events:auto}#mm-up svg{width:13px;height:20px;display:block;stroke:#2563EB;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#mm-up:hover svg{transform:translateY(-2px)}#mm-up:focus-visible{outline:1px solid #2563EB;outline-offset:-6px}@media(min-width:900px){#mm-up{right:calc(clamp(24px,3vw,48px) + 2px);bottom:22px}}@media(prefers-reduced-motion:reduce){#mm-up,#mm-up svg{transition:none}}</style>
 <script>(function(){if(document.getElementById("mm-up"))return;var b=document.createElement("button");b.id="mm-up";b.type="button";b.innerHTML='<svg viewBox="0 0 13 20" aria-hidden="true"><path d="M6.5 19V1M1 6.5L6.5 1L12 6.5"/></svg>';function lab(){b.setAttribute("aria-label","Back to top")}lab();var rm=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){scrollTo({top:0,behavior:rm.matches?"auto":"smooth"})});document.body.appendChild(b);function u(){b.classList.toggle("on",(window.scrollY||document.documentElement.scrollTop)>200);lab()}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})()</script>
-<style id="mm-vb">@media(min-width:900px){.vb-root main{margin-left:37px;margin-right:37px}}@media(min-width:1000px){.vb-root main{margin-left:8px;margin-right:8px}}</style>
+<style id="mm-vb">@media(min-width:1000px){html body .vb-root .vb-rail{left:-10px}#mm-tm{left:6px}}@media(min-width:900px){.vb-root main{margin-left:37px;margin-right:37px}}@media(min-width:1000px){.vb-root main{margin-left:8px;margin-right:8px}}</style>
 </body>
 </html>
