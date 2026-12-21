@@ -679,6 +679,18 @@ document.addEventListener('click',function(e){
 })();</script><style id="storyhero">
 .wv2-root .wv2-b-x>.wv2-b-d{margin:0 0 22px;}
 body .wv2-root .wv2-storyhero{margin-top:0;padding:clamp(96px,17vh,150px) 0 0}
+/* Align Story's title with Home in the phone layout; keep tablet and desktop as they are. */
+@media (max-width: 719.98px) {
+  html body .wv2-root.wv2-root main > .wv2-storyhero { padding-top: 45px; }
+}
+@media (max-width: 359px) {
+  html body .wv2-root.wv2-root main > .wv2-storyhero { padding-top: 38px; }
+}
+@media (min-width: 701px) and (max-width: 719.98px) {
+  html body .wv2-root.wv2-root main > .wv2-storyhero {
+    padding-top: calc(39px + clamp(28px, 3.7vw + 12px, 48px) + 48px - 88px);
+  }
+}
 body .wv2-root .wv2-storyhero-t{font-family:inherit;font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:calc(clamp(30px,8.4vw,38px) * var(--editorial-title-scale, 1));margin:0;max-width:11em;text-wrap:balance;color:#111}
 body .wv2-root .wv2-storyhero-t.wv2-es{font-size:calc(clamp(26px,6.8vw,34px) * var(--editorial-title-scale, 1));max-width:none}
 body .wv2-root .wv2-bleed{display:block;width:100vw;max-width:none;margin:8px 0 36px calc(50% - 50vw);height:auto;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1) contrast(1.05)}
