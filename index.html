@@ -624,6 +624,16 @@ html body .wv2-root .wv2-hero .wv2-thesis.wv2-herosub{font-family:var(--site-ser
 <link rel="stylesheet" href="/archive-home.css?v=20261219-mobile-review">
 <script defer src="/archive-menu.js?v=20261220-mobile-dropdown"></script>
 <link rel="stylesheet" href="/editorial.css?v=20261219-mobile-review">
+<style id="home-mobile-word-wrap">
+/* Keep whole words in the mobile Home letter, including its closing paragraphs. */
+@media (max-width: 719.98px) {
+  html body .wv2-root.wv2-root .wv2-hero .wv2-letter-in .wv2-letter-p,
+  html body .wv2-root.wv2-root main:has(>.wv2-hero) > :is(.wv2-letter-m,.wv2-homeclose) .wv2-letter-p {
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+  }
+}
+</style>
 <script src="/language-links.js?v=20261219-en"></script>
 <link rel="stylesheet" href="/site-type.css?v=20261219-mobile-review">
 <link rel="stylesheet" href="/desktop-read.css?v=20261219-desktop-review">
