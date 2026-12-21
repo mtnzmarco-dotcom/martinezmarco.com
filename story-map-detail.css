@@ -34,3 +34,12 @@ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b>summary .
   max-width:none;
  }
 }
+
+/* Match the five top-level Story labels to mobile body text without changing row height. */
+@media (max-width: 719.98px) {
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-origin .wv2-e-t,
+ html body .wv2-root.wv2-root main:has(>.wv2-storyhero)>.wv2-acc>.wv2-b>summary .wv2-b-t {
+  font-size: 17px !important;
+  line-height: 16.17px !important;
+ }
+}
