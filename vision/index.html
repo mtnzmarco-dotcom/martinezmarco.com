@@ -69,14 +69,6 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 .vb-endlink:hover span{color:var(--ui)}
 .vb-foot{margin-top:120px;font-size:14px;color:#888}
 .vb-foot a{color:#111;text-decoration:none;border-bottom:1px solid var(--ui);padding-bottom:1px}
-#mm-tm{position:fixed;left:20px;bottom:12px;z-index:40}
-@media(min-width:900px){#mm-tm{left:clamp(24px,3vw,48px)}}
-#mm-tm>button{background:none;border:0;padding:12px 14px 12px 0;font-size:11px;font-weight:500;letter-spacing:.08em;color:#9a9a9a;cursor:pointer;font-family:inherit;line-height:1}
-#mm-tm>button:hover{color:#111}
-#mm-tm .mm-tm-pop{display:none;position:absolute;left:0;bottom:30px;width:min(260px,78vw);background:#fff;border:1px solid #efefef;padding:16px 18px;text-align:left}
-#mm-tm.on .mm-tm-pop{display:block}
-#mm-tm .mm-tm-pop p{font-size:10.5px;line-height:1.65;color:#b5b5b5;margin:0 0 10px;font-weight:300}
-#mm-tm .mm-tm-pop p:last-child{margin-bottom:0}
 .vb-view{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .vb-view.on{opacity:1;pointer-events:auto}
 .vb-view img{max-width:88vw;max-height:86vh;filter:grayscale(1) contrast(1.05);transform:scale(.97);transition:transform .5s cubic-bezier(.16,1,.3,1)}
@@ -97,6 +89,7 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 <link rel="stylesheet" href="/desktop-read.css?v=20261219-desktop-review">
 <link rel="canonical" href="https://martinezmarco.com/vision/">
 <link rel="stylesheet" href="/site-finish.css?v=20261222-craft">
+<link rel="stylesheet" href="/quiet-footer.css?v=20261222-preview">
 </head>
 <body>
 <div class="vb-root">
@@ -154,12 +147,12 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 <figure class="vb-f"><button type="button" class="vb-photo"><img src="img/37.jpg" width="1091" height="1400" alt="A curved passage fading into shadow" loading="lazy" decoding="async"></button></figure>
 </div>
 <div class="vb-end">
-<a class="vb-endlink" href="/story/"><span>The path →</span></a>
+<a class="vb-endlink" href="/story/"><span>The path</span></a>
 </div>
 </main>
 </div>
 <div class="vb-view" id="view" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photograph"><img id="view-img" src="" alt=""><button type="button" class="vb-vprev" id="vprev" aria-label="Previous">‹</button><button type="button" class="vb-vnext" id="vnext" aria-label="Next">›</button><button type="button" class="vb-vclose" id="vclose" aria-label="Close">×</button></div>
-<footer class="site-footer" aria-label="Site footer"><details><summary>Legal</summary><div class="site-legal"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></details></footer>
+<footer class="quiet-footer quiet-footer--outer" aria-label="Site footer"><span>© 2026 Álvaro Martínez-Marco</span></footer>
 <script>
 (function(){
 var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
@@ -203,8 +196,6 @@ view.addEventListener("click",function(e){if(e.target===view)close()});
 document.addEventListener("keydown",function(e){if(!view.classList.contains("on"))return;if(e.key==="Tab"){const controls=Array.from(view.querySelectorAll("button"));const index=controls.indexOf(document.activeElement);const step=e.shiftKey?-1:1;controls[(index+step+controls.length)%controls.length].focus();e.preventDefault();}if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
 })();
 </script>
-<style>#mm-up{position:fixed;right:14px;bottom:18px;z-index:60;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}#mm-up.on{opacity:1;pointer-events:auto}#mm-up svg{width:13px;height:20px;display:block;stroke:#2563EB;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#mm-up:hover svg{transform:translateY(-2px)}#mm-up:focus-visible{outline:1px solid #2563EB;outline-offset:-6px}@media(min-width:900px){#mm-up{right:calc(clamp(24px,3vw,48px) + 2px);bottom:22px}}@media(prefers-reduced-motion:reduce){#mm-up,#mm-up svg{transition:none}}</style>
-<script>(function(){if(document.getElementById("mm-up"))return;var b=document.createElement("button");b.id="mm-up";b.type="button";b.innerHTML='<svg viewBox="0 0 13 20" aria-hidden="true"><path d="M6.5 19V1M1 6.5L6.5 1L12 6.5"/></svg>';function lab(){b.setAttribute("aria-label","Back to top")}lab();var rm=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){scrollTo({top:0,behavior:rm.matches?"auto":"smooth"})});document.body.appendChild(b);function u(){b.classList.toggle("on",(window.scrollY||document.documentElement.scrollTop)>200);lab()}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})()</script>
-<style id="mm-vb">@media(min-width:1000px){html body .vb-root .vb-rail{left:-10px}#mm-tm{left:6px}}@media(min-width:900px){.vb-root main{margin-left:37px;margin-right:37px}}@media(min-width:1000px){.vb-root main{margin-left:8px;margin-right:8px}}</style>
+<style id="mm-vb">@media(min-width:1000px){html body .vb-root .vb-rail{left:-10px}}@media(min-width:900px){.vb-root main{margin-left:37px;margin-right:37px}}@media(min-width:1000px){.vb-root main{margin-left:8px;margin-right:8px}}</style>
 </body>
 </html>
