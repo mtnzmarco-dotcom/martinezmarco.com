@@ -2,11 +2,4 @@
 :is(.lt-cd,.lt-date,.lt-kicker,.vb-kicker,.wv2-obj figcaption span,.wv2-closecap,.wv2-themes-l), header nav a{color:#585752!important;}
 html body .wv2-root .wv2-map-svg :is(.wv2-node-t,.wv2-isl-t,.wv2-lab,.wv2-map-small,.wv2-stage){fill:#56544f;}
 html body .wv2-root .wv2-map-svg [fill="#999"], html body .wv2-root .wv2-map-svg [fill="#aaa"]{fill:#56544f;}
-.site-footer{margin:0 auto;width:min(calc(100% - 48px),1080px);padding:18px 0 28px;border-top:1px solid #dfded9;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 16px;color:#55544f;font-size:14px;line-height:1.55;}
-.site-footer a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
-.site-footer details[open]{flex-basis:100%;}
-.site-footer summary{cursor:pointer;min-height:44px;line-height:44px;width:max-content;}
-.site-footer p{margin:0 0 8px;}
-.site-legal{max-width:52ch;margin-bottom:12px;}
-.site-footer :is(a,summary):focus-visible{outline:1px solid #191918;outline-offset:3px;}
 @media (min-width:900px){html body .lt-root .lt-intro{margin-bottom:29px;}}

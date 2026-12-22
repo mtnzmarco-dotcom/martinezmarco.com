@@ -1,0 +1,8 @@
+.quiet-footer{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:16px;row-gap:0;margin-top:clamp(46px,7vw,90px);padding-bottom:max(24px,env(safe-area-inset-bottom));color:#595957;font:400 13px/1.5 var(--site-serif,Georgia,serif)}
+.quiet-footer--outer{margin:0 auto;box-sizing:border-box;width:min(100%,1260px);padding-inline:clamp(24px,6.5vw,85px)}
+.quiet-footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.quiet-footer a:hover{color:#191918}
+.quiet-footer a:focus-visible{outline:1px solid #191918;outline-offset:4px}
+.quiet-footer--case{justify-content:center;margin-top:0;padding-inline:24px}
+/* Keep the Story link. Remove its decorative arrow next to the footer. */
+.wv2-dest-a .wv2-dest-ar{display:none}
