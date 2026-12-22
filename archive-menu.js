@@ -1,6 +1,7 @@
 (() => {
   const MENU = '/menu/';
   const returnFocusKey = 'archive-menu-keyboard-return';
+  const returnPathKey = 'archive-menu-origin';
   function isMenu(url) {return !!url && new URL(url, location.href).pathname.replace(/\/$/, '') === '/menu';}
   const allowMotion = matchMedia('(max-width: 719.98px) and (prefers-reduced-motion: no-preference)');
   function scopeTransition(event, other) {
@@ -21,12 +22,23 @@
   }
   if (document.body.classList.contains('archive-menu-page')) {
     const params = new URLSearchParams(location.search);
-    const returnPath = returnDestination(params.get('from'));
+    let prior = params.get('from'); // Compatibility with old menu links.
+    if (!prior && document.referrer && new URL(document.referrer).origin === location.origin) {
+      // Referrers omit fragments. Match the saved entry to this referrer before using its fragment.
+      const ref = new URL(document.referrer);
+      let saved = '';
+      try { saved = sessionStorage.getItem(returnPathKey) || ''; } catch {}
+      const remembered = new URL(returnDestination(saved), location.origin);
+      prior = remembered.pathname === ref.pathname && remembered.search === ref.search ? (remembered.pathname + remembered.search + remembered.hash) : (ref.pathname + ref.search);
+    }
+    if (params.has('from')) history.replaceState(history.state, '', MENU);
+    const returnPath = returnDestination(prior);
     const close = document.querySelector('.archive-close');
     close.href = returnPath;
     const normalize = (path) => path.replace(/\/$/, '') || '/';
-    const fromPath = normalize(new URL(returnPath, location.origin).pathname);
-    const routes = ['/story', '/vision', '/letters'];
+    const rawPath = normalize(new URL(returnPath, location.origin).pathname);
+    const fromPath = rawPath.startsWith('/work/') ? '/craft' : rawPath;
+    const routes = ['/story', '/craft', '/vision', '/letters'];
     const current = routes.find((route) => fromPath === route || fromPath.startsWith(route + '/')) || (fromPath === '/' ? '/' : null);
     for (const section of document.querySelectorAll('.archive-menu-main nav a')) {
       if (normalize(new URL(section.href).pathname) === current) section.setAttribute('aria-current', 'page');
@@ -34,7 +46,7 @@
     document.addEventListener('keydown', (e) => {if (e.key === 'Escape') {e.preventDefault(); close.click();}});
     close.addEventListener('click', (e) => {
       if (e.detail === 0) {try { sessionStorage.setItem(returnFocusKey, returnPath); } catch {}}
-      if (!params.has('from') || !document.referrer) return;
+      if (!prior || !document.referrer) return;
       const ref = new URL(document.referrer);
       const back = new URL(returnPath, location.origin);
       if (ref.origin === back.origin && ref.pathname === back.pathname && ref.search === back.search) {
@@ -45,19 +57,21 @@
     return;
   }
   function mount() {
-    const header = document.querySelector('header.wv2-top,header.vb-top,header.lt-top');
+    const header = document.querySelector('header.wv2-top,header.vb-top,header.lt-top,header.masthead');
     if (!header) return;
     let link = header.querySelector('.archive-trigger');
     if (!link) {
       link = document.createElement('a');
       link.className = 'archive-trigger';
       link.setAttribute('aria-label', 'Open menu');
+      link.href = MENU;
+      link.addEventListener('click', () => {
+        try { sessionStorage.setItem(returnPathKey, location.pathname + location.search + location.hash); } catch {}
+      });
       for (let i=0;i<2;i++) {const s = document.createElement('span'); s.setAttribute('aria-hidden','true'); link.append(s);}
       header.appendChild(link);
       header.classList.add('archive-has-menu');
     }
-    const target = MENU + '?' + new URLSearchParams({from: location.pathname + location.search + location.hash});
-    if (link.getAttribute('href') !== target) link.setAttribute('href', target);
     try {
       const pending = sessionStorage.getItem(returnFocusKey);
       if (pending === location.pathname + location.search + location.hash) {
@@ -77,11 +91,11 @@
 
 (() => {
   const mobile = matchMedia('(max-width:719.98px)');
-  const sections = [['home','/'], ['story','/story'], ['vision','/vision/'], ['letters','/letters/']];
+  const sections = [['home','/'], ['story','/story/'], ['craft','/craft/'], ['vision','/vision/'], ['letters','/letters/']];
   const mounts = new WeakMap();
   const normalize = path => path.replace(/\/+$/, '') || '/';
   function update() {
-    const header = document.querySelector('header.wv2-top,header.vb-top,header.lt-top');
+    const header = document.querySelector('header.wv2-top,header.vb-top,header.lt-top,header.masthead');
     if (!header || !header.querySelector('a.archive-trigger')) return;
     let mount = mounts.get(header);
     if (!mount) {
@@ -127,7 +141,8 @@
     // A React route change can remount the same header or clear an injected sibling.
     if (!mount.button.isConnected) header.append(mount.button);
     if (header.nextElementSibling !== mount.nav) header.after(mount.nav);
-    const current = normalize(location.pathname);
+    const rawPath = normalize(location.pathname);
+    const current = rawPath.startsWith('/work/') ? '/craft' : rawPath;
     for (const link of mount.links) {
       const path = normalize(new URL(link.href).pathname);
       if (current === path || (path !== '/' && current.startsWith(path + '/'))) {

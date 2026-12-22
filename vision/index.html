@@ -52,8 +52,10 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 .vb-rail{position:absolute;top:0;bottom:0;left:-12px;width:1px;background:rgba(37,99,235,.16)}
 .vb-dot{position:absolute;left:-2.5px;top:0;width:6px;height:6px;border-radius:50%;background:var(--ui);opacity:.7;will-change:transform}
 .vb-f{position:relative;flex:var(--vb-weight,1) 1 0%;min-width:0;overflow:hidden;cursor:pointer}
+.vb-photo{display:block;width:100%;margin:0;border:0;padding:0;background:none;cursor:zoom-in;}
+.vb-photo:focus-visible{outline:3px solid #fff;outline-offset:-5px;}
 .vb-f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
-@media(min-width:900px) and (hover:hover){.vb-f:hover img{filter:grayscale(0) contrast(1)}}
+.vb-view>img{filter:grayscale(1)}
 /* The gallery can fill the desktop viewport without widening the title or nav. */
 @media(min-width:1000px){
  .vb-board{--vb-gutter:clamp(40px,2.5vw,48px);width:calc(100vw - 2 * var(--vb-gutter));margin-inline:calc((100% - 100vw) / 2 + var(--vb-gutter));max-width:none}
@@ -88,77 +90,78 @@ body{font-family:var(--site-serif);color:#111;background:#fff;-webkit-font-smoot
 @media(prefers-reduced-motion:no-preference){.vb-f{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}.vb-f.vb-in{opacity:1;transform:none}}
 </style>
 <style>.vb-f img,.wv2-pause img{transition:filter .6s cubic-bezier(.16,1,.3,1)}.mm-col img{filter:grayscale(0) contrast(1)!important}</style><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/archive-menu.css?v=20261221-mobile-type">
-<script defer src="/archive-menu.js?v=20261220-mobile-dropdown"></script>
+<script defer src="/archive-menu.js?v=20261222-craft"></script>
 <link rel="stylesheet" href="/editorial.css?v=20261219-mobile-review">
 <script src="/language-links.js?v=20261219-en"></script>
 <link rel="stylesheet" href="/site-type.css?v=20261219-mobile-review">
 <link rel="stylesheet" href="/desktop-read.css?v=20261219-desktop-review">
+<link rel="canonical" href="https://martinezmarco.com/vision/">
+<link rel="stylesheet" href="/site-finish.css?v=20261222-craft">
 </head>
 <body>
 <div class="vb-root">
 <header class="vb-top">
 <a href="/" class="vb-brand" aria-label="Home"><img class="vb-mark" src="/logo-mark.svg" alt="Álvaro Martínez-Marco" width="590" height="410"></a>
 <nav class="vb-nav">
-<a href="/">Home</a>
-<a href="/story">Story</a>
-<a href="/vision/" class="vb-here">Vision</a>
-<a href="/letters/">Letters</a>
+<a href="/">home</a>
+<a href="/story/">story</a>
+<a href="/craft/">craft</a><a href="/vision/" class="vb-here">vision</a>
+<a href="/letters/">letters</a>
 </nav>
 </header>
 <main>
 <div class="vb-intro">
-<p class="vb-kicker">Vision</p>
+<p class="vb-kicker">vision</p>
 <p class="vb-line">A field of references</p>
 </div>
 <div class="vb-board" id="board">
 <div class="vb-rail"><span class="vb-dot" id="raildot"></span></div>
-<figure class="vb-f"><img src="img/01.jpg" width="1120" height="1400" alt="" loading="eager" fetchpriority="high" decoding="async"></figure>
-<figure class="vb-f"><img src="img/02.jpg" width="1120" height="1400" alt="" loading="eager" fetchpriority="high" decoding="async"></figure>
-<figure class="vb-f"><img src="img/03.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/04.jpg" width="934" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/05.jpg" width="1155" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/06.jpg" width="1080" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/07.jpg" width="1154" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/08.jpg" width="1170" height="887" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/09.jpg" width="1158" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/10.jpg" width="1122" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/11.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/12.jpg" width="1084" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/13.jpg?v=leaf" width="1099" height="1447" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/14.jpg" width="1087" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/15.jpg" width="1036" height="1237" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/16.jpg" width="907" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/17.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/18.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/19.jpg" width="1120" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/20.jpg" width="1091" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/21.jpg" width="1170" height="739" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/22.jpg" width="1069" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/23.jpg" width="1158" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/24.jpg" width="1075" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/25.jpg" width="1148" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/27.jpg" width="1051" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/28.jpg" width="1045" height="1320" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/29.jpg" width="1157" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/30.jpg" width="1051" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/31.jpg" width="1400" height="1050" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/32.jpg" width="1170" height="1079" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/33.jpg" width="1170" height="1322" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/34.jpg" width="1078" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/35.jpg" width="1085" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/36.jpg" width="1134" height="1400" alt="" loading="lazy" decoding="async"></figure>
-<figure class="vb-f"><img src="img/37.jpg" width="1091" height="1400" alt="" loading="lazy" decoding="async"></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/01.jpg" width="1120" height="1400" alt="Tree branches seen from below against the sky" loading="eager" fetchpriority="high" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/02.jpg" width="1120" height="1400" alt="A surfboard at the edge of breaking waves" loading="eager" fetchpriority="high" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/03.jpg" width="1120" height="1400" alt="Close-up of a face smiling with eyes closed" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/04.jpg" width="934" height="1400" alt="Metal valves and cables arranged on a machine panel" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/05.jpg" width="1155" height="1400" alt="A bead of liquid hanging from the tip of a glass tube" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/06.jpg" width="1080" height="1400" alt="A steep ridge with channels running down its sides" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/07.jpg" width="1154" height="1400" alt="Four close-ups of layered, curved objects" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/08.jpg" width="1170" height="887" alt="Close-up of a person wearing a wired earbud" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/09.jpg" width="1158" height="1400" alt="A row of vertical metal fins beneath two curved pipes" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/10.jpg" width="1122" height="1400" alt="A cluster of rough rounded forms" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/11.jpg" width="1120" height="1400" alt="A door framed by the lines of a symmetrical building facade" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/12.jpg" width="1084" height="1400" alt="A flock of birds above a bright expanse of water" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/13.jpg?v=leaf" width="1099" height="1447" alt="Drops of water suspended on the veins of a leaf" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/14.jpg" width="1087" height="1400" alt="Light entering through a rectangular opening in a dark ceiling" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/15.jpg" width="1036" height="1237" alt="A spiral shell above a curved reflective surface" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/16.jpg" width="907" height="1400" alt="White surf running between dark rocks" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/17.jpg" width="1120" height="1400" alt="A rectangular opening in a building set against trees" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/18.jpg" width="1120" height="1400" alt="Round droplets along the edge of a surface" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/19.jpg" width="1120" height="1400" alt="An architectural drawing made of concentric lines" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/20.jpg" width="1091" height="1400" alt="A smooth slab resting on a rough block of stone" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/21.jpg" width="1170" height="739" alt="A pair of magnified views of round forms" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/22.jpg" width="1069" height="1400" alt="A clock above a long dark counter" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/23.jpg" width="1158" height="1400" alt="A bright central strand branching into a network of thin strands" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/24.jpg" width="1075" height="1400" alt="The narrow corner of a tall building seen from below" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/25.jpg" width="1148" height="1400" alt="Large round bubbles pressed together in close-up" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/27.jpg" width="1051" height="1400" alt="A coiled rounded form against a pale background" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/28.jpg" width="1045" height="1320" alt="Pieces of ice scattered across a dark beach" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/29.jpg" width="1157" height="1400" alt="A white seat against a dark timber wall" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/30.jpg" width="1051" height="1400" alt="A branching form with a bright textured edge" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/31.jpg" width="1400" height="1050" alt="A rocky cliff above a line of surf" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/32.jpg" width="1170" height="1079" alt="A circular cross-section showing the layered parts of a machine" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/33.jpg" width="1170" height="1322" alt="A grid of round specimens against a black background" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/34.jpg" width="1078" height="1400" alt="Rows of interlocking stone forms seen from above" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/35.jpg" width="1085" height="1400" alt="A snow-covered mountain range behind low cloud" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/36.jpg" width="1134" height="1400" alt="Nine rectangles with different surface textures" loading="lazy" decoding="async"></button></figure>
+<figure class="vb-f"><button type="button" class="vb-photo"><img src="img/37.jpg" width="1091" height="1400" alt="A curved passage fading into shadow" loading="lazy" decoding="async"></button></figure>
 </div>
 <div class="vb-end">
-<a class="vb-endlink" href="/story"><span>The path →</span></a>
+<a class="vb-endlink" href="/story/"><span>The path →</span></a>
 </div>
 </main>
 </div>
-<div class="vb-view" id="view" aria-hidden="true"><img id="view-img" src="" alt=""><button type="button" class="vb-vprev" id="vprev" aria-label="Previous">‹</button><button type="button" class="vb-vnext" id="vnext" aria-label="Next">›</button><button type="button" class="vb-vclose" id="vclose" aria-label="Close">×</button></div>
-<div id="mm-tm"><button type="button" aria-label="Legal and privacy">TM</button><div class="mm-tm-pop" role="note"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></div>
+<div class="vb-view" id="view" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photograph"><img id="view-img" src="" alt=""><button type="button" class="vb-vprev" id="vprev" aria-label="Previous">‹</button><button type="button" class="vb-vnext" id="vnext" aria-label="Next">›</button><button type="button" class="vb-vclose" id="vclose" aria-label="Close">×</button></div>
+<footer class="site-footer" aria-label="Site footer"><details><summary>Legal</summary><div class="site-legal"><p>All content on this site (text, images and visual design) is the property of Álvaro Martínez-Marco and may not be reproduced without written permission.</p><p>This site uses no cookies and collects no personal data.</p></div></details></footer>
 <script>
 (function(){
-var tm=document.getElementById("mm-tm");tm.querySelector("button").addEventListener("click",function(e){e.stopPropagation();tm.classList.toggle("on")});document.addEventListener("click",function(){tm.classList.remove("on")});
 var figEls=Array.prototype.slice.call(document.querySelectorAll(".vb-f"));
 var board=document.getElementById("board");
 var desktop=matchMedia("(min-width:1000px)"),wide=matchMedia("(min-width:1800px)"),columns=0;
@@ -189,18 +192,18 @@ function roll(){ticking=false;var h=rail.clientHeight-6;var max=document.documen
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(roll)}}
 window.addEventListener("scroll",onscroll,{passive:true});window.addEventListener("resize",onscroll);window.addEventListener("load",roll);roll();
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vb-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.05});document.querySelectorAll(".vb-f").forEach(function(f){io.observe(f)});}else{document.querySelectorAll(".vb-f").forEach(function(f){f.classList.add("vb-in")});}
-var figs=Array.prototype.slice.call(document.querySelectorAll(".vb-f img")),view=document.getElementById("view"),vimg=document.getElementById("view-img"),cur=0;
-function open(i){cur=(i+figs.length)%figs.length;vimg.src=figs[cur].src;view.classList.add("on");view.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
-function close(){view.classList.remove("on");view.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-figs.forEach(function(im,i){im.parentNode.addEventListener("click",function(){open(i)})});
+var photoTrigger=null,figs=Array.prototype.slice.call(document.querySelectorAll(".vb-f img")),view=document.getElementById("view"),vimg=document.getElementById("view-img"),cur=0;
+function open(i){cur=(i+figs.length)%figs.length;vimg.src=figs[cur].src;vimg.alt=figs[cur].alt;view.classList.add("on");view.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function close(){view.classList.remove("on");view.setAttribute("aria-hidden","true");document.body.style.overflow="";photoTrigger?.focus({preventScroll:true});}
+figs.forEach(function(im,i){im.parentNode.addEventListener("click",function(){photoTrigger=im.parentNode;open(i);document.getElementById("vclose").focus();})});
 document.getElementById("vprev").addEventListener("click",function(e){e.stopPropagation();open(cur-1)});
 document.getElementById("vnext").addEventListener("click",function(e){e.stopPropagation();open(cur+1)});
 document.getElementById("vclose").addEventListener("click",function(e){e.stopPropagation();close()});
 view.addEventListener("click",function(e){if(e.target===view)close()});
-document.addEventListener("keydown",function(e){if(!view.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
+document.addEventListener("keydown",function(e){if(!view.classList.contains("on"))return;if(e.key==="Tab"){const controls=Array.from(view.querySelectorAll("button"));const index=controls.indexOf(document.activeElement);const step=e.shiftKey?-1:1;controls[(index+step+controls.length)%controls.length].focus();e.preventDefault();}if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)});
 })();
 </script>
-<script>(function(){var cur=null;function pick(t){var e=document.elementFromPoint(t.clientX,t.clientY);return e&&e.closest?e.closest(".vb-f,.wv2-pause"):null}function set(n){if(n===cur)return;if(cur)cur.classList.remove("mm-col");cur=n;if(cur)cur.classList.add("mm-col")}function mv(e){var t=e.touches&&e.touches[0];if(t)set(pick(t))}function end(){set(null)}document.addEventListener("touchstart",mv,{passive:true});document.addEventListener("touchmove",mv,{passive:true});document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true})})();</script><style>#mm-up{position:fixed;right:14px;bottom:18px;z-index:60;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}#mm-up.on{opacity:1;pointer-events:auto}#mm-up svg{width:13px;height:20px;display:block;stroke:#2563EB;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#mm-up:hover svg{transform:translateY(-2px)}#mm-up:focus-visible{outline:1px solid #2563EB;outline-offset:-6px}@media(min-width:900px){#mm-up{right:calc(clamp(24px,3vw,48px) + 2px);bottom:22px}}@media(prefers-reduced-motion:reduce){#mm-up,#mm-up svg{transition:none}}</style>
+<style>#mm-up{position:fixed;right:14px;bottom:18px;z-index:60;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}#mm-up.on{opacity:1;pointer-events:auto}#mm-up svg{width:13px;height:20px;display:block;stroke:#2563EB;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#mm-up:hover svg{transform:translateY(-2px)}#mm-up:focus-visible{outline:1px solid #2563EB;outline-offset:-6px}@media(min-width:900px){#mm-up{right:calc(clamp(24px,3vw,48px) + 2px);bottom:22px}}@media(prefers-reduced-motion:reduce){#mm-up,#mm-up svg{transition:none}}</style>
 <script>(function(){if(document.getElementById("mm-up"))return;var b=document.createElement("button");b.id="mm-up";b.type="button";b.innerHTML='<svg viewBox="0 0 13 20" aria-hidden="true"><path d="M6.5 19V1M1 6.5L6.5 1L12 6.5"/></svg>';function lab(){b.setAttribute("aria-label","Back to top")}lab();var rm=matchMedia("(prefers-reduced-motion: reduce)");b.addEventListener("click",function(){scrollTo({top:0,behavior:rm.matches?"auto":"smooth"})});document.body.appendChild(b);function u(){b.classList.toggle("on",(window.scrollY||document.documentElement.scrollTop)>200);lab()}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})()</script>
 <style id="mm-vb">@media(min-width:1000px){html body .vb-root .vb-rail{left:-10px}#mm-tm{left:6px}}@media(min-width:900px){.vb-root main{margin-left:37px;margin-right:37px}}@media(min-width:1000px){.vb-root main{margin-left:8px;margin-right:8px}}</style>
 </body>
